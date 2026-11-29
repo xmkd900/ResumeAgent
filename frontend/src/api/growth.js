@@ -35,11 +35,11 @@ export const growthApi = {
       .get('/weak-points', { params })
       .then((response) => response.data)
   },
-  getExercises(id, withContent = true) {
+  getExercises(id, withContent = true, limit = 8) {
     // 讲解由模型基于题库资料生成，给足 30s；列表预取传 false 不烧模型
     return http
       .get(`/weak-points/${id}/exercises`, {
-        params: { with_content: withContent },
+        params: { with_content: withContent, limit },
         timeout: 30000,
       })
       .then((response) => response.data)

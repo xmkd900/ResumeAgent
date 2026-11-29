@@ -1,3 +1,4 @@
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -8,12 +9,34 @@ from app.core.config import settings
 from app.services.parser import recover_stale_pending
 
 
+def _warm_embedding() -> None:
+    """后台预热 embedding 模型。
+
+    首次加载要十几秒；放在守护线程里，既不阻塞启动，也不会拖慢第一个请求。
+    只有开启向量检索时才预热——默认关闭时不该占这几百 MB 内存。
+    """
+    if not settings.ENABLE_VECTOR_SEARCH:
+        return
+
+    def run() -> None:
+        try:
+            from app.services import embedding
+
+            embedding.get_model()
+            print("embedding 模型已预热，向量补位可用")
+        except Exception as exc:  # noqa: BLE001  预热失败只影响补位，不影响主链路
+            print(f"embedding 预热失败（向量补位将按需加载）：{exc}")
+
+    threading.Thread(target=run, name="embedding-warmup", daemon=True).start()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("应用启动中...")
     stale = recover_stale_pending()
     if stale:
         print(f"已将 {stale} 条超时未解析的简历标记为 failed，可在页面重新解析")
+    _warm_embedding()
     yield
     print("应用关闭中...")
 

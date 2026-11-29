@@ -40,5 +40,19 @@ class Settings(BaseSettings):
     CHECKPOINT_TTL_MINUTES: int = 60 * 24 * 7
     DIAGNOSIS_PROMPT_VERSION: str = "diagnosis-v1"
 
+    # 向量检索：Qdrant 只是派生索引，MySQL 仍是唯一事实源
+    QDRANT_URL: str = "http://127.0.0.1:6334"
+    QDRANT_COLLECTION: str = "interview_questions"
+    QDRANT_KB_COLLECTION: str = "kb_chunks"
+    EMBEDDING_MODEL: str = "jinaai/jina-embeddings-v2-base-zh"
+    EMBEDDING_DIM: int = 768
+    # 默认关闭：393 道术语题库上实测混合检索会稀释 BM25F（0.886 → 0.791）。
+    # 开启后只用于"BM25 无结果时补位"，不参与常规排序（详见 ADR-009）。
+    ENABLE_VECTOR_SEARCH: bool = False
+    # 向量补位的最低余弦相似度。用 jina-v2-base-zh 实测：相关查询 top1 约
+    # 0.40-0.54，无关查询 top1 仅 0.11-0.12，所以 0.3 能干净分开两堆。
+    # （bge-small-zh 的无关查询 top1 有 0.22-0.47，0.5 阈值挡不住"区块链"这类）
+    VECTOR_MIN_SCORE: float = 0.3
+
 
 settings = Settings()

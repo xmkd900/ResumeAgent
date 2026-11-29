@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { ArrowRight, Check, Clock, EditPen } from '@element-plus/icons-vue'
@@ -31,6 +31,12 @@ const mode = ref('fix')
 const answer = ref('')
 const submitting = ref(false)
 const result = ref(null)
+
+// 候选题：同一个考点下的所有可用练习，由用户自己挑一道来答
+const exercises = ref([])
+const exercisesLoading = ref(false)
+const activeQuestion = ref(null)
+const resultEl = ref(null)
 
 const queueItems = computed(() => [...queue.value.fix, ...queue.value.review])
 
@@ -73,6 +79,27 @@ async function loadCard(id) {
   }
 }
 
+/** 取这个考点下的候选练习；with_content=false 不触发模型讲解。 */
+async function loadExercises(id) {
+  exercisesLoading.value = true
+  try {
+    const data = await growthApi.getExercises(id, false)
+    exercises.value = data.exercises || []
+  } catch {
+    exercises.value = []
+  } finally {
+    exercisesLoading.value = false
+  }
+}
+
+function selectQuestion(item) {
+  if (!item?.question_id) return
+  // 已经提交过就先清空，避免"换了题但结果还挂着上一道"
+  activeQuestion.value = activeQuestion.value?.question_id === item.question_id ? null : item
+  result.value = null
+  answer.value = ''
+}
+
 function selectItem(item) {
   selected.value = item
   loadCard(item.id)
@@ -84,12 +111,15 @@ async function openAction(item, kind) {
   mode.value = kind
   answer.value = ''
   result.value = null
+  activeQuestion.value = null
+  exercises.value = []
   drawerOpen.value = true
   // 卡片必须是当前这条的：否则抽屉会显示上一条的题，提交却打到新条目
   if (!card.value || card.value.weak_point.id !== item.id) {
     card.value = null
     await loadCard(item.id)
   }
+  loadExercises(item.id)
 }
 
 function cardReady() {
@@ -106,30 +136,90 @@ async function submit() {
     ElMessage.warning('先写下你的回答')
     return
   }
-  if (!cardReady()) {
+  if (!activeQuestion.value && !cardReady()) {
     ElMessage.warning('题目还没加载完成，请稍候再提交')
     return
   }
   submitting.value = true
+  const draft = answer.value
   try {
-    const data =
-      mode.value === 'fix'
-        ? await growthApi.submitFix(point.id, answer.value)
-        : await growthApi.submitReview(point.id, {
-            answer: answer.value,
-            questionId: card.value?.review_question?.question_id ?? null,
-          })
-    result.value = { mode: mode.value, ...data }
-    ElMessage.success(data.message || (data.gap_covered ? '这条补上了' : '还没补到点上'))
-    // 抽屉要停在刚提交的这条上（它可能已经离开待修复队列）
+    let data = null
+    if (activeQuestion.value) {
+      // 用户自己挑了候选题：已进入复查阶段的走 review（推进记忆曲线），
+      // 还在待修复阶段的只走 practice（更新掌握度，不动排期）
+      data =
+        mode.value === 'review'
+          ? await growthApi.submitReview(point.id, {
+              answer: draft,
+              questionId: activeQuestion.value.question_id,
+            })
+          : await growthApi.submitPractice(point.id, {
+              answer: draft,
+              questionId: activeQuestion.value.question_id,
+            })
+      result.value = { mode: 'practice', ...data }
+    } else if (mode.value === 'fix') {
+      data = await growthApi.submitFix(point.id, draft)
+      result.value = { mode: 'fix', ...data }
+    } else {
+      data = await growthApi.submitReview(point.id, {
+        answer: draft,
+        questionId: card.value?.review_question?.question_id ?? null,
+      })
+      result.value = { mode: 'review', ...data }
+    }
+
+    ElMessage.success(resultMessage())
+    // 提交后立刻清空输入并把结果滚进视野：否则输入框还留着原文，
+    // 用户会以为"根本没提交成功"
+    answer.value = ''
     if (data.weak_point) selected.value = data.weak_point
+    await nextTick()
+    resultEl.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     await loadAll(false)
   } catch (err) {
+    if (err?.status === 409) {
+      // 状态被别的操作推进了（例如这条已经修复），对用户来说不是"提交失败"
+      ElMessage.info(err.message || '这条状态已变化，已为你刷新队列')
+      drawerOpen.value = false
+      await loadAll(false)
+      return
+    }
     ElMessage.error(err?.message || '提交失败，请稍后重试')
   } finally {
     submitting.value = false
   }
 }
+
+function resultMessage() {
+  const data = result.value
+  if (!data) return ''
+  if (data.mode === 'practice') {
+    const before = Number(data.mastery_before ?? 0)
+    const after = Number(data.mastery_after ?? 0)
+    const delta = after - before
+    return `已记录：掌握度 ${before} → ${after}（${delta >= 0 ? '+' : ''}${delta}）`
+  }
+  return data.message || (data.gap_covered ? '这条补上了' : '还没补到点上')
+}
+
+function pickAgain() {
+  result.value = null
+  answer.value = ''
+  activeQuestion.value = null
+}
+
+const resultPillText = computed(() => {
+  if (!result.value) return ''
+  if (result.value.mode === 'practice') return '已记录'
+  return result.value.gap_covered ? '这条补上了' : '还没补到点上'
+})
+
+const resultPillTone = computed(() => {
+  if (!result.value) return 'pill--soft'
+  if (result.value.mode === 'practice') return 'pill--accent'
+  return result.value.gap_covered ? 'pill--accent' : 'pill--sev-high'
+})
 
 function statusMeta(item) {
   return WEAK_STATUS_META[item?.status] || WEAK_STATUS_META.open
@@ -393,7 +483,9 @@ onMounted(() => loadAll())
             ×
           </button>
           <div class="practice__tags">
-            <span class="pill pill--primary">{{ mode === 'fix' ? '补一句' : '变体复查' }}</span>
+            <span class="pill pill--primary">
+              {{ activeQuestion ? '自由练习' : mode === 'fix' ? '补一句' : '变体复查' }}
+            </span>
             <span class="pill" :class="`pill--status-${statusMeta(selected).tone}`">
               {{ statusMeta(selected).label }}
             </span>
@@ -401,9 +493,11 @@ onMounted(() => loadAll())
           <h2>{{ selected.topic }}</h2>
           <p class="practice__sub">
             {{
-              mode === 'fix'
-                ? '只补缺的那一条，不用重答整道题'
-                : '换了一道题，重点看这条缺口还在不在'
+              activeQuestion
+                ? '你挑了其中一道，答完按整题判卷，只影响掌握度'
+                : mode === 'fix'
+                  ? '只补缺的那一条，不用重答整道题'
+                  : '换了一道题，重点看这条缺口还在不在'
             }}
           </p>
         </header>
@@ -411,7 +505,32 @@ onMounted(() => loadAll())
         <div class="practice__body">
           <p v-if="cardLoading" class="practice__loading">正在取题…</p>
 
-          <div v-if="mode === 'fix'" class="block block--gap">
+          <div v-if="exercises.length" class="picker">
+            <div class="picker__head">
+              <p class="block__label">这个考点的候选题</p>
+              <span class="picker__count">{{ exercises.length }} 道 · 点一道开始答</span>
+            </div>
+            <div class="picker__list">
+              <button
+                v-for="ex in exercises"
+                :key="ex.question_id || ex.title"
+                type="button"
+                class="picker__item"
+                :class="{ 'picker__item--active': activeQuestion?.question_id === ex.question_id }"
+                @click="selectQuestion(ex)"
+              >
+                <span class="picker__title">{{ ex.title }}</span>
+                <span class="picker__meta">{{ ex.type }} · {{ ex.difficulty }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div v-if="activeQuestion" class="block">
+            <p class="block__label">当前作答</p>
+            <p class="block__text">{{ activeQuestion.title }}</p>
+          </div>
+
+          <div v-else-if="mode === 'fix'" class="block block--gap">
             <p class="block__label">要补的那一点（判卷只看这段）</p>
             <p class="block__text">
               {{ card?.fix_prompt || selected.gap_point || '未记录具体缺口' }}
@@ -429,7 +548,7 @@ onMounted(() => loadAll())
           </div>
 
           <div
-            v-if="mode === 'fix' && (card?.source?.quote || card?.source?.answer)"
+            v-if="!activeQuestion && mode === 'fix' && (card?.source?.quote || card?.source?.answer)"
             class="block block--quote"
           >
             <p class="block__label">上次你是这么说的</p>
@@ -445,36 +564,42 @@ onMounted(() => loadAll())
             maxlength="2000"
             show-word-limit
             resize="none"
+            :disabled="Boolean(result)"
             :placeholder="
-              mode === 'fix'
-                ? '用 1-3 句话把这一点补上…'
-                : '不看原文，用自己的话讲一遍…'
+              activeQuestion
+                ? '按整题回答，讲清机制、边界和取舍…'
+                : mode === 'fix'
+                  ? '用 1-3 句话把这一点补上…'
+                  : '不看原文，用自己的话讲一遍…'
             "
           />
 
           <div class="practice__actions">
-            <span class="practice__hint">判卷只看这一条缺口，不重判整题</span>
+            <span class="practice__hint">
+              {{
+                activeQuestion
+                  ? '提交后按整题判卷，只更掌握度、不动复习排期'
+                  : '判卷只看这一条缺口，不重判整题'
+              }}
+            </span>
             <el-button
               type="primary"
               :loading="submitting"
-              :disabled="!cardReady()"
+              :disabled="Boolean(result) || (!activeQuestion && !cardReady())"
               @click="submit"
             >
-              {{ mode === 'fix' ? '提交补法' : '提交复查' }}
+              {{
+                activeQuestion ? '提交这道题' : mode === 'fix' ? '提交补法' : '提交复查'
+              }}
             </el-button>
           </div>
 
-          <div v-if="result" class="result">
+          <div v-if="result" ref="resultEl" class="result">
             <div class="result__head">
-              <span
-                class="pill"
-                :class="result.gap_covered ? 'pill--accent' : 'pill--sev-high'"
-              >
-                {{ result.gap_covered ? '这条补上了' : '还没补到点上' }}
-              </span>
+              <span class="pill" :class="resultPillTone">{{ resultPillText }}</span>
               <span class="result__verdict">{{ verdictLabel(result.judgement.verdict) }}</span>
             </div>
-            <p class="result__message">{{ result.message }}</p>
+            <p class="result__message">{{ resultMessage() }}</p>
 
             <div v-if="result.mode === 'fix'" class="result__diff">
               <div>
@@ -497,6 +622,9 @@ onMounted(() => loadAll())
               下次复查：{{ formatDate(result.weak_point.next_review_at) }} · 第
               {{ result.weak_point.review_stage }} 阶段
             </p>
+            <el-button class="result__again" size="small" @click="pickAgain">
+              换一道题继续练
+            </el-button>
           </div>
         </div>
 
@@ -860,6 +988,70 @@ onMounted(() => loadAll())
   margin-top: 4px;
   font-size: 10px;
   color: var(--ink-4);
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.picker__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.picker__count {
+  font-size: 10px;
+  color: var(--ink-4);
+}
+
+.picker__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 208px;
+  overflow-y: auto;
+}
+
+.picker__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 9px 11px;
+  text-align: left;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.picker__item:hover {
+  border-color: var(--accent-line, var(--line));
+}
+
+.picker__item--active {
+  border-color: var(--accent, #5b5bd6);
+  background: #f4f3ff;
+}
+
+.picker__title {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-1);
+}
+
+.picker__meta {
+  font-size: 10px;
+  color: var(--ink-4);
+}
+
+.result__again {
+  margin-top: 10px;
 }
 
 .gapcard__foot {

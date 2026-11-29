@@ -11,6 +11,7 @@
 语义是否等价不归它管——那属于模型判断。
 """
 
+import re
 import unicodedata
 from dataclasses import dataclass
 from difflib import SequenceMatcher
@@ -18,6 +19,8 @@ from difflib import SequenceMatcher
 # 只去掉"排版差异"，不去掉实义字符：空白、常见中英文标点
 _IGNORABLE = set(" \t\r\n\u3000，。！？；：、,.!?;:\"'“”‘’（）()[]【】<>《》—-·…/\\|~`@#$%^&*+=_")
 _MIN_QUOTE = 4
+# 模型抄引用时常用省略号跳过中间内容："前半句……后半句"
+_SPLIT_ELLIPSIS = re.compile(r"(?:\.{2,}|…+|⋯+)")
 
 
 @dataclass(slots=True)
@@ -62,14 +65,38 @@ def locate_quote(quote: str, source: str) -> QuoteMatch:
 
     定位策略（从严格到宽松）：
     1. 规范化后完全包含 → 1.0；
-    2. 用最长公共块定位锚点，再取锚点附近的窗口算相似度；
-    3. 都失败 → 返回 0 分与空片段。
+    2. 引用里带省略号的，按段定位后合并（模型常写"前半句……后半句"）；
+    3. 用最长公共块定位锚点，再取锚点附近的窗口算相似度；
+    4. 都失败 → 返回 0 分与空片段。
     """
     raw_quote = (quote or "").strip()
     if len(raw_quote) < _MIN_QUOTE or not (source or "").strip():
         return QuoteMatch(0.0, "", -1, -1)
 
-    quote_c, _ = _compact(raw_quote)
+    direct = _locate_continuous(raw_quote, source)
+    if direct.grounded:
+        return direct
+
+    # 省略号是"此处省略了一段"的语义标记，不是排版噪声。若按连续文本去匹配，
+    # 两段原文会被强行拼接，永远定位不到，真实引用反而被判成"无法核实"并封顶 70。
+    parts = [part.strip() for part in _SPLIT_ELLIPSIS.split(raw_quote)]
+    parts = [part for part in parts if len(_compact(part)[0]) >= _MIN_QUOTE]
+    if len(parts) >= 2:
+        matches = [_locate_continuous(part, source) for part in parts]
+        if all(match.grounded for match in matches):
+            return QuoteMatch(
+                score=min(match.score for match in matches),
+                text="…".join(match.text for match in matches),
+                start=matches[0].start,
+                end=matches[-1].end,
+            )
+
+    return direct
+
+
+def _locate_continuous(quote: str, source: str) -> QuoteMatch:
+    """把 quote 当作一段连续文本定位（不含分段语义）。"""
+    quote_c, _ = _compact(quote)
     if len(quote_c) < _MIN_QUOTE:
         return QuoteMatch(0.0, "", -1, -1)
     source_c, source_map = _compact(source)

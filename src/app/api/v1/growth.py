@@ -115,6 +115,7 @@ def exercises(
     with_content: bool = Query(
         default=True, description="false 时不调模型，只返回题库推荐的降级讲解（列表预取用）"
     ),
+    limit: int = Query(default=4, ge=1, le=12, description="候选题数量上限"),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -125,6 +126,7 @@ def exercises(
             user_id=user.id,
             weak_point_id=weak_point_id,
             with_content=with_content,
+            limit=limit,
         )
     except GrowthError as exc:
         raise _http_error(exc) from exc

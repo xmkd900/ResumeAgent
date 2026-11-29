@@ -551,11 +551,28 @@ def _asked_claim_ids(turns: list[InterviewTurn]) -> set[int]:
     return {turn.claim_id for turn in turns if turn.claim_id is not None}
 
 
+def _followup_streak(turns: list[InterviewTurn]) -> int:
+    """最近连续追问了几轮（遇到换题就断）。"""
+    streak = 0
+    for turn in reversed(turns):
+        if turn.action == "followup":
+            streak += 1
+            continue
+        if turn.answer:
+            break
+    return streak
+
+
 def _pending_probe(turns: list[InterviewTurn]) -> str:
     """上一轮回答里最该验真的那一点；没有就返回空串。
 
-    追问深度到 3 层还没问出来，基本可以判定这块是空的，
-    再往下钻只会变成拷问，所以到此为止。
+    验真的目的是区分"真做过"和"背过"，不是把人问倒。以下情况停止追问：
+    - 追问深度到 3 层；
+    - 候选人自己承认不会（declared_unknown）；
+    - 连续两次追问都被判 bad —— 这块确实空白，再追一次也只是换种问法重复羞辱。
+
+    最后一条是修 2026-11-26 观察到的问题：对"延迟双删的延迟时间"连续追问 3 轮，
+    分数 0 → 22 → 更低，每轮都换措辞但同一个点毫无进展。
     """
     last_answered = next((turn for turn in reversed(turns) if turn.answer), None)
     if last_answered is None or last_answered.depth >= 3:
@@ -563,7 +580,37 @@ def _pending_probe(turns: list[InterviewTurn]) -> str:
     judgement = last_answered.judgement or {}
     if not judgement.get("probe_needed"):
         return ""
+    if judgement.get("declared_unknown"):
+        return ""
+    if _probe_stalled(turns):
+        return ""
     return str(judgement.get("probe_target") or "").strip()
+
+
+def _followup_hint(turns: list[InterviewTurn]) -> str:
+    """连续追问达到 2 次时给模型一句换方向的提示（不硬拦，避免整轮失败）。"""
+    streak = _followup_streak(turns)
+    if streak < 2:
+        return "无"
+    return (
+        f"已连续追问 {streak} 次。本轮应换考点或换一个明显不同的角度，"
+        "不要再用不同措辞问同一件事；如果确实需要收尾，可以结束本场。"
+    )
+
+
+def _probe_stalled(turns: list[InterviewTurn]) -> bool:
+    """连续两轮追问都判 bad：说明候选人确实不会，不该继续在同一个点上纠缠。
+
+    注意只统计"连续"的追问轮：一旦中间出现过换题（ask/open），
+    或者其中一轮不是 bad，都说明还有信息增量，应继续验真。
+    """
+    answered = [turn for turn in turns if turn.answer]
+    if len(answered) < 2:
+        return False
+    last, prev = answered[-1], answered[-2]
+    if last.action != "followup" or prev.action != "followup":
+        return False
+    return last.verdict == "bad" and prev.verdict == "bad"
 
 
 def decide(
@@ -612,6 +659,7 @@ def decide(
         f"【最近一次回答】"
         f"{_squash(last_answered.answer, 300) if last_answered and last_answered.answer else '（无）'}\n"
         f"【待验真】{pending_probe or '无，这段回答没有明显站不住的地方'}\n"
+        f"【连续追问】{_followup_hint(turns)}\n"
         f"【到期复查】\n{_render_due(briefing)}\n"
     )
     if note:

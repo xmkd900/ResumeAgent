@@ -33,6 +33,8 @@ const {
   pausing,
   paused,
   answerStage,
+  answerStages,
+  answerElapsed,
   error,
   asked,
   maxQuestions,
@@ -410,13 +412,13 @@ function dimTone(percent) {
             </div>
 
             <div v-if="msg.judgement" class="feedback">
-              <div class="feedback__head">
+              <div class="feedback__head feedback__seg" style="--i: 0">
                 <span class="pill" :class="`verdict verdict--${msg.judgement.verdict}`">
                   {{ verdictLabel(msg.judgement.verdict) }}
                 </span>
                 <span class="feedback__label">本轮反馈</span>
               </div>
-              <div class="feedback__cols">
+              <div class="feedback__cols feedback__seg" style="--i: 1">
                 <div class="feedback__col">
                   <p class="feedback__title feedback__title--hit">命中要点</p>
                   <ul>
@@ -436,13 +438,13 @@ function dimTone(percent) {
                   </ul>
                 </div>
               </div>
-              <div v-if="msg.judgement.partials.length" class="feedback__partials">
+              <div v-if="msg.judgement.partials.length" class="feedback__partials feedback__seg" style="--i: 2">
                 <span class="feedback__partials-label">部分覆盖</span>
                 <span v-for="item in msg.judgement.partials" :key="item" class="feedback__partial">
                   {{ item }}
                 </span>
               </div>
-              <div v-if="msg.judgement.dimensions.length" class="feedback__dims">
+              <div v-if="msg.judgement.dimensions.length" class="feedback__dims feedback__seg" style="--i: 3">
                 <div v-for="dim in msg.judgement.dimensions" :key="dim.key" class="dim">
                   <span class="dim__label">{{ dim.label }}</span>
                   <span class="dim__bar">
@@ -451,7 +453,9 @@ function dimTone(percent) {
                   <span class="dim__value num">{{ dim.value }}/{{ dim.max }}</span>
                 </div>
               </div>
-              <p v-if="msg.judgement.feedback" class="feedback__note">{{ msg.judgement.feedback }}</p>
+              <p v-if="msg.judgement.feedback" class="feedback__note feedback__seg" style="--i: 4">
+                {{ msg.judgement.feedback }}
+              </p>
             </div>
           </template>
 
@@ -462,8 +466,27 @@ function dimTone(percent) {
 
         <div class="composer">
           <div v-if="answering" class="composer__stage">
-            <span class="dot dot--live" />
-            <span>{{ answerStage || '面试官正在思考…' }}</span>
+            <div class="stages">
+              <div class="stages__head">
+                <span class="dot dot--live" />
+                <span>{{ answerStage || '面试官正在思考…' }}</span>
+                <span class="stages__timer num">{{ answerElapsed }}s</span>
+              </div>
+              <ul v-if="answerStages.length" class="stages__list">
+                <li
+                  v-for="(item, index) in answerStages"
+                  :key="`${item.node}-${index}`"
+                  class="stage"
+                  :class="`stage--${item.status}`"
+                >
+                  <span class="stage__mark">{{ item.status === 'done' ? '✓' : '●' }}</span>
+                  <span class="stage__label">{{ item.label }}</span>
+                  <span v-if="item.ms !== null" class="stage__ms num">
+                    {{ (item.ms / 1000).toFixed(1) }}s
+                  </span>
+                </li>
+              </ul>
+            </div>
           </div>
           <div v-if="paused" class="composer__paused">
             面试已暂停 · 点上方「继续面试」接着答
@@ -1223,6 +1246,98 @@ function dimTone(percent) {
   background: var(--surface-3);
   font-size: 12px;
   color: var(--ink-2);
+}
+
+.stages {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.stages__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.stages__timer {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.stages__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-4);
+  line-height: 1.6;
+}
+
+.stage--active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stage--done {
+  color: var(--ink-3);
+}
+
+.stage__mark {
+  width: 12px;
+  text-align: center;
+  font-size: 10px;
+}
+
+.stage--active .stage__mark {
+  color: var(--primary);
+  animation: stage-pulse 1.2s ease-in-out infinite;
+}
+
+.stage--done .stage__mark {
+  color: #0b7269;
+}
+
+.stage__ms {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes stage-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.feedback__seg {
+  animation: feedback-in 0.26s ease both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .composer__paused {

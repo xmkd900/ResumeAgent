@@ -23,7 +23,7 @@ services:
       - "6380:6379"
 
   qdrant:
-    image: qdrant/qdrant:v1.7.4
+    image: qdrant/qdrant:v1.15.4
     restart: unless-stopped
     container_name: qdrant
     volumes:

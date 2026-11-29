@@ -1,4 +1,4 @@
-import { computed, nextTick, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
 import { interviewApi, streamAnswer } from '@/api/interviews'
@@ -14,6 +14,15 @@ const STAGE_LABELS = {
   compose: { start: '正在挑选最合适的一道…', done: '正在整理问法…' },
   persist: { start: '正在整理问题…', done: '正在准备下一题…' },
   finish: { start: '正在收尾评估…', done: '评估完成' },
+}
+
+const NODE_LABELS = {
+  judge: '判卷',
+  director: '决定下一题',
+  search: '检索题库',
+  compose: '组织问法',
+  persist: '记录本轮',
+  finish: '收尾评估',
 }
 
 function stageLabel(event) {
@@ -135,6 +144,61 @@ export function useInterviewSession() {
   const finishing = ref(false)
   const pausing = ref(false)
   const answerStage = ref('')
+  // 阶段清单：逐条展示"做到哪一步、这一步花了多久"，替代原来的一行文字
+  const answerStages = ref([])
+  const answerElapsed = ref(0)
+  let elapsedTimer = null
+  let stageClock = 0
+
+  function stopAnswerClock() {
+    if (elapsedTimer) {
+      clearInterval(elapsedTimer)
+      elapsedTimer = null
+    }
+  }
+
+  function startAnswerClock() {
+    stopAnswerClock()
+    answerStages.value = []
+    answerElapsed.value = 0
+    stageClock = Date.now()
+    elapsedTimer = setInterval(() => {
+      answerElapsed.value = Math.round((Date.now() - stageClock) / 1000)
+    }, 500)
+  }
+
+  function applyStage(event) {
+    const node = event.node || ''
+    const label = NODE_LABELS[node] || node || '处理中'
+    const list = answerStages.value
+    let item = list.find((entry) => entry.node === node)
+
+    if (event.status === 'start') {
+      // 节点串行执行：新阶段开始时，上一个还在进行中的阶段视为完成
+      list.forEach((entry) => {
+        if (entry.status === 'active' && entry.node !== node) entry.status = 'done'
+      })
+      if (!item) {
+        item = { node, label, status: 'active', ms: null, startedAt: Date.now() }
+        list.push(item)
+      } else {
+        item.status = 'active'
+        item.startedAt = Date.now()
+      }
+    } else {
+      if (!item) {
+        item = { node, label, status: 'done', ms: null, startedAt: Date.now() }
+        list.push(item)
+      }
+      if (item.status !== 'done' && item.startedAt) {
+        item.ms = Date.now() - item.startedAt
+      }
+      item.status = 'done'
+    }
+    answerStage.value = stageLabel(event)
+  }
+
+  onUnmounted(stopAnswerClock)
   const error = ref('')
 
   const asked = computed(() => Number(session.value?.asked_count) || 0)
@@ -255,13 +319,14 @@ export function useInterviewSession() {
 
     answering.value = true
     error.value = ''
+    startAnswerClock()
     const tempId = `temp-${Date.now()}`
     messages.value.push({ id: tempId, role: 'candidate', content, judgement: null })
 
     try {
       const result = await streamAnswer(session.value.id, content, {
         onEvent: (event) => {
-          if (event.type === 'stage') answerStage.value = stageLabel(event)
+          if (event.type === 'stage') applyStage(event)
         },
       })
       const message = messages.value.find((item) => item.id === tempId)
@@ -298,6 +363,7 @@ export function useInterviewSession() {
     } finally {
       answering.value = false
       answerStage.value = ''
+      stopAnswerClock()
     }
   }
 
@@ -372,6 +438,8 @@ export function useInterviewSession() {
     pausing,
     paused,
     answerStage,
+    answerStages,
+    answerElapsed,
     error,
     asked,
     maxQuestions,

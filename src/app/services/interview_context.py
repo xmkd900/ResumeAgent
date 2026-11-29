@@ -16,7 +16,9 @@ import jieba
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.models import DiagnosisReport, InterviewQuestion, Resume, ResumeClaim
+from app.services import vector_store
 
 FRONTEND_KEYWORDS = ("前端", "frontend", "vue", "react")
 AGENT_KEYWORDS = ("agent", "大模型", "llm", "ai开发", "ai 开发", "智能体")
@@ -287,6 +289,8 @@ class SearchOutcome:
     reasons: list[str] = field(default_factory=list)
     top_score: float = 0.0
     filtered_out: int = 0
+    # 本次结果是否来自"BM25 无结果后的向量补位"（便于日志与消融）
+    vector_used: bool = False
 
 
 def _normalize(text: str) -> str:
@@ -424,6 +428,32 @@ def _filter_relevance(
     return kept, top, len(questions) - len(kept)
 
 
+def _vector_fallback(
+    pool: list[InterviewQuestion], query: str, *, domain: str, limit: int
+) -> list[InterviewQuestion]:
+    """BM25 完全无结果时的语义兜底。
+
+    只在 `ENABLE_VECTOR_SEARCH=true` 且索引可用时生效；任何异常都返回空，
+    不让向量层的问题影响主链路。
+
+    为什么只做"补位"而不融合排序：同一题库上实测等权 RRF 会把归一化召回
+    从 0.886 拉到 0.791（语义模型对术语密集的技术题区分度不足）。补位方式
+    金标召回不变、口语化查询多召回约 16%（ADR-009）。
+    """
+    if not settings.ENABLE_VECTOR_SEARCH or not (query or "").strip():
+        return []
+    try:
+        hits = vector_store.search_question_ids(query, domain=domain, limit=limit)
+    except vector_store.VectorStoreError:
+        return []
+    except Exception:  # noqa: BLE001  向量层任何异常都降级
+        return []
+    if not hits:
+        return []
+    by_id = {question.id: question for question in pool}
+    return [by_id[qid] for qid, _ in hits if qid in by_id]
+
+
 def search_bank_outcome(
     db: Session,
     *,
@@ -509,6 +539,24 @@ def search_bank_outcome(
         pool, scores, coverage, min_coverage=min_coverage
     )
     if not kept:
+        vector_fallback = _vector_fallback(pool, query, domain=domain, limit=limit)
+        if vector_fallback:
+            return SearchOutcome(
+                vector_fallback,
+                degraded=True,
+                competency_missed=competency_missed,
+                difficulty_missed=difficulty_missed,
+                reasons=reasons
+                + [
+                    (
+                        f"查询词覆盖率不足 {min_coverage:.0%}，"
+                        f"已用向量检索补位 {len(vector_fallback)} 道"
+                    )
+                ],
+                top_score=top_score,
+                filtered_out=len(pool),
+                vector_used=True,
+            )
         return SearchOutcome(
             [],
             degraded=True,

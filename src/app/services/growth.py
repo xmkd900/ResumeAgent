@@ -47,6 +47,7 @@ from app.schemas.growth import (
     WeakPointStatsOut,
 )
 from app.schemas.interview import JudgementOut
+from app.services import knowledge
 from app.services.interview_context import resolve_domain, tokenize
 from app.services.interview_judge import JudgeError, judge_answer
 
@@ -432,18 +433,31 @@ def _free_exercise(weak_point: WeakPoint) -> ExerciseOut:
 
 
 def _fallback_content(
-    weak_point: WeakPoint, questions: list[InterviewQuestion]
+    weak_point: WeakPoint,
+    questions: list[InterviewQuestion],
+    hits: list | None = None,
 ) -> PracticeContentOut:
+    """不调模型的讲解：优先用知识库条目，其次题库要点。
+
+    以前只用题库的 expected_points 拼两句话，内容是给判卷写的、不是给讲解写的，
+    读起来很干。知识库条目自带机制/边界/误区，且带出处。
+    """
+    relevant = _pick_relevant(hits or [], weak_point.topic)
+    hits = [relevant] if relevant is not None else []
     intro: list[str] = []
-    if questions:
+    for index, hit in enumerate(hits[:2], start=1):
+        intro.append(f"{_condense(hit.answer, 130)}[{index}]")
+
+    if questions and len(intro) < 2:
         points = [
             str(item)
             for item in (questions[0].expected_points or [])
             if str(item).strip()
         ][:3]
         if points:
+            offset = len(hits[:2])
             intro.append(
-                f"题库里这块的核心要求是：{'；'.join(points)}[1]。"
+                f"题库里这块的评分要点是：{'；'.join(points)}[{offset + 1}]。"
                 "先按这个顺序把因果讲成一条线，再补自己的例子。"
             )
     if weak_point.last_evidence:
@@ -459,29 +473,114 @@ def _fallback_content(
     return PracticeContentOut(
         intro=intro[:2],
         question=f"不看上文，用三句话讲清「{weak_point.topic}」的核心机制与取舍。",
-        sources=_sources_of(questions, weak_point),
+        sources=_sources_of(hits[:2], questions, weak_point),
     )
 
 
+# 缺口描述里的通用词：它们来自判卷模板，不是检索线索，拼进 query 会把语义带偏
+GENERIC_GAP_MARKERS = (
+    "结合具体场景",
+    "核心机制说清楚",
+    "适用边界与代价",
+    "没讲到",
+    "只讲了一半",
+    "没有讲到关键细节",
+)
+
+
+def _knowledge_query(weak_point: WeakPoint) -> str:
+    """检索词：主题必须用；缺口只有在「具体」时才拼上。"""
+    topic = (weak_point.topic or "").strip()
+    gap = (weak_point.gap_point or "").strip()
+    if not gap or len(gap) > 40:
+        return topic
+    if any(marker in gap for marker in GENERIC_GAP_MARKERS):
+        return topic
+    return f"{topic} {gap}".strip()
+
+
+def _knowledge_hits(db: Session, weak_point: WeakPoint, limit: int = 2) -> list:
+    """按「能力项（+ 具体缺口）」检索知识库；失败返回空，讲解退回题库要点。"""
+    query = _knowledge_query(weak_point)
+    if not query:
+        return []
+    try:
+        return knowledge.search(db, query, limit=limit)
+    except Exception:  # noqa: BLE001  知识库不可用不能影响练习页
+        logger.info("知识库检索失败，讲解退回题库要点")
+        return []
+
+
+def _pick_relevant(hits: list, topic: str):
+    """从检索结果里挑出「确实在讲这个主题」的条目。
+
+    为什么需要这层：缺口文本里常混着「结合具体场景说明」这类通用词，
+    向量检索会因此漂移到相邻主题（查「事务隔离」命中「分布式事务」）。
+    宁可没有讲解，也不要给错的讲解——错讲解比没有讲解危害更大。
+    """
+    tokens = {token for token in tokenize(topic or "") if len(token) >= 2}
+    if not tokens:
+        return hits[0] if hits else None
+    need = min(2, len(tokens))
+    for hit in hits:
+        haystack = " ".join(
+            [hit.question or "", hit.document_title or "", " ".join(hit.tags or [])]
+        )
+        overlap = tokens & set(tokenize(haystack))
+        if len(overlap) >= need:
+            return hit
+    return None
+
+
+def _condense(text: str, limit: int = 130) -> str:
+    """取一段话的前若干字，尽量在句号处断开，避免半句截断。"""
+    body = " ".join((text or "").split())
+    if len(body) <= limit:
+        return body
+    cut = body[:limit]
+    for sep in ("。", "；", "！", "？"):
+        pos = cut.rfind(sep)
+        if pos >= int(limit * 0.6):
+            return cut[: pos + 1]
+    return cut
+
+
 def _sources_of(
-    questions: list[InterviewQuestion], weak_point: WeakPoint
+    hits: list, questions: list[InterviewQuestion], weak_point: WeakPoint
 ) -> list[ExerciseSourceOut]:
-    if not questions:
-        return [
+    """来源列表：知识库在前（讲解主要依据），题库在后（出题依据）。
+
+    顺序必须与 `_fallback_content` / `_materials` 里的引用编号一致，
+    否则前端会把 [n] 渲染到错误的出处上。
+    """
+    sources: list[ExerciseSourceOut] = []
+    for index, hit in enumerate(hits, start=1):
+        sources.append(
+            ExerciseSourceOut(
+                idx=index,
+                title=f"知识库 · {hit.document_title}",
+                meta=hit.source or "知识库条目",
+            )
+        )
+    offset = len(sources)
+    if questions:
+        for index, question in enumerate(questions[:3], start=1):
+            sources.append(
+                ExerciseSourceOut(
+                    idx=offset + index,
+                    title=f"内部题库 · {question.topic or question.competency}",
+                    meta=f"第 {question.id} 题 · {question.difficulty}",
+                )
+            )
+    if not sources:
+        sources.append(
             ExerciseSourceOut(
                 idx=1,
                 title=f"薄弱点档案 · {weak_point.topic}",
                 meta="来自最近一次面试判卷",
             )
-        ]
-    return [
-        ExerciseSourceOut(
-            idx=index,
-            title=f"内部题库 · {question.topic or question.competency}",
-            meta=f"第 {question.id} 题 · {question.difficulty}",
         )
-        for index, question in enumerate(questions[:3], start=1)
-    ]
+    return sources
 
 
 class _ContentDraft(BaseModel):
@@ -502,9 +601,18 @@ CONTENT_SYSTEM_PROMPT = """你是技术面试辅导老师。根据给定资料�
 {"intro": ["第一段", "第二段"], "question": "复述题"}"""
 
 
-def _materials(questions: list[InterviewQuestion]) -> str:
+def _materials(questions: list[InterviewQuestion], hits: list | None = None) -> str:
+    """给模型的资料：知识库条目在前（讲解依据），题库要点在后（考点锚点）。"""
     lines: list[str] = []
-    for index, question in enumerate(questions[:3], start=1):
+    index = 1
+    for hit in hits or []:
+        lines.append(
+            f"[{index}] 知识库：{hit.question}\n"
+            f"    出处：{hit.document_title}（{hit.source}）\n"
+            f"    讲解：{_condense(hit.answer, 220)}"
+        )
+        index += 1
+    for question in questions[:3]:
         points = "；".join(
             str(item) for item in (question.expected_points or []) if str(item).strip()
         )
@@ -513,6 +621,7 @@ def _materials(questions: list[InterviewQuestion]) -> str:
             f"    能力项：{question.competency}；难度：{question.difficulty}\n"
             f"    评分要点：{points or '（无）'}"
         )
+        index += 1
     return "\n".join(lines)
 
 
@@ -526,10 +635,15 @@ def _clean_citations(text: str, allowed: int) -> str:
 
 
 def _generate_content(
-    weak_point: WeakPoint, questions: list[InterviewQuestion]
+    weak_point: WeakPoint,
+    questions: list[InterviewQuestion],
+    hits: list | None = None,
 ) -> PracticeContentOut | None:
     """让模型写讲解；任何失败都返回 None，由调用方降级。"""
-    if not questions or not (settings.LLM_API_KEY or "").strip():
+    hits = hits or []
+    if not questions and not hits:
+        return None
+    if not (settings.LLM_API_KEY or "").strip():
         return None
     messages = [
         {"role": "system", "content": CONTENT_SYSTEM_PROMPT},
@@ -538,7 +652,7 @@ def _generate_content(
             "content": (
                 f"<weak_point>{weak_point.topic}</weak_point>\n"
                 f"<last_evidence>{weak_point.last_evidence or '无'}</last_evidence>\n"
-                f"<materials>\n{_materials(questions)}\n</materials>"
+                f"<materials>\n{_materials(questions, hits)}\n</materials>"
             ),
         },
     ]
@@ -549,7 +663,7 @@ def _generate_content(
         logger.warning("练习讲解生成失败，改用题库要点：%s", exc)
         return None
 
-    sources = _sources_of(questions, weak_point)
+    sources = _sources_of(hits, questions, weak_point)
     intro = [
         _clean_citations(str(paragraph).strip(), len(sources))[:240]
         for paragraph in draft.intro
@@ -562,12 +676,20 @@ def _generate_content(
 
 
 def build_exercises(
-    db: Session, *, user_id: int, weak_point_id: int, with_content: bool = True
+    db: Session,
+    *,
+    user_id: int,
+    weak_point_id: int,
+    with_content: bool = True,
+    limit: int = 4,
 ) -> WeakPointExercisesOut:
     """练习视图数据。
 
     with_content=False 时不调模型，只给题库推荐的 fallback 讲解——
     列表页预取用这个模式，避免"点一下左侧就烧一次 token"。
+
+    limit 只影响"候选题"列表长度：页面上要让用户自己挑一道来答，
+    给 4 道往往不够（同一考点常常有更多可用题）。
     """
     weak_point = get_owned(db, user_id=user_id, weak_point_id=weak_point_id)
     candidates = _related_questions(db, weak_point=weak_point)
@@ -579,14 +701,16 @@ def build_exercises(
             question,
             reason=f"匹配「{weak_point.topic}」，难度 {question.difficulty}，对应你当前的掌握度",
         )
-        for question in ordered[:4]
+        for question in ordered[: max(1, limit)]
     ]
     if not exercises:
         exercises = [_free_exercise(weak_point)]
 
+    # 知识库检索一次，供讲解与来源共用（with_content=false 时也要带出处）
+    kb_hits = _knowledge_hits(db, weak_point) if with_content else []
     content = (
-        _generate_content(weak_point, ordered[:3]) if with_content else None
-    ) or _fallback_content(weak_point, ordered)
+        _generate_content(weak_point, ordered[:3], kb_hits) if with_content else None
+    ) or _fallback_content(weak_point, ordered, kb_hits)
     return WeakPointExercisesOut(
         weak_point=to_out(weak_point), content=content, exercises=exercises
     )
@@ -989,8 +1113,16 @@ SUGGESTION_SYSTEM_PROMPT = """你是技术面试辅导老师。候选人上一�
 
 
 def _gap_suggestion(db: Session, weak_point: WeakPoint) -> str:
-    """缺口卡上的"一句正确补法"：有资料时让模型写，失败回退模板。"""
+    """缺口卡上的「一句正确补法」。
+
+    优先用知识库条目：它自带机制与边界，且能标出处，比让模型另写一段更可靠。
+    知识库没有对应条目时才走模型润色，最后退回模板。
+    """
     gap = (weak_point.gap_point or "").strip()
+    hits = _knowledge_hits(db, weak_point, limit=2)
+    hit = _pick_relevant(hits, weak_point.topic)
+    if hit is not None:
+        return f"{_condense(hit.answer, 160)}（出处：《{hit.document_title}》）"
     fallback = (
         f"这条缺口是「{gap}」。补法：先用一句话说清它是什么、解决什么问题，"
         "再补一个具体场景或取舍理由，不要只背名词解释。"

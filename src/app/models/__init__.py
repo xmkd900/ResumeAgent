@@ -3,6 +3,8 @@ from app.models.diagnosis_report import DiagnosisReport
 from app.models.interview_question import InterviewQuestion
 from app.models.interview_session import InterviewSession
 from app.models.interview_turn import InterviewTurn
+from app.models.kb_chunk import KbChunk
+from app.models.kb_document import KbDocument
 from app.models.resume import Resume
 from app.models.resume_claim import ResumeClaim
 from app.models.user import User
@@ -15,6 +17,8 @@ __all__ = [
     "InterviewQuestion",
     "InterviewSession",
     "InterviewTurn",
+    "KbChunk",
+    "KbDocument",
     "Resume",
     "ResumeClaim",
     "User",
