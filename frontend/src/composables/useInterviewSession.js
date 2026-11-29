@@ -1,7 +1,7 @@
 import { computed, nextTick, onUnmounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
-import { interviewApi, streamAnswer } from '@/api/interviews'
+import { interviewApi, streamAnswer, streamNextQuestion } from '@/api/interviews'
 import { listResumes } from '@/api/resumes'
 import { DIMENSION_META } from '@/constants'
 
@@ -144,6 +144,9 @@ export function useInterviewSession() {
   const finishing = ref(false)
   const pausing = ref(false)
   const answerStage = ref('')
+  // 判卷成功、下一题生成失败：保留判分，允许只重试"出题"
+  const needNextQuestion = ref(false)
+  const nextQuestionError = ref('')
   // 阶段清单：逐条展示"做到哪一步、这一步花了多久"，替代原来的一行文字
   const answerStages = ref([])
   const answerElapsed = ref(0)
@@ -248,6 +251,11 @@ export function useInterviewSession() {
     currentQuestion.value = normalizeQuestion(data.current_question)
     messages.value = buildMessages(data.turns)
     covered.value = data.covered_competencies || []
+    // 重新拉到的详情里已经有当前题，说明出题状态是完整的
+    if (currentQuestion.value) {
+      needNextQuestion.value = false
+      nextQuestionError.value = ''
+    }
   }
 
   async function loadResumes() {
@@ -313,12 +321,34 @@ export function useInterviewSession() {
     }
   }
 
+  function applyNextQuestion(result) {
+    if (!result?.next_question) return false
+    const next = normalizeQuestion(result.next_question)
+    currentQuestion.value = next
+    messages.value.push({
+      id: `q-${next.turnId || Date.now()}`,
+      role: 'interviewer',
+      content: next.content,
+      meta: next.competency,
+      judgement: null,
+    })
+    session.value = {
+      ...session.value,
+      asked_count: result.asked_count,
+      max_questions: result.max_questions,
+    }
+    scrollChat()
+    return true
+  }
+
   async function submitAnswer(text) {
     const content = String(text || '').trim()
     if (!content || !session.value || answering.value) return false
 
     answering.value = true
     error.value = ''
+    needNextQuestion.value = false
+    nextQuestionError.value = ''
     startAnswerClock()
     const tempId = `temp-${Date.now()}`
     messages.value.push({ id: tempId, role: 'candidate', content, judgement: null })
@@ -332,33 +362,56 @@ export function useInterviewSession() {
       const message = messages.value.find((item) => item.id === tempId)
       if (message) message.judgement = normalizeJudgement(result.judgement)
 
-      if (result.next_question) {
-        const next = normalizeQuestion(result.next_question)
-        currentQuestion.value = next
-        messages.value.push({
-          id: `q-${next.turnId || Date.now()}`,
-          role: 'interviewer',
-          content: next.content,
-          meta: next.competency,
-          judgement: null,
-        })
-        session.value = {
-          ...session.value,
-          asked_count: result.asked_count,
-          max_questions: result.max_questions,
-        }
-        scrollChat()
+      if (applyNextQuestion(result)) return true
+
+      if (result.finished) {
+        currentQuestion.value = null
+        await finishSession()
         return true
       }
 
+      if (result.degraded) {
+        // 判卷已经落库，前端保留判分并给出"只重试出题"的入口，
+        // 不要让用户重答同一道题
+        needNextQuestion.value = true
+        nextQuestionError.value = result.detail || ''
+        ElMessage.warning('判卷已完成，但下一题没生成出来，可点「重试出题」继续')
+        return true
+      }
+      return true
+    } catch (err) {
+      messages.value = messages.value.filter((item) => item.id !== tempId)
+      error.value = err?.message || '回答提交失败，请稍后重试'
+      return false
+    } finally {
+      answering.value = false
+      answerStage.value = ''
+      stopAnswerClock()
+    }
+  }
+
+  /** 判卷成功但出题失败时，只补出下一题，不重复判卷。 */
+  async function retryNextQuestion() {
+    if (!session.value || answering.value) return false
+    answering.value = true
+    error.value = ''
+    startAnswerClock()
+    try {
+      const result = await streamNextQuestion(session.value.id, {
+        onEvent: (event) => {
+          if (event.type === 'stage') applyStage(event)
+        },
+      })
+      needNextQuestion.value = false
+      nextQuestionError.value = ''
+      if (applyNextQuestion(result)) return true
       if (result.finished) {
         currentQuestion.value = null
         await finishSession()
       }
       return true
     } catch (err) {
-      messages.value = messages.value.filter((item) => item.id !== tempId)
-      error.value = err?.message || '回答提交失败，请稍后重试'
+      error.value = err?.message || '下一题生成失败，请稍后重试'
       return false
     } finally {
       answering.value = false
@@ -415,6 +468,8 @@ export function useInterviewSession() {
     evaluation.value = null
     covered.value = []
     error.value = ''
+    needNextQuestion.value = false
+    nextQuestionError.value = ''
     setup.jdText = ''
   }
 
@@ -440,6 +495,8 @@ export function useInterviewSession() {
     answerStage,
     answerStages,
     answerElapsed,
+    needNextQuestion,
+    nextQuestionError,
     error,
     asked,
     maxQuestions,
@@ -452,6 +509,7 @@ export function useInterviewSession() {
     loadResumes,
     startInterview,
     submitAnswer,
+    retryNextQuestion,
     pauseInterview,
     resumeInterview,
     finishSession,

@@ -63,19 +63,41 @@ def _collection_exists(client: Any, name: str | None = None) -> bool:
         return False
 
 
-def ensure_collection(client: Any) -> None:
+def ensure_collection(client: Any, name: str | None = None) -> None:
+    """建 collection；已存在时校验维度，不一致就明确报错。
+
+    维度校验必须在这里做：Qdrant 对维度不符的 upsert 只会返回 400，
+    而换 embedding 模型（尤其从小模型换到 1024/1536 维云端模型）时，
+    最容易被忽略的一步就是重建索引。
+    """
     from qdrant_client.models import Distance, VectorParams
 
-    name = settings.QDRANT_COLLECTION
-    if _collection_exists(client, name):
+    target = name or settings.QDRANT_COLLECTION
+    if _collection_exists(client, target):
+        _assert_dimension(client, target)
         return
     client.create_collection(
-        collection_name=name,
+        collection_name=target,
         vectors_config=VectorParams(
             size=settings.EMBEDDING_DIM, distance=Distance.COSINE
         ),
     )
-    logger.info("已创建 Qdrant collection %s", name)
+    logger.info("已创建 Qdrant collection %s（%s 维）", target, settings.EMBEDDING_DIM)
+
+
+def _assert_dimension(client: Any, name: str) -> None:
+    try:
+        info = client.get_collection(name)
+        vectors = info.config.params.vectors
+        size = vectors.size if hasattr(vectors, "size") else None
+    except Exception:  # noqa: BLE001  拿不到就交给后续写入去暴露
+        return
+    if size and int(size) != settings.EMBEDDING_DIM:
+        raise VectorStoreError(
+            f"collection {name} 的向量维度是 {size}，与 EMBEDDING_DIM="
+            f"{settings.EMBEDDING_DIM} 不一致。换 embedding 模型后必须重建索引："
+            "uv run python scripts/index_questions.py --rebuild"
+        )
 
 
 def collection_ready(client: Any | None = None) -> bool:

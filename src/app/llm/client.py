@@ -49,17 +49,38 @@ class LLMError(Exception):
         self.status_code = status_code
 
 
+def _tracing_enabled() -> bool:
+    return bool(settings.LANGSMITH_TRACING and (settings.LANGSMITH_API_KEY or "").strip())
+
+
 @lru_cache(maxsize=4)
-def _build_client(api_key: str, base_url: str, timeout: int) -> OpenAI:
-    return OpenAI(api_key=api_key, base_url=base_url, timeout=timeout)
+def _build_client(api_key: str, base_url: str, timeout: int, tracing: bool) -> Any:
+    client = OpenAI(api_key=api_key, base_url=base_url, timeout=timeout)
+    if not tracing:
+        return client
+    # 这里用的是手写 OpenAI client，不是 LangChain 的 ChatModel；
+    # LangGraph 的自动埋点只能看到节点，看不到 LLM 调用。wrap_openai 才会把
+    # messages / token / 耗时记进 trace，否则 LangSmith 上只有空壳节点。
+    try:
+        from langsmith.wrappers import wrap_openai
+    except ImportError:  # pragma: no cover - langsmith 随 langchain-core 安装
+        logger.warning("已开启 LangSmith tracing 但 langsmith 未安装，跳过包装")
+        return client
+    logger.info("LangSmith tracing 已包装 LLM 客户端")
+    return wrap_openai(client)
 
 
-def get_client() -> OpenAI:
+def get_client() -> Any:
     api_key = (settings.LLM_API_KEY or "").strip()
     if not api_key:
         raise LLMError("未配置 LLM_API_KEY，无法调用模型", status_code=503)
     # 缓存键包含配置值：改 .env 并重启后会生成新客户端，不会复用旧 key
-    return _build_client(api_key, settings.LLM_BASE_URL, settings.LLM_TIMEOUT_SECONDS)
+    return _build_client(
+        api_key,
+        settings.LLM_BASE_URL,
+        settings.LLM_TIMEOUT_SECONDS,
+        _tracing_enabled(),
+    )
 
 
 def _request(

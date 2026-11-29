@@ -24,8 +24,10 @@ from app.services.interview import (
     list_interviews,
     pause_interview,
     prepare_answer,
+    prepare_next_question,
     resume_interview,
     stream_answer,
+    stream_next_question,
     submit_answer,
 )
 from app.services.interview_director import DirectorError
@@ -120,6 +122,34 @@ def answer_stream(
 
     def event_stream():
         for item in stream_answer(db, session, payload.answer):
+            data = json.dumps(item["data"], ensure_ascii=False)
+            yield f"event: {item['event']}\ndata: {data}\n\n"
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+@router.post("/{session_id}/next-question/stream")
+def next_question_stream(
+    session_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """只补出下一题：上一次判卷成功、但出题失败时使用，不重复判卷。"""
+    try:
+        session = prepare_next_question(db, user_id=user.id, session_id=session_id)
+    except InterviewError as exc:
+        raise _http_error(exc) from exc
+
+    def event_stream():
+        for item in stream_next_question(db, session):
             data = json.dumps(item["data"], ensure_ascii=False)
             yield f"event: {item['event']}\ndata: {data}\n\n"
 

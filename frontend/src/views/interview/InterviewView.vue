@@ -8,6 +8,7 @@ import PageHeader from '@/components/PageHeader.vue'
 import ScoreRing from '@/components/ScoreRing.vue'
 import SectionCard from '@/components/SectionCard.vue'
 import { DECISION_META, VERDICT_META } from '@/constants'
+import { useInterviewHistory } from '@/composables/useInterviewHistory'
 import { useInterviewSession } from '@/composables/useInterviewSession'
 import { useSpeechInput } from '@/composables/useSpeechInput'
 
@@ -35,6 +36,9 @@ const {
   answerStage,
   answerStages,
   answerElapsed,
+  needNextQuestion,
+  nextQuestionError,
+  retryNextQuestion,
   error,
   asked,
   maxQuestions,
@@ -52,6 +56,47 @@ const {
   finishSession,
   restartInterview,
 } = useInterviewSession()
+
+// 历史面试：列表 + 单场对话回看（数据来自 /interviews 与 /interviews/{id}）
+const {
+  items: historyItems,
+  total: historyTotal,
+  loading: historyLoading,
+  loadingMore: historyLoadingMore,
+  error: historyError,
+  detail: historyDetail,
+  detailLoading: historyDetailLoading,
+  detailOpen: historyDetailOpen,
+  hasMore: hasMoreHistory,
+  load: loadHistory,
+  loadMore: loadMoreHistory,
+  open: openHistory,
+} = useInterviewHistory()
+
+const SESSION_STATUS_LABEL = {
+  ongoing: '进行中',
+  paused: '已暂停',
+  finished: '已完成',
+  aborted: '已中止',
+}
+
+function sessionStatusLabel(status) {
+  return SESSION_STATUS_LABEL[status] || status || '—'
+}
+
+function sessionStatusTone(status) {
+  if (status === 'finished') return 'pill--accent'
+  if (status === 'ongoing') return 'pill--primary'
+  return 'pill--soft'
+}
+
+function formatDateTime(value) {
+  if (!value) return '—'
+  const d = new Date(value)
+  if (Number.isNaN(d.getTime())) return '—'
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
 
 const BUDGET_OPTIONS = [6, 8, 10, 12, 16]
 
@@ -98,7 +143,10 @@ function handleKeydown(event) {
   handleSubmit()
 }
 
-onMounted(loadResumes)
+onMounted(() => {
+  loadResumes()
+  loadHistory()
+})
 
 async function handleStart() {
   const ok = await startInterview()
@@ -348,9 +396,48 @@ function dimTone(percent) {
           <div><span>追问深度</span><strong>视回答而定</strong></div>
         </div>
       </SectionCard>
-    </div>
 
-    <!-- ================= 面试进行中 ================= -->
+      <SectionCard
+        class="setup__history"
+        title="历史面试"
+        :subtitle="`共 ${historyTotal} 场，点开可以回看当时的对话`"
+      >
+        <p v-if="historyLoading" class="hs__state">正在加载…</p>
+        <p v-else-if="historyError" class="hs__state hs__state--warn">{{ historyError }}</p>
+        <p v-else-if="!historyItems.length" class="hs__state">
+          还没有面试记录，上面开一场，结束后这里就能回看。
+        </p>
+        <ul v-else class="hs__list">
+          <li
+            v-for="item in historyItems"
+            :key="item.id"
+            class="hs__item"
+            @click="openHistory(item)"
+          >
+            <div class="hs__main">
+              <div class="hs__row">
+                <span class="hs__position">{{ item.position }}</span>
+                <span class="pill" :class="sessionStatusTone(item.status)">
+                  {{ sessionStatusLabel(item.status) }}
+                </span>
+              </div>
+              <p class="hs__meta">
+                {{ formatDateTime(item.started_at) }} · {{ item.asked_count }} 轮
+                <template v-if="item.overall_score != null">
+                  · 总分 {{ item.overall_score }}
+                </template>
+              </p>
+            </div>
+            <el-icon class="hs__arrow"><ArrowRight /></el-icon>
+          </li>
+        </ul>
+        <div v-if="hasMoreHistory()" class="hs__more">
+          <el-button size="small" :loading="historyLoadingMore" @click="loadMoreHistory">
+            加载更多
+          </el-button>
+        </div>
+      </SectionCard>
+    </div>
     <div v-else-if="stage === 'ongoing'" class="session">
       <SectionCard class="session__bar" :padded="true">
         <div class="bar">
@@ -459,7 +546,19 @@ function dimTone(percent) {
             </div>
           </template>
 
-          <div v-if="!currentQuestion" class="session__wait">
+          <div
+            v-if="stage === 'ongoing' && (needNextQuestion || (!currentQuestion && !answering))"
+            class="session__wait session__wait--degraded"
+          >
+            <div class="wait__text">
+              <strong>判卷已完成，下一题没生成出来</strong>
+              <span v-if="nextQuestionError" class="wait__detail">{{ nextQuestionError }}</span>
+            </div>
+            <el-button size="small" type="primary" :loading="answering" @click="retryNextQuestion">
+              重试出题
+            </el-button>
+          </div>
+          <div v-else-if="!currentQuestion" class="session__wait">
             <span class="dot dot--live" />正在生成下一题…
           </div>
         </div>
@@ -618,6 +717,85 @@ function dimTone(percent) {
         </div>
       </SectionCard>
     </div>
+
+    <el-drawer v-model="historyDetailOpen" size="760px" :with-header="false" destroy-on-close>
+      <div class="hd">
+        <header class="hd__head">
+          <button class="hd__close" type="button" aria-label="关闭" @click="historyDetailOpen = false">
+            ×
+          </button>
+          <div class="hd__tags">
+            <span class="pill pill--soft">{{ historyDetail?.position || '面试记录' }}</span>
+            <span
+              v-if="historyDetail"
+              class="pill"
+              :class="sessionStatusTone(historyDetail.status)"
+            >
+              {{ sessionStatusLabel(historyDetail.status) }}
+            </span>
+          </div>
+          <h2>{{ historyDetail ? formatDateTime(historyDetail.started_at) : '历史面试' }}</h2>
+          <p v-if="historyDetail" class="hd__sub">
+            {{ historyDetail.asked_count }} 轮对话
+            <template v-if="historyDetail.overall_score != null">
+              · 总分 {{ historyDetail.overall_score }}
+            </template>
+            <template v-if="historyDetail.evaluation?.decision">
+              · {{ decisionLabel(historyDetail.evaluation.decision) }}
+            </template>
+          </p>
+        </header>
+
+        <div v-if="historyDetailLoading" class="hd__state">正在加载对话…</div>
+        <div v-else-if="historyDetail" class="hd__body">
+          <div v-for="turn in historyDetail.turns" :key="turn.id" class="hd__turn">
+            <div class="hd__q">
+              <div class="hd__q-head">
+                <span class="hd__idx">Q{{ turn.turn_index }}</span>
+                <span class="hd__comp">{{ turn.competency }}</span>
+                <span v-if="turn.depth > 0" class="hd__depth">追问 {{ turn.depth }}</span>
+              </div>
+              <p class="hd__text">{{ turn.question }}</p>
+            </div>
+
+            <div v-if="turn.answer" class="hd__a">
+              <p class="hd__text">{{ turn.answer }}</p>
+              <div v-if="turn.judgement" class="hd__judge">
+                <div class="hd__judge-head">
+                  <span
+                    class="pill"
+                    :class="turn.judgement.verdict === 'good' ? 'pill--accent' : 'pill--soft'"
+                  >
+                    {{ verdictLabel(turn.judgement.verdict) }}
+                  </span>
+                  <span class="hd__score">{{ turn.score ?? 0 }} 分</span>
+                </div>
+                <p v-if="turn.judgement.feedback" class="hd__feedback">
+                  {{ turn.judgement.feedback }}
+                </p>
+                <ul v-if="turn.judgement.hit_points?.length" class="hd__points">
+                  <li v-for="hit in turn.judgement.hit_points" :key="hit">{{ hit }}</li>
+                </ul>
+                <ul v-if="turn.judgement.missing_points?.length" class="hd__points hd__points--miss">
+                  <li v-for="miss in turn.judgement.missing_points" :key="miss">{{ miss }}</li>
+                </ul>
+              </div>
+            </div>
+            <p v-else class="hd__pending">未作答</p>
+          </div>
+
+          <p v-if="!historyDetail.turns.length" class="hd__state">这场面试还没有对话记录</p>
+
+          <SectionCard v-if="historyDetail.evaluation" class="hd__eval" title="本场复盘">
+            <p class="hd__eval-score">
+              {{ historyDetail.evaluation.score }} 分 ·
+              {{ decisionLabel(historyDetail.evaluation.decision) }}
+            </p>
+            <p class="hd__eval-desc">{{ historyDetail.evaluation.description }}</p>
+          </SectionCard>
+        </div>
+      </div>
+    </el-drawer>
   </div>
 </template>
 
@@ -1209,6 +1387,36 @@ function dimTone(percent) {
   color: var(--ink-3);
 }
 
+.session__wait--degraded {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.wait__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wait__text strong {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-1);
+}
+
+.wait__detail {
+  font-size: 10.5px;
+  color: var(--ink-4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .tick {
   flex: none;
   width: 14px;
@@ -1578,6 +1786,256 @@ function dimTone(percent) {
 
   .composer__hint {
     display: none;
+  }
+}
+
+/* ================= 历史面试 ================= */
+.setup__history {
+  grid-column: 1 / -1;
+}
+
+.hs__state {
+  padding: 8px 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.hs__state--warn {
+  color: #a32d2d;
+}
+
+.hs__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hs__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.hs__item:hover {
+  border-color: #8b87e0;
+  background: #f7f6ff;
+}
+
+.hs__main {
+  min-width: 0;
+}
+
+.hs__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hs__position {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-1);
+}
+
+.hs__meta {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.hs__arrow {
+  color: var(--ink-3);
+}
+
+.hs__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* ================= 回看抽屉 ================= */
+.hd {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hd__head {
+  position: relative;
+  padding: 22px 56px 16px 26px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #fbfaff, #fff);
+}
+
+.hd__close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-3);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hd__tags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.hd__head h2 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.hd__sub {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.hd__state {
+  padding: 40px 26px;
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.hd__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 26px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hd__turn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hd__q {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.hd__q-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hd__idx {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #5b5bd6;
+}
+
+.hd__comp {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+
+.hd__depth {
+  font-size: 10px;
+  color: var(--ink-4);
+}
+
+.hd__text {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-1);
+  white-space: pre-wrap;
+}
+
+.hd__a {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.hd__judge {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.hd__judge-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hd__score {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.hd__feedback {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.hd__points {
+  margin-top: 6px;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hd__points li {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  list-style: disc;
+}
+
+.hd__points--miss li {
+  color: #a32d2d;
+}
+
+.hd__pending {
+  font-size: 11.5px;
+  color: var(--ink-4);
+  padding-left: 2px;
+}
+
+.hd__eval-score {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-1);
+}
+
+.hd__eval-desc {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .hs__list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

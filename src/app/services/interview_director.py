@@ -736,6 +736,31 @@ def decide(
     raise DirectorError("面试官没有给出可执行的决策") from last_error
 
 
+def _question_problem(
+    decision: DirectorDecision, turns: list[InterviewTurn]
+) -> str | None:
+    """出题前的文本校验，与 `engine.payload_problem` 保持同一口径。
+
+    为什么放在这里：以前是 persist 把题目拼好、发现重复/复合问句后再调一次
+    `decide`（多一整次模型调用，约 6-7 秒）。同样的判断在决策阶段就能做，
+    带 note 让模型当场改，省掉一轮完整出题。
+    """
+    # 局部导入：interview_engine 依赖本模块（choose_from_bank），顶层导入会成环
+    from app.services.interview_engine import is_compound, too_similar
+
+    question = (decision.question or "").strip()
+    if not question:
+        return "上一个决策没有问题文本，请给出具体要问的一句话"
+    if too_similar(question, turns, decision.competency or ""):
+        return "这个问题和已问过的题目重复，请换一个角度、能力项或更深一层"
+    anchor = (decision.anchor or "general").lower()
+    source = {"resume": "resume", "jd": "jd", "bank": "bank"}.get(anchor, "generated")
+    # 题库原题由人工维护，允许多个小问；现场生成的必须一次只问一个
+    if source != "bank" and is_compound(question):
+        return "一次只能问一个问题：把多个小问合成一个，只保留最关键的那一问"
+    return None
+
+
 def _sanitize_decision(
     decision: DirectorDecision,
     *,
@@ -776,8 +801,10 @@ def _sanitize_decision(
         elif not (decision.question or "").strip():
             raise DirectorError("追问缺少具体问题")
 
-    if action in {"ask", "followup"} and not (decision.question or "").strip():
-        raise DirectorError("决策缺少 question 字段")
+    if action in {"ask", "followup"}:
+        problem = _question_problem(decision, turns)
+        if problem:
+            raise DirectorError(problem)
 
     if action == "search_bank" and not (
         (decision.search_query or "").strip() or (decision.search_competency or "").strip()

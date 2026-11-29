@@ -196,6 +196,10 @@ class AnswerResponse(BaseModel):
     finished: bool = False
     asked_count: int = 0
     max_questions: int = 0
+    # 判卷成功、但下一题没生成出来：前端应保留判卷并提示"重试出题"，
+    # 而不是让用户重答同一道题
+    degraded: bool = False
+    detail: str = ""
 
 
 class InterviewListOut(BaseModel):

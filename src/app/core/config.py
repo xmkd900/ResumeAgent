@@ -44,14 +44,34 @@ class Settings(BaseSettings):
     QDRANT_URL: str = "http://127.0.0.1:6334"
     QDRANT_COLLECTION: str = "interview_questions"
     QDRANT_KB_COLLECTION: str = "kb_chunks"
+    # embedding 提供方：local = fastembed 本地 ONNX（默认，无外部依赖）；
+    # openai = 任意 OpenAI 兼容的云端 /v1/embeddings
+    EMBEDDING_PROVIDER: str = "local"
     EMBEDDING_MODEL: str = "jinaai/jina-embeddings-v2-base-zh"
     EMBEDDING_DIM: int = 768
+    # 密钥只放 .env（已 gitignore），不要写进代码默认值
+    EMBEDDING_API_KEY: str = ""
+    EMBEDDING_BASE_URL: str = ""
+    EMBEDDING_BATCH_SIZE: int = 10
+    EMBEDDING_TIMEOUT_SECONDS: int = 30
+    EMBEDDING_MAX_RETRIES: int = 3
+    # 只有 text-embedding-3-* 这类支持 dimensions 参数的模型才可开；
+    # 开启后必须和 EMBEDDING_DIM 一致，否则 Qdrant 会拒绝写入
+    EMBEDDING_SEND_DIMENSIONS: bool = False
+
+    # LangSmith 追踪（可选，默认关闭）。只用于本地调试 LangGraph 节点耗时与
+    # LLM 调用明细；**开启后简历全文、面试回答会离开本机**，不要在生产默认打开。
+    LANGSMITH_TRACING: bool = False
+    LANGSMITH_API_KEY: str = ""
+    LANGSMITH_PROJECT: str = "jdagent"
+    LANGSMITH_ENDPOINT: str = ""  # 自建实例或代理时再填
     # 默认关闭：393 道术语题库上实测混合检索会稀释 BM25F（0.886 → 0.791）。
     # 开启后只用于"BM25 无结果时补位"，不参与常规排序（详见 ADR-009）。
     ENABLE_VECTOR_SEARCH: bool = False
-    # 向量补位的最低余弦相似度。用 jina-v2-base-zh 实测：相关查询 top1 约
-    # 0.40-0.54，无关查询 top1 仅 0.11-0.12，所以 0.3 能干净分开两堆。
-    # （bge-small-zh 的无关查询 top1 有 0.22-0.47，0.5 阈值挡不住"区块链"这类）
+    # 向量补位的最低余弦相似度。**这个值与 embedding 模型强绑定，换模型必须重标**：
+    # jina-v2-base-zh（本地）：相关 0.40-0.54 / 无关 0.11-0.12 → 0.3 合适；
+    # bge-m3（硅基流动）  ：相关 0.79-0.83 / 无关 0.34-0.50 → 0.3 形同虚设，约需 0.6。
+    # 默认值按本地模型给；切云端请在 .env 里覆盖，并用金标集扫描确认召回不掉。
     VECTOR_MIN_SCORE: float = 0.3
 
 

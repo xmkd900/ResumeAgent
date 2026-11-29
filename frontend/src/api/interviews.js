@@ -47,21 +47,21 @@ export const interviewApi = {
 }
 
 /**
- * 流式提交回答（SSE）：逐节点推送进度，最后返回与 /answer 相同结构的结果。
+ * 流式提交（SSE）：逐节点推送进度，最后返回与对应 POST 接口相同结构的结果。
  *
  * onEvent({ type: 'stage', node, status, detail }) 用于展示"正在判卷/检索"。
  */
-export async function streamAnswer(id, answer, { onEvent, signal } = {}) {
+async function streamRequest(path, { body, onEvent, signal } = {}) {
   const base = import.meta.env.VITE_API_BASE_URL || '/api/v1'
   const token = getToken()
-  const response = await fetch(`${base}/interviews/${id}/answer/stream`, {
+  const response = await fetch(`${base}${path}`, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
       Accept: 'text/event-stream',
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: JSON.stringify({ answer }),
+    body,
     signal,
   })
 
@@ -112,4 +112,16 @@ export async function streamAnswer(id, answer, { onEvent, signal } = {}) {
 
   if (!result) throw new Error('流式响应提前结束，请重试')
   return result
+}
+
+export function streamAnswer(id, answer, options = {}) {
+  return streamRequest(`/interviews/${id}/answer/stream`, {
+    ...options,
+    body: JSON.stringify({ answer }),
+  })
+}
+
+/** 判卷成功但下一题没生成时，只补出题（不重复判卷）。 */
+export function streamNextQuestion(id, options = {}) {
+  return streamRequest(`/interviews/${id}/next-question/stream`, options)
 }

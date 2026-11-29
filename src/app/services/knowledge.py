@@ -75,15 +75,11 @@ def index_chunks(db: Session, *, rebuild: bool = True) -> dict:
                 f"删除旧 collection 失败：{exc}"
             ) from exc
 
-    from qdrant_client.models import Distance, PointStruct, VectorParams
+    from qdrant_client.models import PointStruct
 
-    if name not in {item.name for item in client.get_collections().collections}:
-        client.create_collection(
-            collection_name=name,
-            vectors_config=VectorParams(
-                size=settings.EMBEDDING_DIM, distance=Distance.COSINE
-            ),
-        )
+    # 建库与维度校验统一走 vector_store：换 embedding 模型后若忘了重建，
+    # 这里会直接提示维度不一致，而不是等到 upsert 才报一个难懂的 400
+    vector_store.ensure_collection(client, name=name)
 
     vectors = embedding.embed_documents([_index_text(row) for row in rows])
     points = [

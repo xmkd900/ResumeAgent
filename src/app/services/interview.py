@@ -41,6 +41,7 @@ from app.services.interview_graph import (
     resume_with_answer,
     start_session,
     stream_answer_events,
+    stream_next_question_events,
 )
 
 logger = logging.getLogger(__name__)
@@ -304,12 +305,39 @@ def submit_answer(
     return response
 
 
+def _judged_without_next(db: Session, session: InterviewSession) -> dict | None:
+    """判卷已 flush、但出题失败时，把"已完成的判卷"取出来。
+
+    必须在 rollback 之前调用：这些写入还没 commit，rollback 之后就没了。
+    """
+    try:
+        turns = engine.turns_of(db, session.id)
+    except Exception:  # noqa: BLE001  session 处于 failed 状态时查不了，按没有处理
+        return None
+    # 只认**最后一条**：判卷失败时最后一条仍是待答状态，它的前面可能有一条
+    # 历史已答题，不能把那一条的判分当成本轮结果
+    last = turns[-1] if turns else None
+    if last is None or not last.answer or not last.judgement:
+        return None
+    answered = last
+    return AnswerResponse(
+        judgement=JudgementOut.model_validate(answered.judgement),
+        next_question=None,
+        finished=False,
+        asked_count=session.asked_count,
+        max_questions=session.max_questions,
+        degraded=True,
+    ).model_dump(mode="json")
+
+
 def stream_answer(
     db: Session, session: InterviewSession, answer: str
 ) -> Iterator[dict]:
     """逐节点产出事件：stage（进度）/ result（最终结果）/ error（失败）。
 
     事务在流结束时才提交；中间阶段只代表"做到哪一步"，不代表已落库。
+    但**判卷成功、出题失败**是个例外：判卷是用户已经感知到的结果，
+    不能因为下一题没出来就一起回滚，否则重试时又要重答同一道题。
     """
     try:
         for mode, chunk in stream_answer_events(db, session.id, answer):
@@ -319,12 +347,60 @@ def stream_answer(
         db.commit()
         yield {"event": "result", "data": response.model_dump(mode="json")}
     except Exception as exc:
-        db.rollback()
         logger.exception("流式回答失败")
+        partial = _judged_without_next(db, session)
+        if partial is not None:
+            try:
+                db.commit()
+            except Exception:  # noqa: BLE001  提交失败就退回整轮失败
+                db.rollback()
+                partial = None
+        else:
+            db.rollback()
+        if partial is not None:
+            partial["detail"] = f"{type(exc).__name__}: {exc}"[:200]
+            logger.warning("判卷已保留，下一题生成失败：%s", exc)
+            yield {"event": "result", "data": partial}
+            return
         yield {
             "event": "error",
             "data": {
                 "detail": str(exc) or "面试服务暂时不可用，请稍后重试",
+                "status": getattr(exc, "status_code", 502),
+            },
+        }
+
+
+def prepare_next_question(
+    db: Session, *, user_id: int, session_id: int
+) -> InterviewSession:
+    """补出下一题前的校验：上一题必须已判卷，且图停在出题阶段。"""
+    session = _get_owned_session(db, user_id=user_id, session_id=session_id, for_update=True)
+    if session.status == "paused":
+        raise InvalidSessionState("面试已暂停，请先继续面试")
+    if session.status != "ongoing":
+        raise InvalidSessionState("面试已结束")
+    if engine.pending_turn(engine.turns_of(db, session.id)) is not None:
+        raise InvalidSessionState("当前还有待回答的问题，请先作答")
+    return session
+
+
+def stream_next_question(db: Session, session: InterviewSession) -> Iterator[dict]:
+    """只补出下一题：判卷已完成、上一次出题失败时用，不重复判卷。"""
+    try:
+        for mode, chunk in stream_next_question_events(db, session.id):
+            if mode == "custom":
+                yield {"event": "stage", "data": chunk}
+        response = _answer_response(db, session)
+        db.commit()
+        yield {"event": "result", "data": response.model_dump(mode="json")}
+    except Exception as exc:
+        db.rollback()
+        logger.exception("补出下一题失败")
+        yield {
+            "event": "error",
+            "data": {
+                "detail": str(exc) or "下一题生成失败，请稍后重试",
                 "status": getattr(exc, "status_code", 502),
             },
         }

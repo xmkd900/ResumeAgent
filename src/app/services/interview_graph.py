@@ -430,6 +430,23 @@ def stream_answer_events(db: Session, session_id: int, answer: str):
     yield from graph.stream(payload, config, stream_mode=["updates", "custom"])
 
 
+def stream_next_question_events(db: Session, session_id: int):
+    """从 checkpoint 继续跑"出题"阶段（判卷已完成，next=director）。
+
+    与 `stream_answer_events` 的区别：**不给 Command(resume=...)**。
+    图不是停在 interrupt 上，而是停在 director / search 这类普通节点前，
+    传普通 dict 就会从 next 继续，不会重复判卷。
+    """
+    graph = get_graph()
+    config = graph_config(db, session_id)
+    snapshot = graph.get_state(config)
+    if not snapshot.next or "await" in snapshot.next:
+        raise RuntimeError("没有可继续的出题状态，请刷新页面后重试")
+    # input 必须是 None：传 dict 会被当成"新一轮输入"从 START 重跑，
+    # 于是 judge 又执行一次、发现没有待答题而报错。None 才是"从 next 继续"。
+    yield from graph.stream(None, config, stream_mode=["updates", "custom"])
+
+
 def resume_with_answer(db: Session, session_id: int, answer: str) -> None:
     """提交回答：有可续跑的 checkpoint 就 resume，否则用初始状态带 answer 跑。"""
     graph = get_graph()
