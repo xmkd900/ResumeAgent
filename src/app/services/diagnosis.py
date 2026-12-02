@@ -17,6 +17,7 @@ from pydantic import ValidationError
 from app.core.config import settings
 from app.llm.client import LLMError, chat
 from app.llm.json import extract_json_object as _extract_json_object
+from app.observability.context import llm_scene
 from app.schemas.resume import DiagnosisResult, DimensionScore, IssueOut
 from app.services.parser import split_sections
 from app.services.text_match import locate_quote
@@ -271,7 +272,8 @@ def run_diagnosis(resume_text: str, jd_text: str | None = None) -> tuple[Diagnos
     for attempt in range(2):
         content = ""
         try:
-            response = chat(messages, max_tokens=2000 if attempt == 0 else 3000)
+            with llm_scene("diagnosis"):
+                response = chat(messages, max_tokens=2000 if attempt == 0 else 3000)
             content = response.content
             if response.finish_reason == "length":
                 raise ValueError("模型输出被截断（finish_reason=length）")

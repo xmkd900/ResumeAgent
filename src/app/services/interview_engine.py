@@ -123,6 +123,26 @@ def pick_bank_question(
             "题库检索降级（session %s）：%s", session.id, "；".join(outcome.reasons)
         )
     candidates = outcome.questions
+    if not candidates:
+        # 题库是工具不是脚本：查不到就直接现场出题，不能把整场面试卡死。
+        # 历史 bug：这里直接把空候选传给 choose_from_bank，它会抛
+        # "题库没有可用的候选题"，导致这一轮 502、会话停在半途。
+        logger.info("题库无候选（session %s），降级为现场出题", session.id)
+        fallback_question = (decision.question or "").strip() or (
+            f"我们聊聊{decision.search_competency or decision.competency or '你的项目'}，"
+            "你在实际项目里是怎么用的？"
+        )
+        return {
+            "question": fallback_question,
+            "competency": decision.search_competency or decision.competency or "综合",
+            "expected_points": list(decision.expected_points or [])[:6],
+            "rubric": {},
+            "question_id": None,
+            "claim_id": None,
+            "source": "generated",
+            "action": "ask",
+            "depth": 0,
+        }
     choice = choose_from_bank(
         briefing=session.briefing or {},
         turns=turns,

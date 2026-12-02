@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field, ValidationError
 from app.core.config import settings
 from app.llm.client import LLMError, chat
 from app.llm.json import extract_json_object
+from app.observability.context import llm_scene
 from app.schemas.interview import JudgeEvidence, JudgementOut
 from app.services.text_match import locate_quote
 
@@ -43,6 +44,18 @@ DIMENSION_LABELS: dict[str, str] = {
 
 VERDICT_GOOD = 80
 VERDICT_PARTIAL = 60
+
+# 档位的「覆盖下限」：要点覆盖本身就是档位的下界，不能因为表述平淡被压档。
+#
+# 为什么需要它：档位原先只由五维总分切（覆盖仅占 25 分），于是出现
+# 「要点全中但讲得平淡 → 77 分 → partial」和「要点中一半但讲得花哨 → 85 分 → good」
+# 这类和直觉相反的结果。人工标注看的是"答到没有"，两者口径不一致。
+#
+# 400+ 条真实与受控样本上的对照（见 EVAL.md 2.6）：
+# 覆盖 ≥0.8 视为至少 good，覆盖 ≥0.2 视为至少 partial，
+# 重判集一致率 76.7%→83.3%、held-out 53.6%→78.6%，两批同时提升。
+COVERAGE_GOOD = 0.80
+COVERAGE_PARTIAL = 0.20
 
 # 引用定位阈值：达到即视为"原文有依据"（只做防伪造，不做语义判断）
 QUOTE_GROUNDED = 0.9
@@ -302,6 +315,14 @@ def score_judgement(
         else "partial" if score >= VERDICT_PARTIAL
         else "bad"
     )
+    # 覆盖是档位下限：答到的点足够多就不该因为是「讲得平」掉档。
+    # 注意只抬不降——分数高但覆盖低（靠具体性/推理拿分）的仍按总分判。
+    if points:
+        ratio = (len(covered) + 0.5 * len(partial)) / len(points)
+        if ratio >= COVERAGE_GOOD:
+            verdict = "good"
+        elif ratio >= COVERAGE_PARTIAL and verdict == "bad":
+            verdict = "partial"
     probe_target = (output.probe_target or "").strip()[:160]
     probe_needed = (
         bool(output.probe_needed) and not output.declared_unknown and len(text) >= 10
@@ -404,7 +425,8 @@ def judge_answer(
     for attempt in range(2):
         content = ""
         try:
-            response = chat(messages, max_tokens=1400, temperature=0.0)
+            with llm_scene("judge"):
+                response = chat(messages, max_tokens=1400, temperature=0.0)
             content = response.content
             output = JudgeOutput.model_validate(extract_json_object(content))
             return score_judgement(output=output, expected_points=points, answer=answer)

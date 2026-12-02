@@ -30,6 +30,7 @@ from app.models import (
     WeakPoint,
     WeakPointPractice,
 )
+from app.observability.context import llm_scene
 from app.schemas.growth import (
     ExerciseOut,
     ExerciseSourceOut,
@@ -657,7 +658,8 @@ def _generate_content(
         },
     ]
     try:
-        response = chat(messages, max_tokens=700, temperature=0.4)
+        with llm_scene("growth_content"):
+            response = chat(messages, max_tokens=700, temperature=0.4)
         draft = _ContentDraft.model_validate(extract_json_object(response.content))
     except (LLMError, ValueError, TypeError, ValidationError) as exc:
         logger.warning("练习讲解生成失败，改用题库要点：%s", exc)
@@ -976,7 +978,8 @@ def _rewrite_review_question(
     ]
     for attempt in range(2):
         try:
-            response = chat(messages, max_tokens=300, temperature=0.6)
+            with llm_scene("growth_rewrite"):
+                response = chat(messages, max_tokens=300, temperature=0.6)
             data = extract_json_object(response.content)
             text_value = str(data.get("question") or "").strip()
             if len(text_value) >= 8 and text_value.count("？") <= 1:
@@ -1167,7 +1170,8 @@ def _gap_suggestion(db: Session, weak_point: WeakPoint) -> str:
     ]
     for attempt in range(2):
         try:
-            response = chat(messages, max_tokens=400, temperature=0.4)
+            with llm_scene("growth_suggest"):
+                response = chat(messages, max_tokens=400, temperature=0.4)
             data = extract_json_object(response.content)
             value = str(data.get("suggestion") or "").strip()
             if 10 <= len(value) <= 300:

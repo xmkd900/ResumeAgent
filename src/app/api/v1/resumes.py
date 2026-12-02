@@ -7,8 +7,10 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.core.config import settings
 from app.core.dependencies import get_current_user
+from app.core.rate_limit import general_rate_limit, llm_rate_limit
 from app.db.session import get_db
 from app.models import DiagnosisReport, Resume, ResumeClaim, User
+from app.observability.context import llm_scope
 from app.schemas.interview import ResumeClaimOut
 from app.schemas.resume import (
     DiagnoseRequest,
@@ -25,7 +27,11 @@ from app.services.diagnosis import DiagnosisError, run_diagnosis
 from app.services.parser import parse_resume_task
 from app.services.storage import save_upload
 
-router = APIRouter(prefix="/resumes", tags=["resumes"])
+router = APIRouter(
+    prefix="/resumes",
+    tags=["resumes"],
+    dependencies=[Depends(general_rate_limit)],
+)
 
 
 def get_owned_resume(db: Session, resume_id: int, user_id: int) -> Resume:
@@ -139,7 +145,11 @@ def list_resume_claims(
     return [ResumeClaimOut.model_validate(row) for row in rows]
 
 
-@router.post("/{resume_id}/claims/extract", response_model=list[ResumeClaimOut])
+@router.post(
+    "/{resume_id}/claims/extract",
+    response_model=list[ResumeClaimOut],
+    dependencies=[Depends(llm_rate_limit)],
+)
 def extract_resume_claims(
     resume_id: int,
     user: User = Depends(get_current_user),
@@ -151,7 +161,8 @@ def extract_resume_claims(
         raise HTTPException(status_code=409, detail="简历尚未解析完成")
 
     try:
-        claims = extract_claims(resume.raw_text)
+        with llm_scope(user_id=user.id):
+            claims = extract_claims(resume.raw_text)
     except ClaimExtractionError as exc:
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
@@ -184,7 +195,11 @@ def reparse_resume(
     return to_resume_out(resume)
 
 
-@router.post("/{resume_id}/diagnose", response_model=ReportOut)
+@router.post(
+    "/{resume_id}/diagnose",
+    response_model=ReportOut,
+    dependencies=[Depends(llm_rate_limit)],
+)
 def diagnose_resume(
     resume_id: int,
     body: DiagnoseRequest,
@@ -196,7 +211,8 @@ def diagnose_resume(
         raise HTTPException(status_code=409, detail="简历尚未解析完成")
 
     try:
-        result, model_name = run_diagnosis(resume.raw_text, body.jd_text)
+        with llm_scope(user_id=user.id):
+            result, model_name = run_diagnosis(resume.raw_text, body.jd_text)
     except DiagnosisError as exc:
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 

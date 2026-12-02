@@ -4,6 +4,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.orm.exc import StaleDataError
 
 from app.api.router import api_router
 from app.core.config import settings
@@ -102,6 +104,14 @@ def create_app() -> FastAPI:
             "llm_model": settings.LLM_MODEL,
             "llm_mock": settings.LLM_MOCK,
         }
+
+    @app.exception_handler(StaleDataError)
+    async def stale_session_handler(request, exc: StaleDataError):
+        """乐观锁冲突：客户端拿着旧版本提交，应刷新后重试而不是覆盖别人的写入。"""
+        return JSONResponse(
+            status_code=409,
+            content={"detail": "会话已被其他请求修改，请刷新页面后重试"},
+        )
 
     app.include_router(api_router, prefix="/api/v1")
     return app

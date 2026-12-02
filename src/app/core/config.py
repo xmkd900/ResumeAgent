@@ -35,6 +35,26 @@ class Settings(BaseSettings):
     LLM_MODEL: str = "deepseek-chat"
     LLM_MOCK: bool = False  # 无 key 时自动使用启发式诊断
     LLM_TIMEOUT_SECONDS: int = 60
+
+    # 调用观测：每次模型调用落一条 llm_call_log，按 token 估算成本
+    LLM_LOG_ENABLED: bool = True
+    # 单价（元 / 1K token），按所用模型填；报表与熔断都用这个口径
+    LLM_PRICE_INPUT_PER_1K: float = 0.0005
+    LLM_PRICE_OUTPUT_PER_1K: float = 0.002
+    # 精确缓存：全量 prompt 哈希为 key，命中即不调用模型
+    LLM_CACHE_ENABLED: bool = True
+    LLM_CACHE_TTL_SECONDS: int = 3600
+    # 单用户当日成本熔断；0 表示不限制
+    LLM_DAILY_BUDGET_YUAN: float = 5.0
+
+    # 限流：用户 + 分钟窗口；Redis 不可用时放行，不让限流变成单点
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_LLM_PER_MINUTE: int = 30
+    RATE_LIMIT_GENERAL_PER_MINUTE: int = 120
+
+    # 幂等键保留时长（小时）
+    IDEMPOTENCY_TTL_HOURS: int = 24
+
     # LangGraph 执行位置（checkpoint）存 Redis；业务事实仍只在 MySQL
     REDIS_URL: str = "redis://localhost:6380/0"
     CHECKPOINT_TTL_MINUTES: int = 60 * 24 * 7

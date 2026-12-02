@@ -16,6 +16,7 @@ from app.core.config import settings
 from app.llm.client import LLMError, chat
 from app.llm.json import extract_json_object
 from app.models import ResumeClaim
+from app.observability.context import llm_scene
 from app.schemas.interview import ClaimDraft, ClaimExtraction
 from app.services.text_match import contains_phrase, locate_quote
 
@@ -127,7 +128,10 @@ def extract_claims(resume_text: str) -> list[ClaimDraft]:
     for attempt in range(2):
         content = ""
         try:
-            response = chat(messages, max_tokens=1800 if attempt == 0 else 2500, timeout=EXTRACT_TIMEOUT)
+            with llm_scene("claims"):
+                response = chat(
+                    messages, max_tokens=1800 if attempt == 0 else 2500, timeout=EXTRACT_TIMEOUT
+                )
             content = response.content
             if response.finish_reason == "length":
                 raise ValueError("模型输出被截断")

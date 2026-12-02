@@ -14,8 +14,10 @@ from collections.abc import Iterator
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from sqlalchemy.orm.exc import StaleDataError
 
 from app.models import InterviewSession, InterviewTurn, Resume
+from app.observability.context import llm_scope
 from app.schemas.interview import (
     AnswerResponse,
     InterviewEvaluationOut,
@@ -340,12 +342,23 @@ def stream_answer(
     不能因为下一题没出来就一起回滚，否则重试时又要重答同一道题。
     """
     try:
-        for mode, chunk in stream_answer_events(db, session.id, answer):
+        # 逐次驱动图的事件迭代器：LLM 调用发生在 next() 内部，
+        # 必须把上下文绑到每一次 next() 上，而不是绑在整个生成器外面
+        # （SSE 的同步生成器每推进一次就跑在独立的上下文副本里）。
+        events = stream_answer_events(db, session.id, answer)
+        while True:
+            with llm_scope(user_id=session.user_id, session_id=session.id):
+                try:
+                    mode, chunk = next(events)
+                except StopIteration:
+                    break
             if mode == "custom":
                 yield {"event": "stage", "data": chunk}
-        response = _answer_response(db, session)
-        db.commit()
-        yield {"event": "result", "data": response.model_dump(mode="json")}
+        with llm_scope(user_id=session.user_id, session_id=session.id):
+            response = _answer_response(db, session)
+            db.commit()
+            payload = response.model_dump(mode="json")
+        yield {"event": "result", "data": payload}
     except Exception as exc:
         logger.exception("流式回答失败")
         partial = _judged_without_next(db, session)
@@ -365,8 +378,14 @@ def stream_answer(
         yield {
             "event": "error",
             "data": {
-                "detail": str(exc) or "面试服务暂时不可用，请稍后重试",
-                "status": getattr(exc, "status_code", 502),
+                "detail": (
+                    "会话已被其他请求修改，请刷新页面后重试"
+                    if isinstance(exc, StaleDataError)
+                    else str(exc) or "面试服务暂时不可用，请稍后重试"
+                ),
+                "status": (
+                    409 if isinstance(exc, StaleDataError) else getattr(exc, "status_code", 502)
+                ),
             },
         }
 
@@ -388,20 +407,34 @@ def prepare_next_question(
 def stream_next_question(db: Session, session: InterviewSession) -> Iterator[dict]:
     """只补出下一题：判卷已完成、上一次出题失败时用，不重复判卷。"""
     try:
-        for mode, chunk in stream_next_question_events(db, session.id):
+        events = stream_next_question_events(db, session.id)
+        while True:
+            with llm_scope(user_id=session.user_id, session_id=session.id):
+                try:
+                    mode, chunk = next(events)
+                except StopIteration:
+                    break
             if mode == "custom":
                 yield {"event": "stage", "data": chunk}
-        response = _answer_response(db, session)
-        db.commit()
-        yield {"event": "result", "data": response.model_dump(mode="json")}
+        with llm_scope(user_id=session.user_id, session_id=session.id):
+            response = _answer_response(db, session)
+            db.commit()
+            payload = response.model_dump(mode="json")
+        yield {"event": "result", "data": payload}
     except Exception as exc:
         db.rollback()
         logger.exception("补出下一题失败")
         yield {
             "event": "error",
             "data": {
-                "detail": str(exc) or "下一题生成失败，请稍后重试",
-                "status": getattr(exc, "status_code", 502),
+                "detail": (
+                    "会话已被其他请求修改，请刷新页面后重试"
+                    if isinstance(exc, StaleDataError)
+                    else str(exc) or "下一题生成失败，请稍后重试"
+                ),
+                "status": (
+                    409 if isinstance(exc, StaleDataError) else getattr(exc, "status_code", 502)
+                ),
             },
         }
 

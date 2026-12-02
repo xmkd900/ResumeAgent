@@ -10,6 +10,21 @@ from app.models import Base
 
 
 @pytest.fixture(autouse=True)
+def hermetic_observability(monkeypatch):
+    """单测不碰 Redis / MySQL 观测表：关掉缓存、日志、限流与预算。
+
+    这些能力在真实环境默认开启，但单测要可重复、可离线；
+    需要验证它们本身时，用例内部再单独打开（见 test_observability.py）。
+    """
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "LLM_LOG_ENABLED", False)
+    monkeypatch.setattr(settings, "LLM_CACHE_ENABLED", False)
+    monkeypatch.setattr(settings, "RATE_LIMIT_ENABLED", False)
+    monkeypatch.setattr(settings, "LLM_DAILY_BUDGET_YUAN", 0.0)
+
+
+@pytest.fixture(autouse=True)
 def interview_graph_in_memory(monkeypatch):
     """每个测试用独立的内存 checkpointer，避免图状态串场、也不落盘。"""
     from langgraph.checkpoint.memory import InMemorySaver

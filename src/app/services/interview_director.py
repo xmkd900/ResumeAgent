@@ -18,6 +18,7 @@ from app.core.config import settings
 from app.llm.client import LLMError, chat
 from app.llm.json import extract_json_object
 from app.models import InterviewTurn, ResumeClaim
+from app.observability.context import llm_scene
 from app.services.interview_context import question_brief
 
 logger = logging.getLogger(__name__)
@@ -105,12 +106,12 @@ class DirectorDecision(BaseModel):
     """
 
     action: str = "ask"
-    followup_kind: str = "deepen"
+    followup_kind: str | None = "deepen"
     probe_quote: str | None = None
     review_weak_point_id: int | None = None
-    reason: str = ""
-    competency: str = ""
-    anchor: str = "general"
+    reason: str | None = ""
+    competency: str | None = ""
+    anchor: str | None = "general"
     claim_id: int | None = None
     question: str | None = None
     expected_points: list[str] = Field(default_factory=list)
@@ -160,6 +161,7 @@ def _call_json(
     user: str,
     model_cls: type[BaseModel],
     label: str,
+    scene: str = "director",
     max_tokens: int = 1400,
     temperature: float = 0.3,
 ) -> BaseModel:
@@ -191,7 +193,8 @@ def _call_json(
     for attempt in range(2):
         content = ""
         try:
-            response = chat(messages, max_tokens=max_tokens, temperature=temperature)
+            with llm_scene(scene):
+                response = chat(messages, max_tokens=max_tokens, temperature=temperature)
             content = response.content
             return model_cls.model_validate(extract_json_object(content))
         except (ValueError, TypeError, ValidationError) as exc:
@@ -297,6 +300,7 @@ def build_briefing(
         user=user,
         model_cls=BriefingResult,
         label="面试准备",
+        scene="briefing",
         max_tokens=1200,
         temperature=0.3,
     )
@@ -674,7 +678,8 @@ def decide(
             user=state + (f"\n【系统提示】{current_note}\n" if current_note and current_note != note else ""),
             model_cls=DirectorDecision,
             label="面试官决策",
-            max_tokens=900,
+            scene="director",
+            max_tokens=1200,
             temperature=0.5,
         )
         assert isinstance(decision, DirectorDecision)
@@ -891,6 +896,7 @@ def choose_from_bank(
         user=user,
         model_cls=BankChoice,
         label="题库选题",
+        scene="bank_choose",
         max_tokens=800,
         temperature=0.4,
     )
@@ -995,6 +1001,7 @@ def write_evaluation(
         user=user,
         model_cls=EvaluationNarrative,
         label="面试评估",
+        scene="evaluate",
         max_tokens=900,
         temperature=0.4,
     )

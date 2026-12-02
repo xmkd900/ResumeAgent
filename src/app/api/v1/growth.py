@@ -2,8 +2,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import get_current_user
+from app.core.rate_limit import general_rate_limit, llm_rate_limit
 from app.db.session import get_db
 from app.models import User
+from app.observability.context import llm_scope
 from app.schemas.growth import (
     FixRequest,
     FixResultOut,
@@ -20,7 +22,11 @@ from app.schemas.growth import (
 from app.services import growth
 from app.services.growth import GrowthError
 
-router = APIRouter(prefix="/weak-points", tags=["growth"])
+router = APIRouter(
+    prefix="/weak-points",
+    tags=["growth"],
+    dependencies=[Depends(general_rate_limit)],
+)
 
 
 def _http_error(exc: Exception) -> HTTPException:
@@ -55,7 +61,11 @@ def queue(
     return growth.build_queue(db, user_id=user.id)
 
 
-@router.get("/{weak_point_id}/gap", response_model=GapCardOut)
+@router.get(
+    "/{weak_point_id}/gap",
+    response_model=GapCardOut,
+    dependencies=[Depends(llm_rate_limit)],
+)
 def gap_card(
     weak_point_id: int,
     user: User = Depends(get_current_user),
@@ -63,14 +73,19 @@ def gap_card(
 ):
     """缺口卡：原题、原话、缺的那一条、建议补法与复查题预览。"""
     try:
-        return growth.build_gap_card(
-            db, user_id=user.id, weak_point_id=weak_point_id
-        )
+        with llm_scope(user_id=user.id):
+            return growth.build_gap_card(
+                db, user_id=user.id, weak_point_id=weak_point_id
+            )
     except GrowthError as exc:
         raise _http_error(exc) from exc
 
 
-@router.post("/{weak_point_id}/fix", response_model=FixResultOut)
+@router.post(
+    "/{weak_point_id}/fix",
+    response_model=FixResultOut,
+    dependencies=[Depends(llm_rate_limit)],
+)
 def fix(
     weak_point_id: int,
     payload: FixRequest,
@@ -79,17 +94,22 @@ def fix(
 ):
     """只补缺口（1-3 句），通过后进入 1 天后的复查。"""
     try:
-        return growth.submit_fix(
-            db,
-            user_id=user.id,
-            weak_point_id=weak_point_id,
-            answer=payload.answer,
-        )
+        with llm_scope(user_id=user.id):
+            return growth.submit_fix(
+                db,
+                user_id=user.id,
+                weak_point_id=weak_point_id,
+                answer=payload.answer,
+            )
     except GrowthError as exc:
         raise _http_error(exc) from exc
 
 
-@router.post("/{weak_point_id}/review", response_model=ReviewResultOut)
+@router.post(
+    "/{weak_point_id}/review",
+    response_model=ReviewResultOut,
+    dependencies=[Depends(llm_rate_limit)],
+)
 def review(
     weak_point_id: int,
     payload: ReviewRequest,
@@ -98,18 +118,23 @@ def review(
 ):
     """变体题复查：看这条缺口是否真的记住了。"""
     try:
-        return growth.submit_review(
-            db,
-            user_id=user.id,
-            weak_point_id=weak_point_id,
-            answer=payload.answer,
-            question_id=payload.question_id,
-        )
+        with llm_scope(user_id=user.id):
+            return growth.submit_review(
+                db,
+                user_id=user.id,
+                weak_point_id=weak_point_id,
+                answer=payload.answer,
+                question_id=payload.question_id,
+            )
     except GrowthError as exc:
         raise _http_error(exc) from exc
 
 
-@router.get("/{weak_point_id}/exercises", response_model=WeakPointExercisesOut)
+@router.get(
+    "/{weak_point_id}/exercises",
+    response_model=WeakPointExercisesOut,
+    dependencies=[Depends(llm_rate_limit)],
+)
 def exercises(
     weak_point_id: int,
     with_content: bool = Query(
@@ -121,18 +146,23 @@ def exercises(
 ):
     """练习视图：讲解（带来源）+ 推荐练习（按掌握度选难度）。"""
     try:
-        return growth.build_exercises(
-            db,
-            user_id=user.id,
-            weak_point_id=weak_point_id,
-            with_content=with_content,
-            limit=limit,
-        )
+        with llm_scope(user_id=user.id):
+            return growth.build_exercises(
+                db,
+                user_id=user.id,
+                weak_point_id=weak_point_id,
+                with_content=with_content,
+                limit=limit,
+            )
     except GrowthError as exc:
         raise _http_error(exc) from exc
 
 
-@router.post("/{weak_point_id}/practice", response_model=PracticeResultOut)
+@router.post(
+    "/{weak_point_id}/practice",
+    response_model=PracticeResultOut,
+    dependencies=[Depends(llm_rate_limit)],
+)
 def practice(
     weak_point_id: int,
     payload: PracticeRequest,
@@ -141,13 +171,14 @@ def practice(
 ):
     """提交复述：判卷后只更新掌握度，不新增薄弱点。"""
     try:
-        return growth.submit_practice(
-            db,
-            user_id=user.id,
-            weak_point_id=weak_point_id,
-            answer=payload.answer,
-            question_id=payload.question_id,
-        )
+        with llm_scope(user_id=user.id):
+            return growth.submit_practice(
+                db,
+                user_id=user.id,
+                weak_point_id=weak_point_id,
+                answer=payload.answer,
+                question_id=payload.question_id,
+            )
     except GrowthError as exc:
         raise _http_error(exc) from exc
 

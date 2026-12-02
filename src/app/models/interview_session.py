@@ -1,7 +1,17 @@
 from datetime import datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Index, Integer, String, Text, func
+from sqlalchemy import (
+    JSON,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    func,
+    text,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
@@ -87,6 +97,19 @@ class InterviewSession(Base):
     finished_at: Mapped[datetime | None] = mapped_column(
         DateTime, comment="结束时间（finished 时有值）"
     )
+
+    # 乐观锁：每轮回答都会改 asked_count/coverage，并发提交靠版本号发现冲突。
+    # 行锁（SELECT ... FOR UPDATE）挡住的是"同时进入"，版本号挡住的是
+    # "拿着旧快照走到提交"——例如刷新后旧标签页和新标签页各点了一次提交。
+    version: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=1,
+        server_default=text("1"),
+        comment="乐观锁版本号：每次更新自增，提交时版本不符即冲突",
+    )
+
+    __mapper_args__ = {"version_id_col": version}  # noqa: RUF012
 
     turns: Mapped[list["InterviewTurn"]] = relationship(
         back_populates="session",
