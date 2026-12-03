@@ -217,7 +217,7 @@ SSE 生成器按"每次 next()"绑上下文，避免跨线程丢失。
 ## 八、测试与验证
 
 ```bash
-uv run pytest -q                              # 211 passed
+uv run pytest -q                              # 219 passed
 uv run ruff check src tests eval
 uv run alembic check
 cd frontend && npm run build

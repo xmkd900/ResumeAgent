@@ -203,13 +203,13 @@ uv run python -m eval.run_length_bias        # 长度受控对照
 ## 测试与 CI
 
 ```bash
-uv run pytest -q                              # 211 passed（SQLite 内存库，不需 Docker）
+uv run pytest -q                              # 219 passed（SQLite 内存库，不需 Docker）
 uv run ruff check src tests eval
 uv run alembic check                          # 期望 No new upgrade operations
 cd frontend && npm run build
 ```
 
-CI 在 `.github/workflows/ci.yml`：后端跑 lint + 211 个测试 + 迁移可生成，
+CI 在 `.github/workflows/ci.yml`：后端跑 lint + 219 个测试 + 迁移可生成，
 前端跑 `npm run build`。测试用内存库与内存 checkpointer，**不依赖 Docker 或真实模型**，
 因此在 GitHub 免费 runner 上可直接跑通。
 
