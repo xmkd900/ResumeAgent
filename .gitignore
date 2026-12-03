@@ -26,6 +26,7 @@ pytest-cache-files-*/
 # Tooling caches
 .pytest_cache/
 .ruff_cache/
+.pytest-tmp-run/
 
 # 教学/交接文档：属于本地开发笔记，不是项目产物，不进仓库。
 # 项目对外文档只有根目录的 README.md 与 EVAL.md。

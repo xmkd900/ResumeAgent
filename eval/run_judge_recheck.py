@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import statistics
 import time
 from collections import Counter
@@ -45,6 +46,21 @@ LABELS_FILE = Path(__file__).resolve().parent / "data" / "judge_labels_blind.csv
 LABELS = ("good", "partial", "bad")
 
 
+def _read_csv(path: Path) -> list[dict[str, str]]:
+    """读标注 CSV，兼容 UTF-8/BOM 与 GBK/GB18030。
+
+    人工标注用 Excel/WPS 保存，中文列默认落成 GBK，硬编码 utf-8-sig 会
+    在第一个中文字符处抛 UnicodeDecodeError。
+    """
+    raw = path.read_bytes()
+    for encoding in ("utf-8-sig", "gb18030"):
+        try:
+            return list(csv.DictReader(io.StringIO(raw.decode(encoding))))
+        except UnicodeDecodeError:
+            continue
+    raise ValueError(f"无法识别标注文件编码：{path}")
+
+
 def _kappa(pairs: list[tuple[str, str]]) -> float:
     total = len(pairs)
     if not total:
@@ -57,8 +73,7 @@ def _kappa(pairs: list[tuple[str, str]]) -> float:
 
 
 def _load_labels() -> dict[int, str]:
-    with LABELS_FILE.open("r", encoding="utf-8-sig", newline="") as handle:
-        rows = list(csv.DictReader(handle))
+    rows = _read_csv(LABELS_FILE)
     return {
         int(row["turn_id"]): (row.get("label") or "").strip().lower()
         for row in rows
@@ -117,7 +132,7 @@ def run(repeats: int) -> dict[str, Any]:
             except Exception:  # noqa: BLE001 评估脚本要能跳过坏样本继续跑
                 failures += 1
                 # 指数退避：限流是瞬时的，连着重试只会继续失败
-                time.sleep(min(2 ** failures, 20))
+                time.sleep(min(2**failures, 20))
                 continue
             points = judgement.point_results or []
             covered = sum(1 for row in points if row.get("status") == "covered")
@@ -129,6 +144,16 @@ def run(repeats: int) -> dict[str, Any]:
                     "verdict": judgement.verdict,
                     "coverage_ratio": round((covered + 0.5 * partial) / total, 3),
                     "capped_by": judgement.capped_by or "",
+                    # 保留逐要点判定：事后核查「人标 partial、模型判 covered」这类
+                    # 分歧时，必须能看到模型到底认为哪条要点答到了、依据是什么。
+                    "points": [
+                        {
+                            "id": row.get("id"),
+                            "status": row.get("status"),
+                            "note": (row.get("note") or "")[:80],
+                        }
+                        for row in points
+                    ],
                 }
             )
         item["judge_failures"] = failures
@@ -168,9 +193,7 @@ def run(repeats: int) -> dict[str, Any]:
         if item["old_score"] is not None and item["new_score"] is not None
     ]
     changed = sum(
-        1
-        for item in items
-        if item["old_verdict"] and item["old_verdict"] != item["new_verdict"]
+        1 for item in items if item["old_verdict"] and item["old_verdict"] != item["new_verdict"]
     )
 
     return {
@@ -296,9 +319,7 @@ def render(result: dict[str, Any]) -> str:
             "2. **重判用的就是生产代码路径**：同一个 `judge_answer`、同一套要点与 rubric，"
             "只是把温度 0 的输出重复采样若干次取多数。"
         ),
-        (
-            "3. 人工标签来自盲标（标注时看不到模型结论），因此可以用于评判当前版本。"
-        ),
+        ("3. 人工标签来自盲标（标注时看不到模型结论），因此可以用于评判当前版本。"),
         (
             "4. 样本 30 条，置信区间仍宽；本表用于纠正「用旧分数当当前水平」的问题，"
             "不做小数点级推断。"

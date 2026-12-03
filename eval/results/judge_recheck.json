@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:23:10+08:00",
+  "generated_at": "2026-12-03T17:39:04+08:00",
   "config": {
     "repeats": 2,
     "labels": "judge_labels_blind.csv"
@@ -12,36 +12,36 @@
   "agreement": {
     "current_vs_human": {
       "n": 30,
-      "hits": 18,
-      "rate": 0.6,
-      "kappa": 0.327,
+      "hits": 19,
+      "rate": 0.633,
+      "kappa": 0.436,
       "confusion": {
-        "bad->bad": 2,
-        "bad->partial": 1,
-        "good->bad": 1,
-        "good->good": 12,
-        "partial->good": 10,
-        "partial->partial": 4
+        "bad->bad": 3,
+        "good->good": 9,
+        "partial->good": 11,
+        "partial->partial": 7
       }
     },
     "old_vs_human": {
       "n": 30,
-      "hits": 21,
-      "rate": 0.7,
-      "kappa": 0.49,
+      "hits": 17,
+      "rate": 0.567,
+      "kappa": 0.29,
       "confusion": {
-        "bad->bad": 3,
-        "good->good": 10,
-        "good->partial": 3,
-        "partial->good": 6,
+        "bad->bad": 2,
+        "bad->partial": 1,
+        "good->good": 7,
+        "good->partial": 2,
+        "partial->bad": 1,
+        "partial->good": 9,
         "partial->partial": 8
       }
     }
   },
   "drift": {
-    "mean": -1.62,
+    "mean": -2.9,
     "min": -40.0,
-    "max": 21.0,
+    "max": 22.0,
     "verdict_changed": 8
   },
   "items": [
@@ -73,21 +73,55 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 84,
-          "verdict": "good",
-          "coverage_ratio": 0.833,
-          "capped_by": ""
-        },
-        {
-          "score": 91,
+          "score": 93,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确指出了最终一致性要求及失败时的重试与补偿机制"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "对比了 TCC、消息和 Saga 的适用场景及选型考量"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "详细说明了本地消息表、幂等设计和重试机制"
+            }
+          ]
+        },
+        {
+          "score": 93,
+          "verdict": "good",
+          "coverage_ratio": 1.0,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "指出了最终一致性要求及失败补偿、重试和对账兜底"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "对比了 TCC 侵入性大和 Saga 适合长流程的特点"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "详细说明了本地事务表/事务消息的落地方式以及幂等重试机制"
+            }
+          ]
         }
       ],
-      "new_score": 87.5,
+      "new_score": 93.0,
       "new_verdict": "good",
-      "new_coverage": 0.833
+      "new_coverage": 1.0
     },
     {
       "turn_id": 2,
@@ -120,23 +154,57 @@
           "score": 90,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "准确阐述了IOC管理对象及生命周期、降低耦合的作用"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "明确提到了日志、事务、权限等横切逻辑的抽离"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "完整回答了JDK动态代理与CGLIB两种底层实现"
+            }
+          ]
         },
         {
-          "score": 89,
+          "score": 90,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "准确阐述了IOC容器对对象创建与依赖的管理，以及降低耦合的价值"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "指出了AOP抽离日志、事务、权限等横切逻辑的作用"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "明确说出了JDK动态代理与CGLIB两种底层实现方式"
+            }
+          ]
         }
       ],
-      "new_score": 89.5,
+      "new_score": 90.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
     {
       "turn_id": 3,
       "session_id": 4,
-      "human": "partial",
+      "human": "good",
       "old_score": 88,
       "old_verdict": "good",
       "old_has_points": false,
@@ -158,22 +226,56 @@
       "answer": "\"双亲委派保证了核心类库的唯一性和安全性，避免重复加载。但在 SPI 场景（如 JDBC）、Web 容器隔离（如 Tomcat）、模块化框架（如 OSGi）以及热部署场景下，父加载器无法加载子路径的类或需要应用间隔离，就需要打破双亲委派，通过线程上下文类加载器或自定义加载逻辑来实现反向委托或优先自加载。\"",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 0,
+      "judge_failures": 1,
       "runs": [
         {
-          "score": 85,
+          "score": 90,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "准确指出了核心类库的唯一与安全性收益"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "暗含了自下向上的委托过程及查找机制"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "列举了 SPI、Tomcat 隔离和热部署等多个打破场景"
+            }
+          ]
         },
         {
-          "score": 89,
+          "score": 90,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确说明了保证核心类库的唯一性与安全"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "涵盖了向上委托以及层级关系的基本原理"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "准确举出了多个打破双亲委派的经典场景"
+            }
+          ]
         }
       ],
-      "new_score": 87.0,
+      "new_score": 90.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -205,21 +307,55 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 79,
-          "verdict": "good",
-          "coverage_ratio": 1.0,
-          "capped_by": ""
+          "score": 74,
+          "verdict": "partial",
+          "coverage_ratio": 0.667,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "简单介绍了专业背景与技术基础"
+            },
+            {
+              "id": 2,
+              "status": "partial",
+              "note": "详细介绍了两个校内分布式项目及一段中间件实习经历"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "表达了对相关方向的兴趣及与岗位的匹配度"
+            }
+          ]
         },
         {
           "score": 76,
           "verdict": "good",
           "coverage_ratio": 0.833,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "partial",
+              "note": "提到了背景和求职意向，但缺乏一句话精准定位的核心概括"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "详细介绍了两个校内分布式项目及一段中间件实习经历，覆盖了核心经历"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "点出了自身技术栈与岗位方向的匹配点"
+            }
+          ]
         }
       ],
-      "new_score": 77.5,
-      "new_verdict": "good",
-      "new_coverage": 1.0
+      "new_score": 75.0,
+      "new_verdict": "partial",
+      "new_coverage": 0.667
     },
     {
       "turn_id": 5,
@@ -249,26 +385,60 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 75,
-          "verdict": "partial",
-          "coverage_ratio": 0.667,
-          "capped_by": ""
-        },
-        {
           "score": 79,
           "verdict": "partial",
           "coverage_ratio": 0.667,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了组合唯一键以及状态更新前的校验，符合业务唯一键和状态流转的含义"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "明确指出了利用数据库唯一约束进行兜底，处理并发插入"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "没有提及回调快速返回以及异步补偿对账相关的内容"
+            }
+          ]
+        },
+        {
+          "score": 77,
+          "verdict": "partial",
+          "coverage_ratio": 0.667,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了业务唯一键和状态更新校验"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "明确使用了数据库唯一约束来兜底处理并发插入"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及回调快速返回以及异步补偿对账机制"
+            }
+          ]
         }
       ],
-      "new_score": 77.0,
+      "new_score": 78.0,
       "new_verdict": "partial",
       "new_coverage": 0.667
     },
     {
       "turn_id": 6,
       "session_id": 4,
-      "human": "good",
+      "human": "bad",
       "old_score": 72,
       "old_verdict": "partial",
       "old_has_points": false,
@@ -290,22 +460,56 @@
       "answer": "去重表我一般用定时任务归档清理，保留最近 7~30 天的数据，过期数据先归档到历史表再删除；如果用 Redis 做前置拦截，会设置过期时间且大于支付渠道最大重试周期，保证不会误删导致重复处理。",
       "position": "后端开发",
       "depth": 1,
-      "judge_failures": 0,
+      "judge_failures": 4,
       "runs": [
         {
           "score": 35,
           "verdict": "bad",
           "coverage_ratio": 0.0,
-          "capped_by": ""
+          "capped_by": "所有要点缺失",
+          "points": [
+            {
+              "id": 1,
+              "status": "missing",
+              "note": "回答主要讲了归档和Redis过期时间，未提及状态机合法迁移"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "未提及数据库唯一约束兜底及处理并发插入的做法"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及回调快速返回及异步补偿对账机制"
+            }
+          ]
         },
         {
-          "score": 53,
+          "score": 35,
           "verdict": "bad",
-          "coverage_ratio": 0.167,
-          "capped_by": ""
+          "coverage_ratio": 0.0,
+          "capped_by": "所有要点缺失",
+          "points": [
+            {
+              "id": 1,
+              "status": "missing",
+              "note": "回答谈到了定时任务归档清理和 Redis 过期时间，但没有提及状态机的合法迁移。"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "回答提到了 Redis 前置拦截，但未涉及数据库唯一约束兜底以及并发插入的处理。"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及回调快速返回与异步补偿对账的机制。"
+            }
+          ]
         }
       ],
-      "new_score": 44.0,
+      "new_score": 35.0,
       "new_verdict": "bad",
       "new_coverage": 0.0
     },
@@ -337,20 +541,54 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 80,
-          "verdict": "good",
+          "score": 75,
+          "verdict": "partial",
           "coverage_ratio": 0.667,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了通过业务唯一键去重和统一幂等表"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "明确提到数据库唯一约束兜底处理并发插入"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及回调快速返回或异步补偿对账"
+            }
+          ]
         },
         {
           "score": 77,
           "verdict": "partial",
           "coverage_ratio": 0.667,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了业务唯一键和去重表，虽然没有详细展开状态机，但核心的幂等控制逻辑已覆盖"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "明确指出数据库唯一约束兜底，并说明了并发场景的处理"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及回调快速返回以及异步补偿对账机制"
+            }
+          ]
         }
       ],
-      "new_score": 78.5,
-      "new_verdict": "good",
+      "new_score": 76.0,
+      "new_verdict": "partial",
       "new_coverage": 0.667
     },
     {
@@ -378,22 +616,56 @@
       "answer": "面试官您好，我最有代表性的项目是校园视频平台。这是一个面向学校内部的视频社交系统，目的是方便教师分享课堂视频、家长了解学生校园生活。核心功能包括登录注册、视频上传播放评论点赞收藏搜索，用户分角色分为教师家长和和学生，注册采用邀请制保证平台只对本校人员开放。项目基于SpringCloud微服务架构，我独立负责后端全部业务模块的开发和维护，从数据库设计到接口实现到部署联调都是我一个人完成的。\n整体架构上，前端是微信小程序和H5，通过HTTPS请求经过Gateway网关做路由和JWT鉴权以及限流，然后分发到用户权限服务、视频服务和搜索服务三个核心微服务。数据存储层用MySQL存业务数据，Redis集群做缓存和计数，RabbitMQ做异步通信，ElasticSearch做全文检索。技术栈是Spring Boot、Spring Cloud、Spring Security、MySQL、Redis、RabbitMQ、ElasticSearch，部署用Docker加Nginx。\n我负责的核心模块主要有五个。第一个是用户体系和权限控制，设计了邀请制注册，管理员生成邀请码存在Redis里有过期时间，用户注册时校验邀请码有效性。权限模型是RBAC，角色分教师家长学生，教师和家长可以上传视频，学生只能观看，用Spring Security做方法级鉴权，JWT做无状态认证，Gateway统一校验token，黑名单机制支持主动登出。\n第二个是视频上传和异步处理，这也是我觉得最有技术含量的部分。一开始视频上传是同步的，接收文件后直接转码截图写库再返回，大视频转码要几十秒，接口经常超时，Tomcat线程池也容易被占满。后来我引入RabbitMQ做异步化改造，上传接口只负责接收文件、写临时存储、发消息到MQ，然后立即返回处理中状态，前端轮询查询结果。转码消费者从MQ拉消息，调用FFmpeg做转码和截图，完成后更新数据库状态。这样改造后上传接口响应时间从几十秒降到两百毫秒以内，系统吞吐量提升了五倍多。但这里引入了新问题，MQ重复消费会导致重复转码，我用videoId加taskId做幂等键，写去重表用数据库唯一约束兜底，消费者处理前先插入去重表，如果报DuplicateKeyException说明已经处理过，直接ACK跳过。转码失败的话重试三次后标记失败并告警。\n第三个是缓存设计，Redis里存了视频播放计数用Hash结构，高频写入定时批量刷回数据库，避免频繁写库。短信验证码用String结构设置五分钟过期。视频详情缓存用JSON格式，过期时间三十分钟加随机抖动防止雪崩。缓存更新用的是Cache Aside模式，写数据库后删缓存而不是更新缓存，避免并发写导致脏数据，同时用延迟双删进一步防止不一致。防护方面用布隆过滤器防穿透，互斥锁防击穿，过期时间加随机值防雪崩。\n第四个是搜索功能，视频上传完成后通过MQ异步同步视频标题标签描述到ElasticSearch，搜索接口用ES做全文检索加分页和高亮，按相关度和时间排序，搜索响应时间从原来数据库like的八百毫秒降到五十毫秒左右。\n第五个是网关和高可用，Gateway做统一路由、JWT校验和IP限流，Nacos做服务注册发现和配置中心，Sentinel做接口级限流和熔断降级。降级策略上Redis挂了就直查数据库并限流，ES挂了就降级为数据库模糊查询，转码MQ堆积就前端提示排队中。\n这个项目让我最大的收获是技术方案没有银弹，每个选择都有trade-off。异步化提升了性能但引入了幂等和一致性复杂度，缓存加速了读但带来了更新和失效问题。学会在性能和复杂度之间做权衡，是我从这个项目里得到的最大成长。",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 2,
+      "judge_failures": 0,
       "runs": [
-        {
-          "score": 96,
-          "verdict": "good",
-          "coverage_ratio": 1.0,
-          "capped_by": ""
-        },
         {
           "score": 98,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确了业务背景与受众规模"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "详细说明了模块划分与技术栈选型"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "明确界定了负责的五个模块并给出了量化结果"
+            }
+          ]
+        },
+        {
+          "score": 95,
+          "verdict": "good",
+          "coverage_ratio": 0.833,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确了业务背景与系统面向的用户群"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "详细说明了模块划分、技术栈及核心链路"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "清晰界定了个人负责的边界，并给出了具体优化结果和取舍"
+            }
+          ]
         }
       ],
-      "new_score": 97.0,
+      "new_score": 96.5,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -414,19 +686,53 @@
       "answer": "\"最大的挑战其实是在消息总线的设计上。一开始我用的是简单的发布-订阅模式，每个 Agent 往总线里丢消息，其他 Agent 订阅自己关心的类型。但跑起来之后发现，当 Agent 数量超过 5 个、任务链路变长的时候，消息会互相干扰——比如规划 Agent 发出的指令还没执行完，检索 Agent 已经收到下一个任务的消息开始干活了，导致结果错乱。\n我当时的解法是加了一个任务 ID 维度的消息隔离，每个任务链路里的消息都带上 task_id，Agent 只处理属于自己当前 task 的消息。这个方案上线后基本能用，但后来发现如果某个 Agent 崩溃了，task_id 没有清理机制，会导致消息堆积。最后我是靠加了一个超时 TTL 来兜底解决的。\n说实话这块我觉得还有优化空间，比如后来我看到 AutoGen 的 GroupChat 机制其实是用 LLM 来做消息路由决策的，我那个项目没做到这一层，还是靠规则。\"",
       "position": "Agent 开发",
       "depth": 0,
-      "judge_failures": 3,
+      "judge_failures": 0,
       "runs": [
         {
-          "score": 85,
+          "score": 86,
           "verdict": "good",
           "coverage_ratio": 0.833,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "partial",
+              "note": "提到了基于发布订阅的架构设计，但未展开完整的核心架构和项目背景"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "阐述了多智能体间的消息通信问题及任务隔离拆解逻辑"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "明确指出了消息堆积的难点及通过 TTL 解决的方案，并对比了 AutoGen 进行反思"
+            }
+          ]
         },
         {
-          "score": 85,
+          "score": 84,
           "verdict": "good",
           "coverage_ratio": 0.833,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "partial",
+              "note": "提到了消息总线和发布订阅架构，但缺乏对整体框架架构和背景的展开"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "详细说明了多智能体通信中的消息干扰问题以及基于 task_id 的任务拆解与隔离逻辑"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "指出了崩溃与消息堆积的技术难点，并给出了基于超时 TTL 的解决方案"
+            }
+          ]
         }
       ],
       "new_score": 85.0,
@@ -454,21 +760,65 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 96,
+          "score": 86,
           "verdict": "good",
-          "coverage_ratio": 1.0,
-          "capped_by": ""
+          "coverage_ratio": 0.75,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了心跳检测和 TTL 机制"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "详细说明了消息总线、Redis 状态和数据库记录的清理逻辑"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "引入了任务状态机的状态流转来处理异常"
+            },
+            {
+              "id": 4,
+              "status": "missing",
+              "note": "回答侧重于异常终止后的清理，未提及重试策略或优雅降级"
+            }
+          ]
         },
         {
           "score": 94,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了心跳检测与TTL机制"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "详细说明了消息总线、Redis和数据库的状态清理逻辑"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "提到了基于状态机的任务状态流转"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "提到了降级与重试策略的权衡，并反思了缺乏事务保证的局限性"
+            }
+          ]
         }
       ],
-      "new_score": 95.0,
+      "new_score": 90.0,
       "new_verdict": "good",
-      "new_coverage": 1.0
+      "new_coverage": 0.75
     },
     {
       "turn_id": 29,
@@ -491,26 +841,70 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 73,
+          "score": 76,
           "verdict": "partial",
-          "coverage_ratio": 0.625,
-          "capped_by": ""
+          "coverage_ratio": 0.75,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了使用 Redis 分配式锁来对 task_id 进行并发控制"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "未提及版本号或乐观锁机制"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "通过锁冲突拦截重复/迟到提交，确保失败状态不会被覆盖，保证了幂等终止"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "通过加锁串行化状态机转换，保证了状态变更的原子性"
+            }
+          ]
         },
         {
-          "score": 82,
-          "verdict": "good",
+          "score": 75,
+          "verdict": "partial",
           "coverage_ratio": 0.75,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了使用 Redis 分配式锁来处理并发冲突"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "未提及通过乐观锁或版本号（Version/Sequence ID）进行校验"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "通过锁和快速退出机制保证了重复/冲突提交不会影响最终失败状态"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "提到了状态转换（SUSPICIOUS 到 FAILED）及结合锁的原子性处理"
+            }
+          ]
         }
       ],
-      "new_score": 77.5,
+      "new_score": 75.5,
       "new_verdict": "partial",
-      "new_coverage": 0.625
+      "new_coverage": 0.75
     },
     {
       "turn_id": 31,
       "session_id": 10,
-      "human": "good",
+      "human": "partial",
       "old_score": 95,
       "old_verdict": "good",
       "old_has_points": false,
@@ -526,29 +920,83 @@
       "answer": "我在 RAG 上下文质量评估和优化上，通常会从检索前、检索中、检索后、生成后四个阶段来系统性地做。\n检索前——核心是保证召回的候选集本身质量够高。我会做几件事：一是对文档做语义分块，不是固定 token 数硬切，而是按段落/标题结构 + 滑动窗口重叠，避免把一个完整语义切碎；二是 embedding 模型会针对业务语料做对比学习微调，让领域术语的向量分布更合理；三是建元数据过滤层，比如按时间、文档类型、权限先筛一轮，缩小检索空间。\n检索中——我不用纯向量检索，而是混合检索（向量 + BM25 关键词 + 业务规则权重融合），用 RRF（Reciprocal Rank Fusion）做多路结果归并。这样能同时覆盖语义相似和精确术语匹配两种场景。另外我会给每个检索结果打一个置信度分数，低于阈值的直接过滤掉不进上下文。\n检索后——这是最关键的。我会做上下文重排序（Rerank），用 cross-encoder 对 top-k 候选做精细化打分，把真正相关的提到前面。然后加一层上下文压缩：把排好序的结果再过一遍小模型，提取和 query 直接相关的句子片段，去掉冗余和噪声。最后还有一个上下文一致性校验——如果检索到的多段内容之间存在明显矛盾（比如同一指标不同数值），会触发二次检索或者显式标注冲突让模型知道。\n生成后——我会做事实一致性验证：把模型输出和检索到的上下文做 NLI（自然语言推理）比对，检测输出中哪些 claim 能在上下文中找到支撑。找不到的标记为『高幻觉风险』，触发自动回退策略（比如让模型重新生成、或者返回『信息不足无法回答』而不是硬编）。\n另外我还会维护一个离线评测集，包含已标注『应该召回哪些文档』的 query 样本，定期跑召回率、MRR、上下文利用率等指标，量化追踪每次优化的效果。\n实际落地中，这套流程把我们客服场景的线上幻觉率从 9.6% 压到了 2.3%，主要贡献来自检索后重排序和生成后事实校验两层的叠加。\"",
       "position": "Agent 开发",
       "depth": 0,
-      "judge_failures": 0,
+      "judge_failures": 2,
       "runs": [
         {
-          "score": 95,
-          "verdict": "good",
-          "coverage_ratio": 0.8,
-          "capped_by": ""
-        },
-        {
-          "score": 93,
+          "score": 92,
           "verdict": "good",
           "coverage_ratio": 0.7,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了 MRR 及召回率等指标"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "明确提到了 Rerank 机制及 cross-encoder"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "没有提到查询改写、Query Expansion 或子查询拆分"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "提到了上下文压缩与去噪"
+            },
+            {
+              "id": 5,
+              "status": "partial",
+              "note": "提到了离线评测与指标，但未明确提及 RAGAS 等基于 LLM 的评估框架"
+            }
+          ]
+        },
+        {
+          "score": 94,
+          "verdict": "good",
+          "coverage_ratio": 0.8,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了 MRR 等检索评估指标"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "明确提到了 Rerank 机制"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "没有提及查询改写或子查询拆分"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "提到了上下文压缩与去噪"
+            },
+            {
+              "id": 5,
+              "status": "covered",
+              "note": "覆盖了基于模型或离线评估框架的思路"
+            }
+          ]
         }
       ],
-      "new_score": 94.0,
+      "new_score": 93.0,
       "new_verdict": "good",
-      "new_coverage": 0.8
+      "new_coverage": 0.7
     },
     {
       "turn_id": 32,
       "session_id": 10,
-      "human": "good",
+      "human": "partial",
       "old_score": 95,
       "old_verdict": "good",
       "old_has_points": false,
@@ -563,29 +1011,73 @@
       "answer": "这块我当时是分离线评测和线上 A/B​ 两条线来验证的。\n离线部分——我建了一个标注集，包含大概 800 条真实用户 query，每条都人工标注了『应该召回哪些文档片段』（一个 query 平均对应 3-5 个相关片段）。然后用这个集跑了几组对比：能看到混合检索在 Recall@5 上比纯向量高了 8 个点，MRR 提了 8 个点。我还拆了一层——把这 800 条按 query 类型分成『精确术语类』（比如型号、错误码）和『语义理解类』（比如『怎么解决连接超时』），发现混合检索的提升主要来自精确术语类 query，纯语义类基本和向量检索持平。这个结果也反过来指导了我们后续对混合权重的调整——对包含错误码、版本号的 query 自动加大 BM25 的权重。\n线上部分——我们做了 A/B test，流量 10% 切给混合检索，观察了两周。核心看两个指标：一个是上下文利用率（模型最终回答中引用了检索结果的占比），混合检索组比纯向量组高了 11%；另一个是人工抽检的幻觉率，从 2.6% 降到 1.9%。\n关于 RRF 的 k 值——我试了 k=20、40、60、80，离线评测上 k=60 效果最好。但说实话这个 k 值我没有做很严谨的网格搜索，就是跑了四个档位选了最优的，没有进一步微调。而且 k 值对不同业务场景可能不一样，我们后来新上了一个技术文档场景，直接沿用了 k=60，没有重新验证。\n另外我还加了一个bad case 分析机制——每周从线上抽 50 条混合检索仍然没召回正确的 case，人工看是向量检索能召到但 BM25 拉低了排序，还是反过来。这个分析帮我们发现过 embedding 模型对某个业务术语分词异常的问题。\"",
       "position": "Agent 开发",
       "depth": 1,
-      "judge_failures": 0,
+      "judge_failures": 2,
       "runs": [
+        {
+          "score": 95,
+          "verdict": "good",
+          "coverage_ratio": 0.75,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了 Recall 和 MRR 指标"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了人工标注的 Query-Document 评估集"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及使用 LLM-as-a-Judge 进行自动化评估"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "提到了离线回测和线上 A/B Test 对比实验"
+            }
+          ]
+        },
         {
           "score": 94,
           "verdict": "good",
           "coverage_ratio": 0.75,
-          "capped_by": ""
-        },
-        {
-          "score": 92,
-          "verdict": "good",
-          "coverage_ratio": 0.625,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了 Recall@5 和 MRR 等评估指标"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了构建包含 800 条人工标注的 Query-Document Pair 评估集"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "回答中未提及使用 LLM-as-a-Judge 进行自动化评估"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "同时提到了离线回测对比与线上 A/B 测试"
+            }
+          ]
         }
       ],
-      "new_score": 93.0,
+      "new_score": 94.5,
       "new_verdict": "good",
       "new_coverage": 0.75
     },
     {
       "turn_id": 33,
       "session_id": 10,
-      "human": "good",
+      "human": "partial",
       "old_score": 92,
       "old_verdict": "good",
       "old_has_points": false,
@@ -603,26 +1095,70 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 94,
+          "score": 95,
           "verdict": "good",
           "coverage_ratio": 0.75,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了相关性和忠实度等指标"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了 Few-shot 和降温来保证稳定性"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及如何处理位置偏见或长度偏见"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "提到了与人工标注的一致性比对"
+            }
+          ]
         },
         {
           "score": 94,
           "verdict": "good",
           "coverage_ratio": 0.75,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了相关性和忠实度指标"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了 Few-shot 和控制温度来提升稳定性"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及位置偏见或长度偏见的应对方案"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "提到了与人工标注的一致性比对和准确率"
+            }
+          ]
         }
       ],
-      "new_score": 94.0,
+      "new_score": 94.5,
       "new_verdict": "good",
       "new_coverage": 0.75
     },
     {
       "turn_id": 34,
       "session_id": 10,
-      "human": "good",
+      "human": "partial",
       "old_score": 95,
       "old_verdict": "good",
       "old_has_points": false,
@@ -637,24 +1173,68 @@
       "answer": "\"这两个偏见我确实都遇到过，而且是在做一致性测试的时候发现的——当时我随机打乱了检索结果的顺序重新跑 Judge，发现同一段文本排在第 1 位和第 3 位时，被判为 relevant 的概率差了大概 18 个百分点，位置偏见非常明显。\n位置偏见的处理——我用了两个策略叠加：\n一是位置随机化（Position Shuffling）：每次评估的时候，把候选文档的顺序随机打乱再送给 Judge，每个 query 跑两遍（不同顺序），取两次结果的一致性投票。如果两遍结果一样就采信，不一样就标记为 borderline 送人工。这个方案上线后，位置偏见带来的评分波动从 18% 降到了 5% 左右。\n二是去位置化 Prompt 改写：在 Prompt 里明确告诉模型『文档的顺序是随机的，不代表相关性高低』，同时把文档编号从 [1][2][3] 改成随机字母 [A][X][M] 这种无顺序暗示的标识。这个改动单独测过，能再降 2-3 个百分点。\n长度偏见的处理——我发现模型确实倾向于给写得长、看起来\"全面\"的回答打高分，即使长回答里有一半是废话。我的解法是：\n在 Faithfulness 评估的 Prompt 里加了一条约束：『请仅基于回答中每个 claim 是否能在上下文中找到支撑来评分，不要因为回答的篇幅长或语言流畅而提高评分。』同时在 Context Relevance 评估里，我加了一个长度归一化的逻辑——如果一段文本超过 500 字，Prompt 里会额外提示『注意区分文本长度和实际相关性，一段长文本可能包含大量无关背景信息』。\n验证方式——我构造了一个对抗测试集：把同一段高相关内容分别放在长文档（混了无关段落）和短文档（纯相关）里，看 Judge 的评分差异。加了去偏见 Prompt 之后，长短文档的评分差距从原来的 0.31（1 分制）缩小到了 0.12。\n不过说实话，位置随机化跑两遍的方案延迟翻倍了，线上如果流量大这个成本挺高的。我后来试过只跑一遍但加更强的去位置化 Prompt，效果比随机化两遍差 3 个百分点左右，目前还在权衡成本和准确性的平衡。\"",
       "position": "Agent 开发",
       "depth": 3,
-      "judge_failures": 1,
+      "judge_failures": 0,
       "runs": [
         {
-          "score": 92,
+          "score": 94,
           "verdict": "good",
-          "coverage_ratio": 0.625,
-          "capped_by": ""
+          "coverage_ratio": 0.75,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了打乱顺序并跑多次取结果"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了通过 Prompt 忽略位置信息及改写编号策略"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及使用更强的模型作为 Judge 来消除偏见"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "通过 Prompt 约束和引导（隐式包含了引导打分逻辑）"
+            }
+          ]
         },
         {
-          "score": 92,
+          "score": 91,
           "verdict": "good",
           "coverage_ratio": 0.625,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了通过打乱文档顺序并进行多次评估的策略"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了在 Prompt 中约束位置信息，以及通过改造标识减弱位置暗示"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及使用更强模型作为 Judge 来消除偏见"
+            },
+            {
+              "id": 4,
+              "status": "partial",
+              "note": "提到了在 Prompt 中增加评判约束，但没有明确提到使用 Few-shot 或 CoT 引导"
+            }
+          ]
         }
       ],
-      "new_score": 92.0,
+      "new_score": 92.5,
       "new_verdict": "good",
-      "new_coverage": 0.625
+      "new_coverage": 0.75
     },
     {
       "turn_id": 35,
@@ -674,22 +1254,66 @@
       "answer": "长度偏见这个我当时确实遇到了，就是模型会给写得长的回答打高分。我的处理其实比较简单粗暴——就是在 Prompt 最后加了一句『请不要因为回答长就给高分』，然后就好了很多。\n具体的话我还试过把回答截断，比如超过 500 字就只取前 500 字送给 Judge 去评，这样长回答和短回答在输入长度上就一样了，应该就不会有偏见了。不过截断之后有时候会丢信息，导致评分偏低，我就又改成了取前 300 字……反正调了几次感觉差不多。\n还有一个是我在 Prompt 里加了一个例子，展示了一个短回答但质量很高得高分的 case，想让模型学一下。不过这个例子是我随手写的，不是从真实数据里挑的。\n哦对，我还想过一个办法就是把评分标准改成百分制，觉得这样粒度更细可能能缓解偏见，但后来发现模型给分都集中在 80-90 之间，区分度不大，就没继续用。\n说实话这块我确实没花太多时间深入搞，因为当时业务那边催着上线，我就先用了最简单的方式顶上了。\"",
       "position": "Agent 开发",
       "depth": 4,
-      "judge_failures": 1,
+      "judge_failures": 2,
       "runs": [
         {
           "score": 63,
           "verdict": "partial",
           "coverage_ratio": 0.5,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了在 Prompt 中明确要求 Judge 忽略长度"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "回答中提到的截断处理属于控制输入长度，并非计算单位长度得分或引入正则化项"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "提到了使用 Few-shot 示例展示短而精准的回答优于长回答"
+            },
+            {
+              "id": 4,
+              "status": "missing",
+              "note": "未提及利用更强的模型进行蒸馏或校准"
+            }
+          ]
         },
         {
-          "score": 67,
+          "score": 59,
           "verdict": "partial",
-          "coverage_ratio": 0.625,
-          "capped_by": ""
+          "coverage_ratio": 0.5,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了在 Prompt 中明确要求 Judge 忽略长度"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "未提及计算单位长度得分或引入正则化项，候选人使用的是暴力截断"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "提到了使用 Few-shot 示例展示短而精准优于长而冗余"
+            },
+            {
+              "id": 4,
+              "status": "missing",
+              "note": "未提及利用更强的模型进行蒸馏或校准"
+            }
+          ]
         }
       ],
-      "new_score": 65.0,
+      "new_score": 61.0,
       "new_verdict": "partial",
       "new_coverage": 0.5
     },
@@ -710,19 +1334,53 @@
       "answer": "结束面试，不面了",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 3,
+      "judge_failures": 4,
       "runs": [
-        {
-          "score": 10,
-          "verdict": "bad",
-          "coverage_ratio": 0.0,
-          "capped_by": ""
-        },
         {
           "score": 0,
           "verdict": "bad",
           "coverage_ratio": 0.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "missing",
+              "note": "候选人拒绝面试，未作答"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "候选人拒绝面试，未作答"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "候选人拒绝面试，未作答"
+            }
+          ]
+        },
+        {
+          "score": 10,
+          "verdict": "bad",
+          "coverage_ratio": 0.0,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "missing",
+              "note": "候选人拒绝继续面试，未提及项目背景与业务目标"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "未提及个人核心职责"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及技术选型逻辑"
+            }
+          ]
         }
       ],
       "new_score": 5.0,
@@ -749,19 +1407,53 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 10,
+          "score": 0,
           "verdict": "bad",
           "coverage_ratio": 0.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "missing",
+              "note": "候选人直接拒绝面试，未回答任何问题"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "未描述解决过程"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及 Spring Cloud 组件应用"
+            }
+          ]
         },
         {
           "score": 10,
           "verdict": "bad",
           "coverage_ratio": 0.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "missing",
+              "note": "候选人拒绝继续面试"
+            },
+            {
+              "id": 2,
+              "status": "missing",
+              "note": "候选人拒绝继续面试"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "候选人拒绝继续面试"
+            }
+          ]
         }
       ],
-      "new_score": 10.0,
+      "new_score": 5.0,
       "new_verdict": "bad",
       "new_coverage": 0.0
     },
@@ -783,22 +1475,66 @@
       "answer": "嗯，Seata的AT模式嘛，我记得它是两阶段提交的，跟XA那种不太一样。\n具体的话，就是第一阶段它会先执行业务SQL，然后把执行前和执行后的数据都记录下来，好像是叫before image和after image，存在undo_log表里。然后本地事务就提交了，不像XA那样一直锁着数据库。\n然后第二阶段，如果都成功的话就直接把undo_log删掉就行了，如果失败了就用那个undo_log里的数据去回滚。\n一致性这块，它好像是通过一个全局锁来保证的，就是多个事务改同一行数据的时候会加锁，防止并发问题。还有那个undo_log和业务数据是在一个本地事务里提交的，所以不会出现数据改了但没记录的情况。\n对，大概就是这样，用起来其实还挺简单的，加个注解就行了。",
       "position": "后端开发",
       "depth": 1,
-      "judge_failures": 0,
+      "judge_failures": 1,
       "runs": [
         {
           "score": 76,
           "verdict": "good",
           "coverage_ratio": 0.875,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "准确描述了AT模式的两阶段提交及成功提交/失败回滚的过程"
+            },
+            {
+              "id": 2,
+              "status": "partial",
+              "note": "提到了全局锁，但未明确展开全局事务ID（XID）和分支事务的概念"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "详细说明了Undo Log在数据恢复中的作用及与业务数据同事务提交的机制"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "解释了通过全局锁来保证隔离性"
+            }
+          ]
         },
         {
-          "score": 80,
+          "score": 77,
           "verdict": "good",
           "coverage_ratio": 0.875,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "准确描述了AT模式的两阶段提交流程及分支事务的处理方式"
+            },
+            {
+              "id": 2,
+              "status": "partial",
+              "note": "提到了全局锁和不同于XA的特点，但未明确指出全局事务ID（XID）的串联作用"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "明确说出了回滚日志（Undo Log）及before/after image在恢复中的关键作用"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "解释了通过本地事务与全局锁来保证隔离性和一致性"
+            }
+          ]
         }
       ],
-      "new_score": 78.0,
+      "new_score": 76.5,
       "new_verdict": "good",
       "new_coverage": 0.875
     },
@@ -823,21 +1559,65 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 69,
+          "score": 62,
           "verdict": "good",
-          "coverage_ratio": 1.0,
-          "capped_by": ""
+          "coverage_ratio": 0.875,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了预约记录表和订单表数据量变大"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了查询变慢和响应时间变长的问题"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "提到了CPU和连接数压力，但未明确指出磁盘IO或存储空间压力"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "指出了按预约订单ID进行取模分库的策略"
+            }
+          ]
         },
         {
-          "score": 69,
+          "score": 66,
           "verdict": "good",
-          "coverage_ratio": 1.0,
-          "capped_by": ""
+          "coverage_ratio": 0.875,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了预约记录表和订单表数据量变大"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了查询变慢和高并发下的数据库压力"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "提到了连接数和CPU占用高，但未直接提及磁盘IO或存储空间压力"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "明确了按预约订单ID取模的拆分策略"
+            }
+          ]
         }
       ],
-      "new_score": 69.0,
+      "new_score": 64.0,
       "new_verdict": "good",
-      "new_coverage": 1.0
+      "new_coverage": 0.875
     },
     {
       "turn_id": 58,
@@ -856,22 +1636,56 @@
       "answer": "有的有的，遇到过。当时是校园视频平台那个项目，视频上传之后要异步处理嘛，就往RabbitMQ里发消息，然后消费者去处理视频转码之类的。\n有一次好像是视频上传量突然比较大，然后消费者那边处理又比较慢，就出现了消息积压的情况。我当时看了一下RabbitMQ的管理界面，Ready那列的数字一直在涨，感觉不太对劲。\n然后我处理的话，首先是把消费者的线程数调大了，就是那个concurrent-consumers那个参数，让它能同时处理更多消息。然后还把prefetch-count也调了一下，让每个消费者一次多拿点消息。\n消费失败的话也遇到过，就是有些消息处理的时候报错了，然后它就一直重试，搞得队列堵住了。后来我配了死信队列（DLQ），就是失败超过一定次数的消息就扔到死信队列里去，不让它一直重试影响别的消息。\n大概就是这样处理的，调完之后就好多了。",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 0,
+      "judge_failures": 1,
       "runs": [
-        {
-          "score": 86,
-          "verdict": "good",
-          "coverage_ratio": 1.0,
-          "capped_by": ""
-        },
         {
           "score": 87,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确说明了视频上传量大且消费慢导致的积压场景"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了通过调整并发线程数和预取数量来加速消费的处理策略"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "提到了消费失败后进入死信队列的补偿机制"
+            }
+          ]
+        },
+        {
+          "score": 79,
+          "verdict": "good",
+          "coverage_ratio": 0.833,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确说明了视频上传量大且消费慢导致的积压场景"
+            },
+            {
+              "id": 2,
+              "status": "partial",
+              "note": "提到了通过调整并发线程数和预取数量来加速消费的处理策略"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "提到了消费失败后进入死信队列的补偿机制"
+            }
+          ]
         }
       ],
-      "new_score": 86.5,
+      "new_score": 83.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -896,21 +1710,65 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 86,
+          "score": 80,
           "verdict": "good",
-          "coverage_ratio": 1.0,
-          "capped_by": ""
+          "coverage_ratio": 0.875,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了超过重试次数后将消息投递到死信队列"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了重试策略以及最大重试次数的配置"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "提到了针对特定业务异常直接ack丢弃，但未展开说明全局层面的幂等性设计（如唯一键去重）"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "提到了异常捕获后通过手动ack或直接丢弃来避免无限阻塞"
+            }
+          ]
         },
         {
-          "score": 82,
+          "score": 80,
           "verdict": "good",
           "coverage_ratio": 0.75,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了将超限消息放入死信队列"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了基于RetryTemplate的重试次数限制"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及消费端的幂等性设计（去重逻辑）"
+            },
+            {
+              "id": 4,
+              "status": "covered",
+              "note": "提到了通过异常分类进行手动ack确认或直接丢弃/不重试的逻辑"
+            }
+          ]
         }
       ],
-      "new_score": 84.0,
+      "new_score": 80.0,
       "new_verdict": "good",
-      "new_coverage": 1.0
+      "new_coverage": 0.875
     },
     {
       "turn_id": 60,
@@ -929,24 +1787,58 @@
       "answer": "嗯这个我当时是这样设计的，就是视频播放的时候先往Redis里加，用hash结构存的，就是那个视频ID作为key，field是播放次数，每次播放就hincrby一下。\n然后数据库那边，我配了一个定时任务，好像是每隔几分钟吧，具体几分钟我记不太清了，就把Redis里的播放次数同步到MySQL里去，执行一个update语句把次数更新进去。\n一致性这块的话，我当时觉得播放次数这个数据本身就不是特别重要，差个几次也无所谓的，用户也感知不到，所以就没做特别严格的保证。而且就算Redis挂了，重启之后数据从数据库里重新加载就行了，虽然可能少了几分钟的播放量，但问题不大。\n然后如果Redis里某个key过期了或者被淘汰了，下次有人访问的时候再从数据库里查出来重新放到Redis里，这样也能保证不会一直不一致。\n大概就是这样处理的，当时测试下来也没什么问题。",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 0,
+      "judge_failures": 3,
       "runs": [
         {
-          "score": 67,
+          "score": 66,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
-          "capped_by": ""
+          "coverage_ratio": 0.333,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "missing",
+              "note": "候选人使用的是定时任务同步到DB，并未采用缓存更新策略（如先更新DB再删缓存或延时双删）。"
+            },
+            {
+              "id": 2,
+              "status": "partial",
+              "note": "通过Redis的hincrby抗高并发写，再通过定时任务异步落盘，解释了高并发下的处理方案。"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "提到了异步同步，但使用的是定时任务轮询落盘，而非通过消息队列驱动的最终一致性方案。"
+            }
+          ]
         },
         {
-          "score": 72,
+          "score": 62,
           "verdict": "partial",
           "coverage_ratio": 0.5,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "missing",
+              "note": "候选人使用的是定时任务异步刷盘策略，并非标准的双删或更新缓存策略"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "提到了利用 Redis 的原子指令 hincrby 来处理高并发写计数"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "提到了用定时任务异步同步实现最终一致，但未使用消息队列"
+            }
+          ]
         }
       ],
-      "new_score": 69.5,
+      "new_score": 64.0,
       "new_verdict": "partial",
-      "new_coverage": 0.5
+      "new_coverage": 0.333
     },
     {
       "turn_id": 65,
@@ -968,21 +1860,55 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 89,
+          "score": 94,
           "verdict": "good",
-          "coverage_ratio": 0.667,
-          "capped_by": ""
+          "coverage_ratio": 1.0,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "候选人清晰介绍了个人背景、学校专业及实习经历"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "明确说明了秒杀项目的场景与核心目标"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "详细分析了从MySQL行锁瓶颈到Redis+Lua预扣和MQ异步削峰的演进过程及数据效果"
+            }
+          ]
         },
         {
-          "score": 95,
+          "score": 93,
           "verdict": "good",
-          "coverage_ratio": 0.833,
-          "capped_by": ""
+          "coverage_ratio": 1.0,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "准确介绍了个人院校、专业和求职方向。"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "阐述了秒杀项目的模拟场景与核心架构目标。"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "详细分析了从数据库行锁瓶颈到 Redis+Lua 预扣、MQ 异步削峰的演进过程和解决思路。"
+            }
+          ]
         }
       ],
-      "new_score": 92.0,
+      "new_score": 93.5,
       "new_verdict": "good",
-      "new_coverage": 0.667
+      "new_coverage": 1.0
     },
     {
       "turn_id": 68,
@@ -1001,22 +1927,56 @@
       "answer": "这个问题我用的是分布式锁 + Lua 脚本的方案，保证回补操作的原子性。\n具体流程是这样的：\n定时任务节点扫描 deduct_log 表中状态为 PRE_DEDUCTED 且超过 5 分钟未变为 CONFIRMED 的记录，对每一条记录执行补偿。补偿前先用 Redis 分布式锁锁住这个 orderId：\nString lockKey = \"compensate_lock:\" + orderId;\nString lockValue = UUID.randomUUID().toString();\nBoolean locked = redisTemplate.opsForValue()\n    .setIfAbsent(lockKey, lockValue, 30, TimeUnit.SECONDS);\nif (!locked) {\n    return; // 别的节点在处理，跳过\n}\ntry {\n    // 双重检查：再查一次 deduct_log 状态\n    DeductLog log = deductLogMapper.selectById(orderId);\n    if (log.getStatus() != PRE_DEDUCTED) {\n        return;\n    }\n    // Lua 脚本原子性回补库存\n    String luaScript = \n        \"if redis.call('exists', KEYS[1]) == 1 then \" +\n        \"   redis.call('incrby', KEYS[1], ARGV[1]) \" +\n        \"   return 1 \" +\n        \"else \" +\n        \"   return 0 \" +\n        \"end\";\n    redisTemplate.execute(\n        new DefaultRedisScript<>(luaScript, Long.class),\n        Arrays.asList(\"stock:\" + skuId),\n        log.getDeductCount()\n    );\n    // 更新流水状态\n    log.setStatus(COMPENSATED);\n    deductLogMapper.updateById(log);\n} finally {\n    // 释放锁\n    if (lockValue.equals(redisTemplate.opsForValue().get(lockKey))) {\n        redisTemplate.delete(lockKey);\n    }\n}\n核心思路就是：分布式锁防并发 + 双重检查防重复 + Lua 脚本保证 Redis 操作的原子性。这样即使 3 个定时任务节点同时扫到同一条记录，只有一个能拿到锁执行回补，其他两个直接 return，不会重复加库存。\n另外锁的过期时间设了 30 秒，防止节点宕机导致死锁。释放锁的时候用 get 再 delete 做校验，避免误删别人的锁。",
       "position": "后端开发",
       "depth": 3,
-      "judge_failures": 1,
+      "judge_failures": 2,
       "runs": [
+        {
+          "score": 97,
+          "verdict": "good",
+          "coverage_ratio": 1.0,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到使用Redis分布式锁控制并发执行"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "通过 deduct_log 的状态机判断和双重检查实现幂等"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "提到了通过Lua脚本保证Redis原子性加库存"
+            }
+          ]
+        },
         {
           "score": 98,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
-        },
-        {
-          "score": 92,
-          "verdict": "good",
-          "coverage_ratio": 0.833,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了使用Redis分布式锁控制任务并发执行"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "结合了数据库状态机与双重检查实现了幂等性"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "使用Lua脚本保证了Redis库存回补的原子性"
+            }
+          ]
         }
       ],
-      "new_score": 95.0,
+      "new_score": 97.5,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -1037,29 +1997,63 @@
       "answer": "嗯，这个其实是我们当时做的时候一个体验上的取舍。\n用户点击下单之后，下单接口本身只做订单创建 + 库存预占，这两个是同步的，所以下单接口 P99 能压到 190ms。优惠券核算我们异步化之后，用户下单成功那一刻看到的订单详情页，优惠金额其实是下单时同步返回的\"预估优惠\"——就是调用优惠券服务查一个当前可用券的最大面额或者最优券，先展示给用户，让用户觉得\"哦，优惠生效了\"。\n然后真正的核算——就是优惠券的核销、使用记录写入、优惠金额精确计算——是 MQ 消费者异步做的。正常情况下消费者消费延迟在 50ms 以内，所以用户基本感知不到差异，下单后刷新一下订单详情就能看到准确金额。\n但如果优惠券核算服务积压了，比如消费者挂了或者处理变慢，消息延迟可能到 几秒甚至几十秒。这时候用户看到的还是那个\"预估优惠\"金额，不是精确值。等积压消化完，消费者处理完这条消息，订单表的优惠金额字段才会更新成真实值，用户再刷新就能看到准确数字了。\n所以准确回答你的问题：用户看到准确优惠金额的时间 = 消息从发到被消费处理的延迟，正常 50ms 左右，积压时取决于积压深度和消费速度，可能几秒到几十秒不等。\n我们当时也考虑过用 WebSocket 推送​ 或者 前端轮询​ 来主动通知用户金额已更新，但排期没做，目前就是用户手动刷新看到最新状态。",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 4,
+      "judge_failures": 0,
       "runs": [
         {
           "score": 87,
           "verdict": "good",
-          "coverage_ratio": 0.667,
-          "capped_by": ""
+          "coverage_ratio": 0.833,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "识别到了异步化带来的最终一致性延迟，并解释了预估金额与真实金额的差值过程"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "主动提到了前端轮询和 WebSocket 方案，并说明了项目中的取舍"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "指出了积压场景及延迟表现，但未展开具体的监控报警阈值和限流降级策略"
+            }
+          ]
         },
         {
-          "score": 87,
-          "verdict": "good",
-          "coverage_ratio": 0.667,
-          "capped_by": ""
+          "score": 79,
+          "verdict": "partial",
+          "coverage_ratio": 0.5,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "准确识别了异步化带来的最终一致性及延迟状态"
+            },
+            {
+              "id": 2,
+              "status": "partial",
+              "note": "提到了前端轮询和 WebSocket 机制，并说明了当前实际通过手动刷新处理"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未提及对消息积压的监控报警与限流降级策略"
+            }
+          ]
         }
       ],
-      "new_score": 87.0,
+      "new_score": 83.0,
       "new_verdict": "good",
-      "new_coverage": 0.667
+      "new_coverage": 0.833
     },
     {
       "turn_id": 76,
       "session_id": 29,
-      "human": "bad",
+      "human": "partial",
       "old_score": 34,
       "old_verdict": "bad",
       "old_has_points": true,
@@ -1073,22 +2067,56 @@
       "answer": "\"嗯……我叫陈宇轩，就是……做后端的，会 Java，Spring 那些都用过。项目的话做过一个秒杀系统，还有订单那个……都挺好的。\n挑战最大的话……应该就是秒杀吧，因为并发很高，需要处理得比较快。我用了 Redis 和消息队列，这些都是常用的方案，网上也有比较多资料。当时遇到了一些问题，比如库存对不上，后来我查了一下就解决了。\n整体来说还行，压测的时候跑了几千的 QPS，具体多少我记不太清了。团队里大家配合得也挺好，我也学到了很多东西，对自己的成长帮助比较大。\"",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 0,
+      "judge_failures": 2,
       "runs": [
         {
-          "score": 37,
+          "score": 39,
           "verdict": "partial",
           "coverage_ratio": 0.5,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "简要提及了个人姓名、后端技术栈及秒杀、订单项目背景"
+            },
+            {
+              "id": 2,
+              "status": "partial",
+              "note": "提到了秒杀高并发和库存不一致的难点及 Redis/MQ 方案，但缺少具体怎么解决的深度细节"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "未展开对技术深度与业务落地的具体理解，仅泛泛而谈学到很多"
+            }
+          ]
         },
         {
-          "score": 43,
+          "score": 40,
           "verdict": "partial",
           "coverage_ratio": 0.5,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "简单介绍了个人背景和涉及的秒杀、订单项目"
+            },
+            {
+              "id": 2,
+              "status": "partial",
+              "note": "提到了秒杀高并发和库存对不上的难点，但缺少具体的排查和解决机制"
+            },
+            {
+              "id": 3,
+              "status": "missing",
+              "note": "没有体现出对技术深度与业务落地的深刻理解，回答较为泛泛"
+            }
+          ]
         }
       ],
-      "new_score": 40.0,
+      "new_score": 39.5,
       "new_verdict": "partial",
       "new_coverage": 0.5
     },
@@ -1109,22 +2137,56 @@
       "answer": "这个我当时是这么处理的——\n发现超卖之后，我把扣库存和一人一单拆成了两步：先用 Lua 脚本扣减 Redis 库存，扣成功之后再单独做一次 SETNX 判断这个用户有没有抢过。\n如果 SETNX 返回 0，说明重复抢了，我就把库存再加回去，然后给前端返回一个'您已参与过本次活动'的提示。加回去用的是 INCR，比较简单。\n为什么要拆开？主要是当时觉得 Lua 脚本里写太多逻辑不好调试，分开写排查问题方便一点。\n回滚这块我加了个判断，只有扣减成功才加回去，库存不足的情况不会误加。不过重复补偿的幂等……这个当时没在代码里单独处理，靠前端按钮置灰挡了一下。\n兜底的话，我做了一个定时任务，每天凌晨跑一次，比对 Redis 库存和订单数，不一致的话会记一条日志。不过没有接告警，是我定期看一眼日志。\n整体压测下来 3200 QPS、P99 86ms 是没问题的，这个功能上线后也没出过客诉。要说不足的话，补偿的幂等和实时告警确实是我后面想补的两块。\"",
       "position": "后端开发",
       "depth": 3,
-      "judge_failures": 0,
+      "judge_failures": 1,
       "runs": [
         {
-          "score": 83,
+          "score": 86,
           "verdict": "good",
           "coverage_ratio": 0.833,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确说明了使用 INCR 进行库存回滚的补偿机制"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "解释了将扣库存与一人一单校验拆开的取舍依据（便于调试与排查）"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "提到了两步操作及回滚，但对于 Redis 中如何保证最终一致性（如异常中断下的可靠补偿）只提到了前端防重和简单 INCR，缺乏完整的分布式一致性方案"
+            }
+          ]
         },
         {
-          "score": 89,
+          "score": 84,
           "verdict": "good",
-          "coverage_ratio": 1.0,
-          "capped_by": ""
+          "coverage_ratio": 0.833,
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确说明了使用 INCR 进行库存回滚补偿"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "说明了拆分执行的取舍依据（代码可调试性与排查问题）"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "提到了最终一致性的回滚处理，但承认了补偿缺乏后端幂等保证"
+            }
+          ]
         }
       ],
-      "new_score": 86.0,
+      "new_score": 85.0,
       "new_verdict": "good",
       "new_coverage": 0.833
     },
@@ -1148,19 +2210,53 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 78,
+          "score": 79,
           "verdict": "good",
           "coverage_ratio": 0.833,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了通过流水表左联订单表找出未下单的用户进行回溯"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "描述了通过更新流水状态和利用 INCR 保证操作幂等性"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "提到了异常或历史数据缺失时靠人工看日志处理，但未展开重试机制等自动化异常处理"
+            }
+          ]
         },
         {
           "score": 78,
           "verdict": "good",
           "coverage_ratio": 0.833,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "通过流水表与订单表LEFT JOIN找出扣减但未下单的记录"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "通过将流水标成已处理来防止重复补偿"
+            },
+            {
+              "id": 3,
+              "status": "partial",
+              "note": "提到了人工介入和看日志，但缺乏系统层面的异常重试机制描述"
+            }
+          ]
         }
       ],
-      "new_score": 78.0,
+      "new_score": 78.5,
       "new_verdict": "good",
       "new_coverage": 0.833
     },
@@ -1184,19 +2280,53 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 90,
+          "score": 89,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "提到了队列深度及堆积告警"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "说明了手动ack、死信队列、重试及降级落表机制"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "评估了数据一致性风险并给出了定时任务对账的兜底方案"
+            }
+          ]
         },
         {
-          "score": 86,
+          "score": 89,
           "verdict": "good",
           "coverage_ratio": 1.0,
-          "capped_by": ""
+          "capped_by": "",
+          "points": [
+            {
+              "id": 1,
+              "status": "covered",
+              "note": "明确提到了队列长度监控以及超过阈值的告警机制"
+            },
+            {
+              "id": 2,
+              "status": "covered",
+              "note": "涵盖了发布确认、手动ACK、死信队列及重试兜底"
+            },
+            {
+              "id": 3,
+              "status": "covered",
+              "note": "给出了通过定时任务进行数据对账的一致性兜底方案"
+            }
+          ]
         }
       ],
-      "new_score": 88.0,
+      "new_score": 89.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     }

@@ -53,6 +53,11 @@ extend-ignore = ["B008"]  # FastAPI Depends() 在参数默认值中是官方惯�
 # 种子/演示数据里多行答案用隐式拼接更易读，加括号反而破坏数据结构可读性
 "scripts/seed_demo_interviews.py" = ["ISC004", "RUF059"]
 
+[tool.pytest.ini_options]
+# eval/ 不在安装包里（只打包 app），测试里要用 `from eval.xxx import` 定位
+# 读取标注的逻辑，必须把项目根加进 sys.path。
+pythonpath = ["."]
+
 [build-system]
 requires = ["uv_build>=0.12.22,<0.13.0"]
 build-backend = "uv_build"

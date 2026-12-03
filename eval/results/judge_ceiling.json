@@ -1,0 +1,204 @@
+{
+  "generated_at": "2026-12-03T17:51:06+08:00",
+  "total": 58,
+  "by_source": {
+    "盲标（真实会话）": 30,
+    "held-out（受控撰写）": 28
+  },
+  "bands": [
+    {
+      "coverage": "0.00",
+      "n": 11,
+      "counts": {
+        "bad": 8,
+        "partial": 3
+      },
+      "majority": "bad",
+      "majority_hits": 8,
+      "mixed": true,
+      "examples": [
+        "turn6(盲标)=bad",
+        "turn53(盲标)=bad",
+        "turn54(盲标)=bad",
+        "h302-bad(he)=bad",
+        "h337-partial_long(he)=partial",
+        "h337-bad(he)=bad",
+        "h341-partial_long(he)=partial",
+        "h341-bad(he)=bad",
+        "h417-partial_long(he)=partial",
+        "h417-bad(he)=bad",
+        "h447-bad(he)=bad"
+      ]
+    },
+    {
+      "coverage": "0.25",
+      "n": 5,
+      "counts": {
+        "partial": 5
+      },
+      "majority": "partial",
+      "majority_hits": 5,
+      "mixed": false,
+      "examples": [
+        "turn60(盲标)=partial",
+        "h337-partial_short(he)=partial",
+        "h417-partial_short(he)=partial",
+        "h447-partial_short(he)=partial",
+        "h447-partial_long(he)=partial"
+      ]
+    },
+    {
+      "coverage": "0.50",
+      "n": 10,
+      "counts": {
+        "bad": 2,
+        "partial": 8
+      },
+      "majority": "partial",
+      "majority_hits": 8,
+      "mixed": true,
+      "examples": [
+        "turn35(盲标)=partial",
+        "turn76(盲标)=partial",
+        "h302-partial_short(he)=partial",
+        "h302-partial_long(he)=partial",
+        "h340-partial_short(he)=partial",
+        "h340-bad(he)=bad",
+        "h338-partial_short(he)=partial",
+        "h338-partial_long(he)=partial",
+        "h338-bad(he)=bad",
+        "h341-partial_short(he)=partial"
+      ]
+    },
+    {
+      "coverage": "0.75",
+      "n": 14,
+      "counts": {
+        "good": 1,
+        "partial": 13
+      },
+      "majority": "partial",
+      "majority_hits": 13,
+      "mixed": true,
+      "examples": [
+        "turn4(盲标)=partial",
+        "turn5(盲标)=partial",
+        "turn7(盲标)=partial",
+        "turn27(盲标)=partial",
+        "turn28(盲标)=partial",
+        "turn29(盲标)=partial",
+        "turn31(盲标)=partial",
+        "turn32(盲标)=partial",
+        "turn33(盲标)=partial",
+        "turn34(盲标)=partial",
+        "turn69(盲标)=partial",
+        "turn79(盲标)=partial",
+        "turn80(盲标)=good",
+        "h340-partial_long(he)=partial"
+      ]
+    },
+    {
+      "coverage": "1.00",
+      "n": 18,
+      "counts": {
+        "good": 15,
+        "partial": 3
+      },
+      "majority": "good",
+      "majority_hits": 15,
+      "mixed": true,
+      "examples": [
+        "turn1(盲标)=good",
+        "turn2(盲标)=good",
+        "turn3(盲标)=good",
+        "turn9(盲标)=good",
+        "turn56(盲标)=partial",
+        "turn57(盲标)=partial",
+        "turn58(盲标)=good",
+        "turn59(盲标)=partial",
+        "turn65(盲标)=good",
+        "turn68(盲标)=good",
+        "turn81(盲标)=good",
+        "h302-good(he)=good",
+        "h340-good(he)=good",
+        "h338-good(he)=good",
+        "h337-good(he)=good",
+        "h341-good(he)=good",
+        "h417-good(he)=good",
+        "h447-good(he)=good"
+      ]
+    }
+  ],
+  "ceiling": {
+    "hits": 49,
+    "n": 58,
+    "rate": 0.845
+  },
+  "rules": [
+    {
+      "good_floor": 0.8,
+      "overall": 40,
+      "overall_n": 58,
+      "by_source": {
+        "盲标（真实会话）": {
+          "hits": 19,
+          "n": 30,
+          "rate": 0.633
+        },
+        "held-out（受控撰写）": {
+          "hits": 21,
+          "n": 28,
+          "rate": 0.75
+        }
+      }
+    },
+    {
+      "good_floor": 0.9,
+      "overall": 41,
+      "overall_n": 58,
+      "by_source": {
+        "盲标（真实会话）": {
+          "hits": 20,
+          "n": 30,
+          "rate": 0.667
+        },
+        "held-out（受控撰写）": {
+          "hits": 21,
+          "n": 28,
+          "rate": 0.75
+        }
+      }
+    },
+    {
+      "good_floor": 1.01,
+      "overall": 41,
+      "overall_n": 58,
+      "by_source": {
+        "盲标（真实会话）": {
+          "hits": 20,
+          "n": 30,
+          "rate": 0.667
+        },
+        "held-out（受控撰写）": {
+          "hits": 21,
+          "n": 28,
+          "rate": 0.75
+        }
+      }
+    }
+  ],
+  "strict": {
+    "hits": 40,
+    "n": 58,
+    "rate": 0.69
+  },
+  "adjacent_ok": {
+    "hits": 58,
+    "n": 58,
+    "rate": 1.0
+  },
+  "inverted": {
+    "hits": 0,
+    "n": 58
+  }
+}
