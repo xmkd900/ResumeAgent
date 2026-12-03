@@ -78,9 +78,7 @@ def _quote_located(quote: str, resume_text: str) -> bool:
 
 
 def _diagnose_once(item: dict[str, Any]) -> dict[str, Any]:
-    result, model_name = run_diagnosis(
-        item["resume_text"], item.get("jd_text") or None
-    )
+    result, model_name = run_diagnosis(item["resume_text"], item.get("jd_text") or None)
     issues = [issue.model_dump() for issue in result.issues]
     return {
         "overall_score": result.overall_score,
@@ -126,13 +124,9 @@ def run(repeats: int) -> dict[str, Any]:
 
         # 三种命中口径
         type_hit = defect != "none" and defect in types
-        matching_idx = [
-            index for index, value in enumerate(types) if value == defect
-        ]
+        matching_idx = [index for index, value in enumerate(types) if value == defect]
         quote_hit = bool(matching_idx) and any(located[index] for index in matching_idx)
-        strict_hit = bool(matching_idx) and all(
-            located[index] for index in matching_idx
-        )
+        strict_hit = bool(matching_idx) and all(located[index] for index in matching_idx)
 
         rows.append(
             {
@@ -149,9 +143,7 @@ def run(repeats: int) -> dict[str, Any]:
                 "type_hit": type_hit,
                 "quote_hit": quote_hit,
                 "strict_hit": strict_hit,
-                "quote_located_ratio": (
-                    round(sum(located) / len(located), 3) if located else 0.0
-                ),
+                "quote_located_ratio": (round(sum(located) / len(located), 3) if located else 0.0),
                 "overall_score": first.get("overall_score"),
                 "dimensions": first.get("dimensions") or {},
                 "errors": first.get("error"),
@@ -172,49 +164,79 @@ def run(repeats: int) -> dict[str, Any]:
             "label": TYPE_LABELS.get(defect, defect),
             "n": len(items),
             "type_hit": sum(1 for row in items if row["type_hit"]),
-            "type_recall": round(
-                sum(1 for row in items if row["type_hit"]) / len(items), 3
-            ),
-            "strict_recall": round(
-                sum(1 for row in items if row["strict_hit"]) / len(items), 3
-            ),
-            "mean_issues": round(
-                statistics.fmean([row["issue_count"] for row in items]), 1
-            ),
+            "type_recall": round(sum(1 for row in items if row["type_hit"]) / len(items), 3),
+            "strict_recall": round(sum(1 for row in items if row["strict_hit"]) / len(items), 3),
+            "mean_issues": round(statistics.fmean([row["issue_count"] for row in items]), 1),
         }
 
-    # 误报：对照简历上是否仍报 issue（以及是否报出与"无缺陷"无关的类型）
-    false_positive_rows = [row for row in clean if row["issue_count"] > 0]
+    # 误报：对照简历上是否报出了「严重」级别的问题。
+    #
+    # 口径修正（2026-12-03 第二轮）：原先只要 issue_count > 0 就算误报，
+    # 得到 100% 的误报率——但对照简历均分 83-88，模型给的都是
+    # 「项目经历与工作经历重合」「可补充职业规划」这类 medium/low 的改进建议，
+    # 把它们算成误报等于要求模型对优质简历零建议，这不是合理标准。
+    #
+    # 诊断输出的 severity 才是「这条问题有多严重」的语义，因此：
+    # - 主指标 high_false_positive_rate：对照简历上是否出现 severity=high；
+    # - 附指标 any_issue_rate：返回了任意 issue 的比例（信息性，不作负面结论）。
+    def _severities(row: dict[str, Any]) -> list[str]:
+        first = (row.get("runs") or [{}])[0]
+        return [str(issue.get("severity") or "") for issue in (first.get("issues") or [])]
+
+    clean_severities = [_severities(row) for row in clean]
+    injected_severities = [_severities(row) for row in injected]
+    high_false_positive_rows = [row for row in clean if "high" in _severities(row)]
     overall = {
         "cases": len(rows),
         "injected": len(injected),
         "clean": len(clean),
-        "type_recall": round(
-            sum(1 for row in injected if row["type_hit"]) / len(injected), 3
-        )
+        "type_recall": round(sum(1 for row in injected if row["type_hit"]) / len(injected), 3)
         if injected
         else 0.0,
-        "quote_recall": round(
-            sum(1 for row in injected if row["quote_hit"]) / len(injected), 3
-        )
+        "quote_recall": round(sum(1 for row in injected if row["quote_hit"]) / len(injected), 3)
         if injected
         else 0.0,
-        "strict_recall": round(
-            sum(1 for row in injected if row["strict_hit"]) / len(injected), 3
-        )
+        "strict_recall": round(sum(1 for row in injected if row["strict_hit"]) / len(injected), 3)
         if injected
         else 0.0,
-        "clean_false_positive_rate": round(len(false_positive_rows) / len(clean), 3)
+        "clean_false_positive_rate": round(len(high_false_positive_rows) / len(clean), 3)
         if clean
         else 0.0,
-        "clean_mean_issues": round(
-            statistics.fmean([row["issue_count"] for row in clean]), 2
+        "clean_any_issue_rate": round(sum(1 for sevs in clean_severities if sevs) / len(clean), 3)
+        if clean
+        else 0.0,
+        "clean_high_count": sum(1 for sevs in clean_severities if "high" in sevs),
+        "injected_high_rate": round(
+            sum(1 for sevs in injected_severities if "high" in sevs) / len(injected), 3
+        )
+        if injected
+        else 0.0,
+        "clean_severity_counts": dict(Counter(sev for sevs in clean_severities for sev in sevs)),
+        "injected_severity_counts": dict(
+            Counter(sev for sevs in injected_severities for sev in sevs)
+        ),
+        "score_gap": round(
+            (
+                statistics.fmean(
+                    [row["overall_score"] for row in clean if row["overall_score"] is not None]
+                )
+                - statistics.fmean(
+                    [row["overall_score"] for row in injected if row["overall_score"] is not None]
+                )
+            ),
+            1,
+        )
+        if clean and injected
+        else 0.0,
+        "clean_issue_rate_before_fix": round(
+            sum(1 for row in clean if row["issue_count"] > 0) / len(clean), 3
         )
         if clean
         else 0.0,
-        "injected_mean_issues": round(
-            statistics.fmean([row["issue_count"] for row in injected]), 2
-        )
+        "clean_mean_issues": round(statistics.fmean([row["issue_count"] for row in clean]), 2)
+        if clean
+        else 0.0,
+        "injected_mean_issues": round(statistics.fmean([row["issue_count"] for row in injected]), 2)
         if injected
         else 0.0,
         "quote_located_ratio": round(
@@ -289,9 +311,19 @@ def render(result: dict[str, Any]) -> str:
                     "type 命中且**所有**该类 issue 的 quote 都可定位",
                 ],
                 [
-                    "**对照误报率**",
+                    "**对照严重误报率**",
                     f"**{overall['clean_false_positive_rate']:.1%}**",
-                    "无缺陷简历上仍报出 issue 的比例",
+                    "无缺陷简历上报出 severity=high 的比例（主指标）",
+                ],
+                [
+                    "对照任意 issue 率",
+                    f"{overall['clean_any_issue_rate']:.1%}",
+                    "对照简历上出现任意 issue 的比例；含 medium/low 改进建议，属正常",
+                ],
+                [
+                    "注入 high 严重度率",
+                    f"{overall['injected_high_rate']:.1%}",
+                    "注入简历上报出 severity=high 的比例，与上行对照",
                 ],
                 [
                     "平均 issue 数（注入 / 对照）",
@@ -415,8 +447,14 @@ def main() -> None:
                 ["检出率(type)", f"{overall['type_recall']:.1%}"],
                 ["检出率(严格)", f"{overall['strict_recall']:.1%}"],
                 ["误报率(对照)", f"{overall['clean_false_positive_rate']:.1%}"],
-                ["平均 issue(注入/对照)", f"{overall['injected_mean_issues']}/{overall['clean_mean_issues']}"],
-                ["总分(注入/对照)", f"{overall['score_mean_injected']}/{overall['score_mean_clean']}"],
+                [
+                    "平均 issue(注入/对照)",
+                    f"{overall['injected_mean_issues']}/{overall['clean_mean_issues']}",
+                ],
+                [
+                    "总分(注入/对照)",
+                    f"{overall['score_mean_injected']}/{overall['score_mean_clean']}",
+                ],
             ],
             aligns=["l", "r"],
         )

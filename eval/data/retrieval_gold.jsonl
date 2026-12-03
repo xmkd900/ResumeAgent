@@ -35,3 +35,59 @@
 {"kind": "noise", "domain": "backend", "query": "区块链共识算法", "gold_competencies": []}
 {"kind": "noise", "domain": "frontend", "query": "swiftui 动画", "gold_competencies": []}
 {"kind": "noise", "domain": "agent", "query": "rust 所有权", "gold_competencies": []}
+{"kind": "gold", "domain": "backend", "query": "索引失效的常见原因有哪些", "gold_competencies": ["联合索引"]}
+{"kind": "gold", "domain": "backend", "query": "B+ 树和 B 树在范围查询上的差异", "gold_competencies": ["索引结构"]}
+{"kind": "gold", "domain": "backend", "query": "数据库死锁是怎么产生的，线上怎么排查", "gold_competencies": ["锁", "锁机制"]}
+{"kind": "gold", "domain": "backend", "query": "CAS 的 ABA 问题怎么解决", "gold_competencies": ["CAS"]}
+{"kind": "gold", "domain": "backend", "query": "synchronized 和 ReentrantLock 有什么区别", "gold_competencies": ["锁机制", "AQS"]}
+{"kind": "gold", "domain": "backend", "query": "JMM 的可见性是怎么保证的", "gold_competencies": ["JVM 内存模型"]}
+{"kind": "gold", "domain": "backend", "query": "G1 和 CMS 的回收策略有什么不同", "gold_competencies": ["垃圾收集器"]}
+{"kind": "gold", "domain": "backend", "query": "TCP 粘包是怎么产生的，怎么解决", "gold_competencies": ["TCP 粘包"]}
+{"kind": "gold", "domain": "backend", "query": "服务端 TIME_WAIT 太多说明什么", "gold_competencies": ["TIME_WAIT"]}
+{"kind": "gold", "domain": "backend", "query": "epoll 和 select 的区别", "gold_competencies": ["IO 多路复用与零拷贝"]}
+{"kind": "gold", "domain": "backend", "query": "分布式 ID 有哪些生成方案", "gold_competencies": ["分布式 ID"]}
+{"kind": "gold", "domain": "backend", "query": "Redis 持久化 RDB 和 AOF 怎么选", "gold_competencies": ["持久化"]}
+{"kind": "gold", "domain": "backend", "query": "Spring 循环依赖是怎么解决的", "gold_competencies": ["Bean 生命周期与循环依赖"]}
+{"kind": "gold", "domain": "backend", "query": "消息的顺序消费怎么保证", "gold_competencies": ["顺序与延迟消息"]}
+{"kind": "gold", "domain": "backend", "query": "消费端堆积了几百万条消息怎么处理", "gold_competencies": ["消费与堆积"]}
+{"kind": "gold", "domain": "frontend", "query": "ref 和 reactive 有什么区别", "gold_competencies": ["响应式原理"]}
+{"kind": "gold", "domain": "frontend", "query": "Vue 里怎么实现跨层级传值", "gold_competencies": ["组件通信"]}
+{"kind": "gold", "domain": "frontend", "query": "useEffect 和 useLayoutEffect 的区别", "gold_competencies": ["副作用"]}
+{"kind": "gold", "domain": "frontend", "query": "Tree Shaking 为什么没生效", "gold_competencies": ["Tree Shaking"]}
+{"kind": "gold", "domain": "frontend", "query": "webpack 构建太慢怎么优化", "gold_competencies": ["构建工具"]}
+{"kind": "gold", "domain": "frontend", "query": "移动端 1px 边框怎么处理", "gold_competencies": ["移动端适配"]}
+{"kind": "gold", "domain": "frontend", "query": "flex 布局的常用属性有哪些", "gold_competencies": ["布局"]}
+{"kind": "gold", "domain": "frontend", "query": "长列表虚拟滚动怎么实现", "gold_competencies": ["列表渲染"]}
+{"kind": "gold", "domain": "frontend", "query": "重排和重绘怎么区分", "gold_competencies": ["渲染性能"]}
+{"kind": "gold", "domain": "frontend", "query": "z-index 为什么不管用", "gold_competencies": ["层叠上下文"]}
+{"kind": "gold", "domain": "frontend", "query": "TypeScript 泛型约束怎么写", "gold_competencies": ["泛型与工具类型"]}
+{"kind": "gold", "domain": "agent", "query": "RAG 的 chunk 应该怎么切", "gold_competencies": ["切分"]}
+{"kind": "gold", "domain": "agent", "query": "embedding 模型怎么选型", "gold_competencies": ["Tokenizer 与 Embedding"]}
+{"kind": "gold", "domain": "agent", "query": "Transformer 的注意力机制是什么", "gold_competencies": ["Transformer"]}
+{"kind": "gold", "domain": "agent", "query": "temperature 和 top_p 怎么调", "gold_competencies": ["采样参数"]}
+{"kind": "gold", "domain": "agent", "query": "检索之后还需要 rerank 吗", "gold_competencies": ["检索进阶"]}
+{"kind": "gold", "domain": "agent", "query": "多 Agent 之间怎么分工协作", "gold_competencies": ["编排模式"]}
+{"kind": "gold", "domain": "agent", "query": "哪些环节应该让人工确认", "gold_competencies": ["人工介入"]}
+{"kind": "gold", "domain": "agent", "query": "Agent 的调用成本怎么降下来", "gold_competencies": ["成本控制"]}
+{"kind": "gold", "domain": "agent", "query": "怎么防止文档里的 prompt 注入", "gold_competencies": ["Prompt 注入"]}
+{"kind": "gold", "domain": "agent", "query": "怎么让模型稳定输出 JSON", "gold_competencies": ["Prompt 设计"]}
+{"kind": "gold", "domain": "agent", "query": "怎么给 Agent 建一套评估集", "gold_competencies": ["评估体系"]}
+{"kind": "gold", "domain": "agent", "query": "RAG 的引用怎么做溯源", "gold_competencies": ["引用与评估"]}
+{"kind": "gold", "domain": "agent", "query": "工具调用的参数为什么要校验", "gold_competencies": ["Function Calling"]}
+{"kind": "gold", "domain": "agent", "query": "工具一直失败，Agent 怎么止损", "gold_competencies": ["工具可靠性"]}
+{"kind": "gold", "domain": "agent", "query": "上下文太长怎么压缩", "gold_competencies": ["上下文管理"]}
+{"kind": "gold", "domain": "agent", "query": "模型编造了不存在的内容怎么降低", "gold_competencies": ["幻觉"]}
+{"kind": "gold", "domain": "agent", "query": "LangGraph 的状态图怎么设计", "gold_competencies": ["状态图"]}
+{"kind": "gold", "domain": "agent", "query": "进程重启后工作流怎么恢复", "gold_competencies": ["中断恢复"]}
+{"kind": "gold", "domain": "agent", "query": "Agent 要记录哪些 trace 才能复盘", "gold_competencies": ["可观测"]}
+{"kind": "gold", "domain": "agent", "query": "反思机制什么时候有效", "gold_competencies": ["自我纠错"]}
+{"kind": "gold", "domain": "common", "query": "请先做一个自我介绍", "gold_competencies": ["自我介绍"]}
+{"kind": "gold", "domain": "common", "query": "你的职业规划是什么", "gold_competencies": ["职业规划"]}
+{"kind": "gold", "domain": "common", "query": "项目里最难的地方是什么", "gold_competencies": ["项目复盘"]}
+{"kind": "colloquial", "domain": "backend", "query": "服务突然 OOM 了从哪查", "gold_competencies": ["JVM 内存模型", "性能诊断"]}
+{"kind": "colloquial", "domain": "frontend", "query": "页面滚动特别卡是怎么回事", "gold_competencies": ["渲染性能", "性能优化"]}
+{"kind": "colloquial", "domain": "frontend", "query": "打包出来的文件太大了怎么办", "gold_competencies": ["构建工具", "Tree Shaking"]}
+{"kind": "colloquial", "domain": "agent", "query": "模型回答得太啰嗦了", "gold_competencies": ["Prompt 设计"]}
+{"kind": "noise", "domain": "backend", "query": "photoshop 怎么抠图", "gold_competencies": []}
+{"kind": "noise", "domain": "frontend", "query": "git rebase 和 merge 有什么区别", "gold_competencies": []}
+{"kind": "noise", "domain": "agent", "query": "如何做一杯手冲咖啡", "gold_competencies": []}

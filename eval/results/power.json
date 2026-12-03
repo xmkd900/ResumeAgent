@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-03T16:24:54+08:00",
+  "generated_at": "2026-12-03T19:07:37+08:00",
   "metrics": [
     {
       "name": "判卷一致率（真实回答重判）",
-      "k": 18,
+      "k": 19,
       "n": 30,
-      "rate": 0.6,
+      "rate": 0.633,
       "ci": [
-        0.423,
-        0.754
+        0.455,
+        0.781
       ],
-      "width": 0.331,
+      "width": 0.326,
       "note": "语义判断，最难"
     },
     {
@@ -27,37 +27,43 @@
     },
     {
       "name": "诊断缺陷检出率",
-      "k": 22,
+      "k": 23,
       "n": 24,
-      "rate": 0.917,
+      "rate": 0.958,
       "ci": [
-        0.742,
-        0.977
+        0.798,
+        0.993
       ],
-      "width": 0.235,
+      "width": 0.195,
       "note": "类型精确匹配"
     }
   ],
   "retrieval": [
     {
       "comparison": "BM25F vs RRF",
-      "n": 20,
-      "win": 7,
-      "lose": 3,
-      "tie": 10,
-      "p": 0.172,
+      "n": 68,
+      "win": 21,
+      "lose": 16,
+      "tie": 31,
+      "p": 0.256,
       "significant": false,
-      "delta": 0.068
+      "mde_wins": 24,
+      "mde_rate": 0.649,
+      "mde_gap": 3,
+      "delta": 0.031
     },
     {
       "comparison": "BM25F vs 纯向量",
-      "n": 20,
-      "win": 13,
-      "lose": 3,
-      "tie": 4,
-      "p": 0.011,
+      "n": 68,
+      "win": 31,
+      "lose": 11,
+      "tie": 26,
+      "p": 0.001,
       "significant": true,
-      "delta": 0.181
+      "mde_wins": 27,
+      "mde_rate": 0.643,
+      "mde_gap": 0,
+      "delta": 0.119
     }
   ],
   "sample_targets": [

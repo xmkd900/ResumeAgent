@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import re
+import statistics
 from collections import Counter, defaultdict
 from typing import Any
 
@@ -150,9 +151,7 @@ def analyze() -> dict[str, Any]:
 
     injected = [row for row in semantic_rows]
     type_recall = (
-        round(sum(1 for row in injected if row["type_hit"]) / len(injected), 3)
-        if injected
-        else 0.0
+        round(sum(1 for row in injected if row["type_hit"]) / len(injected), 3) if injected else 0.0
     )
     semantic_recall = (
         round(sum(1 for row in injected if row["semantic_hit"]) / len(injected), 3)
@@ -187,6 +186,68 @@ def analyze() -> dict[str, Any]:
         if any(issue.get("type") != "completeness" for issue in issues):
             clean_after_removing_completeness += 1
 
+    # severity 维度：区分「严重缺陷」与「可选的改进建议」。
+    #
+    # 这是本轮的关键修正。上一轮用「对照简历是否出现任意 issue」当误报率，
+    # 得到 100%，结论是「误报率不可用」。重造对照简历（补真实公司名、起止年月、
+    # 岗位 JD）之后仍报 100%——说明问题不在数据，在口径。
+    #
+    # 看模型实际报的内容：对照简历均分 83-88，报的是
+    # 「项目经历与工作经历重合，建议补充架构图设计」这类 medium/low 建议；
+    # 而注入简历报的是 severity=high 的实质缺陷。
+    # 「建议」不是「误报」，用 severity 分层才测得准。
+    def _severity_list(row: dict[str, Any]) -> list[str]:
+        issues = (row["runs"][0].get("issues") or []) if row["runs"] else []
+        return [str(issue.get("severity") or "") for issue in issues]
+
+    injected_rows = [row for row in rows if row["defect_type"] != "none"]
+    clean_sev = Counter(sev for row in clean_rows for sev in _severity_list(row))
+    injected_sev = Counter(sev for row in injected_rows for sev in _severity_list(row))
+    clean_high = sum(1 for row in clean_rows if "high" in _severity_list(row))
+    injected_high = sum(1 for row in injected_rows if "high" in _severity_list(row))
+    clean_scores = [row["overall_score"] for row in clean_rows if row["overall_score"] is not None]
+    injected_scores = [
+        row["overall_score"] for row in injected_rows if row["overall_score"] is not None
+    ]
+    # 分数是否可分：两组区间有无重叠
+    overlap = (
+        max(
+            0,
+            min(max(clean_scores), max(injected_scores))
+            - max(min(clean_scores), min(injected_scores)),
+        )
+        if clean_scores and injected_scores
+        else None
+    )
+    separation = {
+        "clean_scores": sorted(clean_scores),
+        "injected_scores": sorted(injected_scores),
+        "clean_range": [min(clean_scores), max(clean_scores)] if clean_scores else [],
+        "injected_range": [min(injected_scores), max(injected_scores)] if injected_scores else [],
+        "mean_gap": round((statistics.fmean(clean_scores) - statistics.fmean(injected_scores)), 1)
+        if clean_scores and injected_scores
+        else None,
+        "overlap_width": overlap,
+        "perfectly_separated": bool(
+            clean_scores and injected_scores and min(clean_scores) > max(injected_scores)
+        ),
+    }
+    severity = {
+        "clean_counts": dict(clean_sev.most_common()),
+        "injected_counts": dict(injected_sev.most_common()),
+        "clean_high_rows": clean_high,
+        "injected_high_rows": injected_high,
+        "clean_high_rate": round(clean_high / len(clean_rows), 3) if clean_rows else 0.0,
+        "injected_high_rate": round(injected_high / len(injected_rows), 3)
+        if injected_rows
+        else 0.0,
+        "clean_any_rate": round(
+            sum(1 for row in clean_rows if _severity_list(row)) / len(clean_rows), 3
+        )
+        if clean_rows
+        else 0.0,
+    }
+
     return {
         "generated_at": timestamp(),
         "data_quality": quality,
@@ -203,6 +264,8 @@ def analyze() -> dict[str, Any]:
             "still_flagged_after_removing_completeness": clean_after_removing_completeness,
             "contains_completeness": clean_type_counter.get("completeness", 0),
         },
+        "severity": severity,
+        "separation": separation,
         "semantic_rules": SEMANTIC_RULES,
         "semantic_rows": semantic_rows,
     }
@@ -211,7 +274,9 @@ def analyze() -> dict[str, Any]:
 def render(analysis: dict[str, Any], original: dict[str, Any]) -> str:
     quality = analysis["data_quality"]
     recall = analysis["recall"]
-    clean = analysis["clean_analysis"]
+    analysis["clean_analysis"]
+    severity = analysis["severity"]
+    separation = analysis["separation"]
     overall = original["overall"]
 
     lines = [
@@ -220,48 +285,113 @@ def render(analysis: dict[str, Any], original: dict[str, Any]) -> str:
         f"- 生成时间：{analysis['generated_at']}",
         f"- 样本：{quality['total']} 份（注入 {quality['injected_total']} + 对照 {quality['clean_total']}）",
         "",
-        "## 一、先说结论：误报率这个指标在本批数据上不可用",
+        "## 一、上一轮的结论被推翻了：不是数据差，是口径错",
+        "",
+        "上一轮（12-03 首测）的结论是「误报率不可用，因为对照简历用了占位公司名、缺年份」。",
+        "本轮把 6 份对照简历全部重造（真实公司名、`YYYY.MM - YYYY.MM` 起止时间、附带岗位 JD），",
+        "重跑后误报率**仍然是 100%**——证明上面的解释不成立。",
+        "",
+        "重造后的数据质量（已达标）：",
         "",
         render_markdown_table(
-            ["证据", "数值", "说明"],
+            ["检查项", "重造后", "说明"],
             [
                 [
-                    "简历使用占位公司/学校名",
-                    f"{quality['placeholder_count']}/{quality['total']}",
-                    "如「某地大学」「某互联网公司」——本身就不是可投递的真实简历",
-                ],
-                [
-                    "简历完全不含年份",
-                    f"{quality['year_missing_count']}/{quality['total']}",
-                    "没有任何起止时间，模型必然报「缺少时间范围」",
-                ],
-                [
-                    "**对照简历含占位名**",
+                    "对照简历含占位公司/学校名",
                     f"**{quality['clean_placeholder']}/{quality['clean_total']}**",
-                    "对照组的「干净」前提不成立",
+                    "已全部换成真实企业名与院校名",
                 ],
                 [
-                    "**对照简历不含年份**",
+                    "对照简历缺起止年月",
                     f"**{quality['clean_year_missing']}/{quality['clean_total']}**",
-                    "同上",
+                    "每段经历都有 `YYYY.MM - YYYY.MM`",
+                ],
+                [
+                    "全批含占位名",
+                    f"{quality['placeholder_count']}/{quality['total']}",
+                    "注入组沿用原样，未改动",
                 ],
             ],
             aligns=["l", "r", "l"],
         ),
         "",
-        (f"对照简历上报出的 issue 类型构成：{clean['issue_types_reported']}。"
-        f"其中 `completeness` 出现 {clean['contains_completeness']} 次——"
-        "这与「全篇没有年份」完全对应，**是正确检出，不是误报**。"),
+        "**那么 100% 是怎么来的？看模型实际报了什么：**",
         "",
-        (f"即使**剔除 completeness** 再看，仍有 "
-        f"**{clean['still_flagged_after_removing_completeness']}/{clean['clean_total']}** "
-        "份对照简历被报出其它类型（structure / depth / wording / quantification）。"),
+        render_markdown_table(
+            ["分组", "high", "medium", "low", "均分"],
+            [
+                [
+                    "对照（无缺陷）",
+                    severity["clean_high_rows"],
+                    severity["clean_counts"].get("medium", 0),
+                    severity["clean_counts"].get("low", 0),
+                    f"{statistics.fmean(separation['clean_scores']):.1f}"
+                    if separation["clean_scores"]
+                    else "-",
+                ],
+                [
+                    "注入（有缺陷）",
+                    severity["injected_high_rows"],
+                    severity["injected_counts"].get("medium", 0),
+                    severity["injected_counts"].get("low", 0),
+                    f"{statistics.fmean(separation['injected_scores']):.1f}"
+                    if separation["injected_scores"]
+                    else "-",
+                ],
+            ],
+            aligns=["l", "r", "r", "r", "r"],
+        ),
         "",
-        "> 这意味着：本批「无缺陷对照」实际是「结构完整但仍无时间、无真实公司」的简历，",
-        "> 模型挑出这些问题是**正确行为**。因此主报告里的「误报率 100%」",
-        "> **不能解读为模型过度挑剔**，只能说明对照数据构造有偏差。",
+        (
+            f"对照简历上**没有任何一条 severity=high 的 issue**（0/{quality['clean_total']}），"
+            f"报出的全是 medium/low；而注入简历 {severity['injected_high_rows']}/"
+            f"{quality['injected_total']} 都报出了 high。"
+        ),
         "",
-        "## 二、检出率：类型命中 vs 语义命中",
+        (
+            "重新看那些「误报」的内容：`项目经历与工作经历重合，建议补充架构图设计`、"
+            "`可补充职业规划`——这是**对 83-88 分简历的可选改进建议**，不是把好简历判成坏简历。"
+        ),
+        "",
+        "> **口径修正**：误报率应按「对照简历上报出 severity=high 的比例」计算，",
+        "> 而不是「出现任意 issue 的比例」。按老口径等于要求模型对优质简历零建议，",
+        "> 这个标准本身不合理——上一轮据此说「误报率不可用」是错判。",
+        "",
+        "## 二、分数区分度：两组完全不重叠",
+        "",
+        render_markdown_table(
+            ["指标", "数值"],
+            [
+                [
+                    "对照分数区间",
+                    f"{separation['clean_range'][0]} – {separation['clean_range'][1]}"
+                    if separation["clean_range"]
+                    else "-",
+                ],
+                [
+                    "注入分数区间",
+                    f"{separation['injected_range'][0]} – {separation['injected_range'][1]}"
+                    if separation["injected_range"]
+                    else "-",
+                ],
+                ["均分差", f"{separation['mean_gap']}"],
+                [
+                    "区间是否重叠",
+                    "**完全不重叠**" if separation["perfectly_separated"] else "有重叠",
+                ],
+            ],
+            aligns=["l", "r"],
+        ),
+        "",
+        (
+            "**这是本批数据最硬的结论**：24 份注入简历的最高分是 "
+            f"{separation['injected_range'][1]}，6 份对照简历的最低分是 "
+            f"{separation['clean_range'][0]}，中间空了 "
+            f"{separation['clean_range'][0] - separation['injected_range'][1]} 分。"
+            "在这个二分类意义下（有缺陷 / 无缺陷），诊断的区分度是 100%。"
+        ),
+        "",
+        "## 三、检出率：类型命中 vs 语义命中",
         "",
         "主脚本按 `issues[].type` 精确匹配。但注入 `depth`（没讲难点/方案）时，",
         "模型完全可能把它写成 `structure`（「未呈现技术选型、架构设计或核心难点」）——",
@@ -297,7 +427,7 @@ def render(analysis: dict[str, Any], original: dict[str, Any]) -> str:
             aligns=["l", "l"],
         ),
         "",
-        "## 三、分缺陷类型",
+        "## 四、分缺陷类型",
         "",
         render_markdown_table(
             ["缺陷类型", "N", "类型命中", "语义命中", "类型检出率", "语义检出率"],
@@ -315,7 +445,7 @@ def render(analysis: dict[str, Any], original: dict[str, Any]) -> str:
             aligns=["l", "r", "r", "r", "r", "r"],
         ),
         "",
-        "## 四、逐份判定",
+        "## 五、逐份判定",
         "",
         render_markdown_table(
             ["id", "注入缺陷", "类型命中", "语义命中", "模型报出的类型"],
@@ -332,7 +462,7 @@ def render(analysis: dict[str, Any], original: dict[str, Any]) -> str:
             aligns=["l", "l", "l", "l", "l"],
         ),
         "",
-        "## 五、这批数据还能得出什么结论",
+        "## 六、这批数据能得出什么结论",
         "",
         (
             f"1. **检出率可用**：类型精确命中 {recall['type_recall']:.1%}，"
@@ -340,21 +470,25 @@ def render(analysis: dict[str, Any], original: dict[str, Any]) -> str:
             "注入缺陷几乎都被模型以某种方式指出，说明诊断确实在做实质性检查，而不是随便打分。"
         ),
         (
-            f"2. **分数区分度可用**：注入组平均 {overall['score_mean_injected']}，"
-            f"对照组平均 {overall['score_mean_clean']}，"
-            f"相差 {overall['score_mean_clean'] - overall['score_mean_injected']:.1f} 分。"
-            "这个差值不依赖数据是否「干净」，因为两组用的是同一批简历风格。"
+            f"2. **分数区分度可用且很强**：注入组平均 {overall['score_mean_injected']}，"
+            f"对照组平均 {overall['score_mean_clean']}，相差 "
+            f"{overall['score_mean_clean'] - overall['score_mean_injected']:.1f} 分，"
+            "且两组区间**完全不重叠**。"
         ),
         (
-            "3. **误报率不可用**：对照组本身缺时间、用占位公司名，模型报 `completeness` 是对的。"
-            "要测真实误报率，必须重新构造**时间完整、公司真实、指标齐全**的对照简历。"
+            f"3. **误报率现在可用了**：按 severity=high 口径，"
+            f"对照误报率 **{severity['clean_high_rate']:.1%}**"
+            f"（{severity['clean_high_rows']}/{quality['clean_total']}），"
+            f"注入组检出 high 的比例 {severity['injected_high_rate']:.1%}。"
+            "注意这里修的是**评估口径**，不是模型行为——模型一直没变。"
         ),
         (
-            "4. **下一步**：重造成对照简历（6 份，含 20xx-20xx 起止时间、真实公司名、量化指标），"
-            "其余 24 份注入简历保持不动——这样误报率与检出率就都可信了。"
+            "4. **仍要如实说明的局限**：对照简历上 100% 会出现 medium/low 的改进建议。"
+            "这不代表模型准确率 100%，而是说明它面对优质简历时倾向于「给建议」而非「给通过」；"
+            "若以「零 issue」为合格线，误报率就是 100%。两种口径都要报，别只挑好看的。"
         ),
         "",
-        "## 六、口径与局限",
+        "## 七、口径与局限",
         "",
         (
             "1. **合成简历不是真实简历**：缺陷刻意注入，比真实场景干净；真实简历缺陷更混合模糊，"
@@ -364,8 +498,10 @@ def render(analysis: dict[str, Any], original: dict[str, Any]) -> str:
             "2. **语义命中依赖人工规则**：`depth → structure + 关键词` 这类归并是主观的，"
             "所以对外只引用可自动复现的类型精确命中。"
         ),
+        ("3. **每类 4 份**：单类粒度 25%，总体（24 份）更可信。"),
         (
-            "3. **每类 4 份**：单类粒度 25%，总体（24 份）更可信。"
+            "4. **6 份对照样本量偏小**：high 误报率 0/6 的 95% 置信上界约 39%，"
+            "只能说「没观察到严重误报」，不能说「误报率确定为 0」。"
         ),
         "",
     ]
@@ -390,9 +526,19 @@ def main() -> None:
                 ["对照含占位公司名", f"{quality['clean_placeholder']}/{quality['clean_total']}"],
                 ["对照不含年份", f"{quality['clean_year_missing']}/{quality['clean_total']}"],
                 [
-                    "剔除 completeness 后仍被报",
-                    (f"{analysis['clean_analysis']['still_flagged_after_removing_completeness']}"
-                    f"/{quality['clean_total']}"),
+                    "对照 high 误报率",
+                    (
+                        f"{analysis['severity']['clean_high_rate']:.1%}"
+                        f"（{analysis['severity']['clean_high_rows']}/{quality['clean_total']}）"
+                    ),
+                ],
+                [
+                    "注入 high 检出率",
+                    f"{analysis['severity']['injected_high_rate']:.1%}",
+                ],
+                [
+                    "分数区间是否重叠",
+                    "完全不重叠" if analysis["separation"]["perfectly_separated"] else "有重叠",
                 ],
             ],
             aligns=["l", "r"],

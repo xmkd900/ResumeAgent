@@ -272,9 +272,7 @@ def _retrieve_prod(
     db: Session, case: dict[str, Any], enabled: bool
 ) -> tuple[list[InterviewQuestion], dict[int, float], dict[str, Any]]:
     settings.ENABLE_VECTOR_SEARCH = enabled
-    outcome = search_bank_outcome(
-        db, domain=case["domain"], query=case["query"], limit=TOP_K
-    )
+    outcome = search_bank_outcome(db, domain=case["domain"], query=case["query"], limit=TOP_K)
     extra = {
         "degraded": outcome.degraded,
         "vector_used": outcome.vector_used,
@@ -335,8 +333,7 @@ def _run_config(
     stats = _snapshot_stats()
     stats["vector_used"] = sum(1 for result in results if result.extra.get("vector_used"))
     groups = {
-        kind: _summarize([result for result in results if result.kind == kind])
-        for kind in GROUPS
+        kind: _summarize([result for result in results if result.kind == kind]) for kind in GROUPS
     }
     return {
         "label": meta["label"],
@@ -477,8 +474,10 @@ def _build_markdown(report: dict[str, Any]) -> str:
         ),
         "",
         (
-            "> 样本量小（金标 20 条、口语化 12 条、无关 5 条），差异需谨慎解读；"
-            "单个查询的波动就能改变 0.01-0.03 的均值。"
+            f"> 样本量：金标 {counts.get('gold', 0)} 条、口语化 "
+            f"{counts.get('colloquial', 0)} 条、无关 {counts.get('noise', 0)} 条。"
+            "单个查询的波动对均值的影响随 N 增大而减小；"
+            "**不足 60 条时不要据此判断两组配置的优劣**，应看配对符号检验。"
         ),
         "",
         "## 样本量",
@@ -497,8 +496,8 @@ def _build_markdown(report: dict[str, Any]) -> str:
         "3. **Hit@1**：Top1 的 competency ∈ gold 的查询占比。",
         "4. **MRR@5**：第一条相关结果名次的倒数均值；前 5 条无相关记 0。",
         (
-            "5. **noise Top1 命中数**：5 条无关查询中仍然返回了 Top1 的条数（越少越好）；"
-            "**noise 返回**：5 条查询合计返回条数。"
+            f"5. **noise Top1 命中数**：{counts.get('noise', 0)} 条无关查询中仍然返回了 Top1 的条数"
+            f"（越少越好）；**noise 返回**：{counts.get('noise', 0)} 条查询合计返回条数。"
         ),
         (
             "6. `vector` 配置用 `min_score=0.0`，目的是观察纯语义 Top5 的原始能力；"
@@ -587,9 +586,7 @@ def _build_markdown(report: dict[str, Any]) -> str:
             ]
         )
 
-    failures = sum(
-        configs[name]["stats"]["embed_failures"] for name in CONFIG_ORDER
-    )
+    failures = sum(configs[name]["stats"]["embed_failures"] for name in CONFIG_ORDER)
     if failures:
         lines.extend(
             [
@@ -649,10 +646,7 @@ def _print_console(report: dict[str, Any], json_path: Any, md_path: Any) -> None
         f"colloquial {dataset['counts']['colloquial']} / "
         f"noise {dataset['counts']['noise']}）"
     )
-    print(
-        f"题库：{environment['question_total']} 道；"
-        f"Qdrant 索引 {environment['index_count']} 条"
-    )
+    print(f"题库：{environment['question_total']} 道；Qdrant 索引 {environment['index_count']} 条")
     print(f"embedding：{environment['embedding']}")
     print()
 
@@ -718,9 +712,7 @@ def _print_console(report: dict[str, Any], json_path: Any, md_path: Any) -> None
         )
     print("向量链路调用统计（真实云端 embedding + Qdrant）")
     print(
-        render_console_table(
-            stats_headers, stats_rows, aligns=["l", "r", "r", "r", "r", "r", "r"]
-        )
+        render_console_table(stats_headers, stats_rows, aligns=["l", "r", "r", "r", "r", "r", "r"])
     )
     print()
 
@@ -740,9 +732,20 @@ def main() -> int:
 
     cases = load_cases(DEFAULT_DATASET)
     counts = Counter(case["kind"] for case in cases)
-    expected = {"gold": 20, "colloquial": 12, "noise": 5}
-    if dict(counts) != expected:
-        raise SystemExit(f"金标集样本量异常：{dict(counts)}，预期 {expected}")
+    # 防呆：金标集只允许扩、不允许被误删或截断。
+    # 原先写的是等值断言（20/12/5），2026-12-03 扩充到 69/16/8 后触发；
+    # 改成下界，既能防截断，又不挡住后续扩充。
+    minimum = {"gold": 20, "colloquial": 12, "noise": 5}
+    shortfalls = {
+        kind: (dict(counts).get(kind, 0), floor)
+        for kind, floor in minimum.items()
+        if dict(counts).get(kind, 0) < floor
+    }
+    if shortfalls:
+        detail = "，".join(
+            f"{kind} 实际 {got} < 下界 {floor}" for kind, (got, floor) in shortfalls.items()
+        )
+        raise SystemExit(f"金标集疑似被截断：{detail}")
 
     original_flag = settings.ENABLE_VECTOR_SEARCH
     db = SessionLocal()
@@ -772,13 +775,13 @@ def main() -> int:
                 f"embedding 返回维度 {len(probe)}，与 EMBEDDING_DIM="
                 f"{settings.EMBEDDING_DIM} 不一致，索引无法对齐。"
             )
-        print(f"连通性检查：embedding={embedding.describe()}，维度={len(probe)}，"
-              f"Qdrant 索引={index_count} 条")
+        print(
+            f"连通性检查：embedding={embedding.describe()}，维度={len(probe)}，"
+            f"Qdrant 索引={index_count} 条"
+        )
 
         _install_probes()
-        configs = {
-            name: _run_config(db, name, cases, pools, caps) for name in CONFIG_ORDER
-        }
+        configs = {name: _run_config(db, name, cases, pools, caps) for name in CONFIG_ORDER}
 
         generated_at = timestamp()
         report = _build_report(
@@ -793,9 +796,7 @@ def main() -> int:
         md_path = write_markdown(RESULTS_DIR / "retrieval.md", _build_markdown(report))
         _print_console(report, json_path, md_path)
 
-        failures = sum(
-            configs[name]["stats"]["embed_failures"] for name in CONFIG_ORDER
-        )
+        failures = sum(configs[name]["stats"]["embed_failures"] for name in CONFIG_ORDER)
         return 2 if failures else 0
     finally:
         # 无论成功失败都恢复原值，避免影响同进程后续调用

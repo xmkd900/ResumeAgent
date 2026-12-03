@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-03T13:19:23+08:00",
+  "generated_at": "2026-12-03T19:20:47+08:00",
   "data_quality": {
     "total": 30,
-    "placeholder_count": 28,
-    "year_missing_count": 26,
-    "clean_placeholder": 6,
-    "clean_year_missing": 6,
+    "placeholder_count": 22,
+    "year_missing_count": 20,
+    "clean_placeholder": 0,
+    "clean_year_missing": 0,
     "clean_total": 6,
     "injected_total": 24,
     "rows": [
@@ -180,66 +180,66 @@
       {
         "id": "clean-01",
         "defect_type": "none",
-        "has_year": false,
-        "has_placeholder": true,
-        "chars": 507
+        "has_year": true,
+        "has_placeholder": false,
+        "chars": 840
       },
       {
         "id": "clean-02",
         "defect_type": "none",
-        "has_year": false,
-        "has_placeholder": true,
-        "chars": 449
+        "has_year": true,
+        "has_placeholder": false,
+        "chars": 792
       },
       {
         "id": "clean-03",
         "defect_type": "none",
-        "has_year": false,
-        "has_placeholder": true,
-        "chars": 507
+        "has_year": true,
+        "has_placeholder": false,
+        "chars": 855
       },
       {
         "id": "clean-04",
         "defect_type": "none",
-        "has_year": false,
-        "has_placeholder": true,
-        "chars": 470
+        "has_year": true,
+        "has_placeholder": false,
+        "chars": 750
       },
       {
         "id": "clean-05",
         "defect_type": "none",
-        "has_year": false,
-        "has_placeholder": true,
-        "chars": 448
+        "has_year": true,
+        "has_placeholder": false,
+        "chars": 697
       },
       {
         "id": "clean-06",
         "defect_type": "none",
-        "has_year": false,
-        "has_placeholder": true,
-        "chars": 479
+        "has_year": true,
+        "has_placeholder": false,
+        "chars": 804
       }
     ]
   },
   "recall": {
     "injected_total": 24,
-    "type_recall": 0.917,
-    "semantic_recall": 1.0,
-    "gap": 0.083
+    "type_recall": 0.958,
+    "semantic_recall": 0.958,
+    "gap": 0.0
   },
   "by_type": {
     "completeness": {
       "n": 4,
-      "type_hit": 4,
-      "semantic_hit": 4,
-      "type_recall": 1.0,
-      "semantic_recall": 1.0
+      "type_hit": 3,
+      "semantic_hit": 3,
+      "type_recall": 0.75,
+      "semantic_recall": 0.75
     },
     "depth": {
       "n": 4,
-      "type_hit": 2,
+      "type_hit": 4,
       "semantic_hit": 4,
-      "type_recall": 0.5,
+      "type_recall": 1.0,
       "semantic_recall": 1.0
     },
     "quantification": {
@@ -274,14 +274,77 @@
   "clean_analysis": {
     "clean_total": 6,
     "issue_types_reported": {
-      "completeness": 5,
-      "structure": 5,
-      "depth": 4,
-      "wording": 3,
-      "quantification": 3
+      "structure": 3,
+      "completeness": 3,
+      "relevance": 3,
+      "quantification": 1,
+      "depth": 1
     },
-    "still_flagged_after_removing_completeness": 6,
-    "contains_completeness": 5
+    "still_flagged_after_removing_completeness": 4,
+    "contains_completeness": 3
+  },
+  "severity": {
+    "clean_counts": {
+      "low": 6,
+      "medium": 5
+    },
+    "injected_counts": {
+      "high": 53,
+      "medium": 34,
+      "low": 10
+    },
+    "clean_high_rows": 0,
+    "injected_high_rows": 24,
+    "clean_high_rate": 0.0,
+    "injected_high_rate": 1.0,
+    "clean_any_rate": 1.0
+  },
+  "separation": {
+    "clean_scores": [
+      84,
+      85,
+      86,
+      88,
+      88,
+      90
+    ],
+    "injected_scores": [
+      10,
+      10,
+      21,
+      23,
+      24,
+      26,
+      27,
+      36,
+      36,
+      37,
+      37,
+      39,
+      40,
+      41,
+      53,
+      56,
+      57,
+      58,
+      58,
+      58,
+      58,
+      58,
+      59,
+      62
+    ],
+    "clean_range": [
+      84,
+      90
+    ],
+    "injected_range": [
+      10,
+      62
+    ],
+    "mean_gap": 45.8,
+    "overlap_width": 0,
+    "perfectly_separated": true
   },
   "semantic_rules": {
     "depth": "issue 为 depth 或 structure，且 problem 里出现「难点/选型/架构/取舍/方案」等词",
@@ -302,9 +365,8 @@
       "types": [
         "quantification",
         "quantification",
-        "depth",
-        "relevance",
-        "completeness"
+        "completeness",
+        "quantification"
       ]
     },
     {
@@ -317,9 +379,8 @@
       "types": [
         "quantification",
         "quantification",
-        "depth",
-        "completeness",
-        "wording"
+        "quantification",
+        "completeness"
       ]
     },
     {
@@ -332,8 +393,8 @@
       "types": [
         "quantification",
         "quantification",
+        "quantification",
         "depth",
-        "structure",
         "completeness"
       ]
     },
@@ -347,9 +408,9 @@
       "types": [
         "quantification",
         "quantification",
-        "quantification",
-        "depth",
-        "structure"
+        "structure",
+        "completeness",
+        "completeness"
       ]
     },
     {
@@ -362,9 +423,9 @@
       "types": [
         "structure",
         "quantification",
-        "depth",
         "quantification",
-        "wording"
+        "depth",
+        "completeness"
       ]
     },
     {
@@ -377,9 +438,8 @@
       "types": [
         "structure",
         "quantification",
-        "depth",
-        "wording",
-        "completeness"
+        "quantification",
+        "depth"
       ]
     },
     {
@@ -406,9 +466,9 @@
       "types": [
         "structure",
         "quantification",
+        "quantification",
         "depth",
-        "wording",
-        "completeness"
+        "wording"
       ]
     },
     {
@@ -420,9 +480,9 @@
       "defect_note": "应聘后端岗位，通篇描述UI设计与前端视觉经验，与目标岗位严重不匹配",
       "types": [
         "relevance",
-        "depth",
         "quantification",
-        "completeness"
+        "depth",
+        "wording"
       ]
     },
     {
@@ -435,9 +495,8 @@
       "types": [
         "relevance",
         "quantification",
-        "depth",
-        "structure",
-        "completeness"
+        "completeness",
+        "wording"
       ]
     },
     {
@@ -448,10 +507,10 @@
       "matched_type": "relevance",
       "defect_note": "应聘前端岗位，通篇为交互与视觉设计内容，缺少前端编码与工程化经历",
       "types": [
-        "relevance",
         "quantification",
-        "depth",
-        "completeness"
+        "relevance",
+        "completeness",
+        "wording"
       ]
     },
     {
@@ -464,8 +523,7 @@
       "types": [
         "relevance",
         "quantification",
-        "depth",
-        "completeness"
+        "depth"
       ]
     },
     {
@@ -473,20 +531,19 @@
       "defect_type": "depth",
       "type_hit": true,
       "semantic_hit": true,
-      "matched_type": "structure",
+      "matched_type": "depth",
       "defect_note": "所有经历仅停留在‘负责XX模块开发’层面，无难点、方案、取舍与结果",
       "types": [
         "quantification",
         "structure",
-        "completeness",
-        "wording",
-        "depth"
+        "depth",
+        "wording"
       ]
     },
     {
       "id": "depth-02",
       "defect_type": "depth",
-      "type_hit": false,
+      "type_hit": true,
       "semantic_hit": true,
       "matched_type": "structure",
       "defect_note": "职责描述全部为模块罗列，缺少技术实现细节与任何结果信息",
@@ -494,21 +551,21 @@
         "quantification",
         "structure",
         "wording",
-        "completeness"
+        "depth"
       ]
     },
     {
       "id": "depth-03",
       "defect_type": "depth",
-      "type_hit": false,
+      "type_hit": true,
       "semantic_hit": true,
       "matched_type": "structure",
       "defect_note": "Agent经历只写负责某模块，未体现检索策略、提示词、工具编排与效果",
       "types": [
         "quantification",
         "structure",
-        "wording",
-        "completeness"
+        "depth",
+        "wording"
       ]
     },
     {
@@ -516,13 +573,12 @@
       "defect_type": "depth",
       "type_hit": true,
       "semantic_hit": true,
-      "matched_type": "structure",
+      "matched_type": "depth",
       "defect_note": "Agent经历仅罗列负责模块，无检索方案、编排设计与任何效果数据",
       "types": [
         "quantification",
         "structure",
         "depth",
-        "completeness",
         "wording"
       ]
     },
@@ -536,7 +592,6 @@
       "types": [
         "quantification",
         "completeness",
-        "structure",
         "wording"
       ]
     },
@@ -557,15 +612,14 @@
     {
       "id": "compl-03",
       "defect_type": "completeness",
-      "type_hit": true,
-      "semantic_hit": true,
-      "matched_type": "completeness",
+      "type_hit": false,
+      "semantic_hit": false,
+      "matched_type": "",
       "defect_note": "缺少时间段、职责与技术栈信息，仅列项目名和成果短句",
       "types": [
-        "structure",
         "quantification",
         "depth",
-        "completeness"
+        "structure"
       ]
     },
     {
@@ -577,8 +631,6 @@
       "defect_note": "无时间、无职责、无技术栈，仅以项目名加一句成果凑篇",
       "types": [
         "quantification",
-        "completeness",
-        "structure",
         "completeness",
         "wording"
       ]
@@ -592,10 +644,9 @@
       "defect_note": "大量空话套话与名词堆砌（赋能、抓手、闭环），无具体技术细节",
       "types": [
         "quantification",
-        "depth",
-        "wording",
         "completeness",
-        "structure"
+        "wording",
+        "completeness"
       ]
     },
     {
@@ -607,9 +658,10 @@
       "defect_note": "通篇赋能、闭环、抓手等套话，缺少框架、性能与实现细节",
       "types": [
         "quantification",
-        "depth",
         "completeness",
-        "wording"
+        "completeness",
+        "wording",
+        "quantification"
       ]
     },
     {
@@ -621,9 +673,9 @@
       "defect_note": "堆砌赋能、闭环、抓手等术语，无检索策略、提示词与工具编排细节",
       "types": [
         "quantification",
-        "depth",
+        "completeness",
         "wording",
-        "completeness"
+        "relevance"
       ]
     },
     {
@@ -635,9 +687,9 @@
       "defect_note": "全篇概念名词堆砌、空话连篇，缺少服务端架构与稳定性治理细节",
       "types": [
         "quantification",
-        "depth",
         "completeness",
-        "wording"
+        "wording",
+        "structure"
       ]
     }
   ]

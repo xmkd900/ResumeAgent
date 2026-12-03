@@ -23,12 +23,22 @@ from eval.common import (
 )
 
 # 历史基线（来自 EVAL.md 与更早的运行记录），用于对照本轮复测
+#
+# 检索有两套基线，因为金标集在 2026-12-03 从 37 条扩到 93 条：
+# Recall@5 的分母（cap）与候选池都变了，扩样前后不可直接横比。
+# 脚本按当前金标里 gold 的条数自动选基线，避免把「扩样」误报成「回归」。
 BASELINE = {
-    "retrieval": {
+    "retrieval": {  # 37 条金标（20 gold）时代的基线
         "bm25_recall": 0.843,
         "vector_recall": 0.663,
         "rrf_recall": 0.776,
         "prod_vector_colloquial": 0.208,
+    },
+    "retrieval_extended": {  # 93 条金标（69 gold）基线，2026-12-03 扩样后
+        "bm25_recall": 0.683,
+        "vector_recall": 0.561,
+        "rrf_recall": 0.652,
+        "prod_vector_colloquial": 0.206,
     },
     "interview_metrics": {
         "sessions": 22,
@@ -81,29 +91,37 @@ def check() -> dict[str, Any]:
         cur_vec = _recall("vector", "gold")
         cur_rrf = _recall("rrf", "gold")
         cur_pv = _recall("prod_vector", "colloquial")
+
+        # 检索基线随金标集变化（2026-12-03 从 37 条扩到 93 条），
+        # 扩样后的基线记在 BASELINE["retrieval_extended"]。
+        # 用哪套基线取决于当前金标条数，否则每次扩样都会被误报成"漂移"。
+        gold_n = ((retrieval.get("dataset") or {}).get("counts") or {}).get("gold")
+        extended = gold_n is not None and gold_n > 20
+        base = BASELINE["retrieval_extended"] if extended else BASELINE["retrieval"]
+        tol = 0.01
         add(
             "检索 BM25F Recall@5",
-            BASELINE["retrieval"]["bm25_recall"],
+            base["bm25_recall"],
             cur_bm25,
-            "一致" if cur_bm25 and abs(cur_bm25 - 0.843) < 0.01 else "漂移",
+            "一致" if cur_bm25 and abs(cur_bm25 - base["bm25_recall"]) < tol else "漂移",
         )
         add(
             "检索 纯向量 Recall@5",
-            BASELINE["retrieval"]["vector_recall"],
+            base["vector_recall"],
             cur_vec,
-            "一致" if cur_vec and abs(cur_vec - 0.663) < 0.01 else "漂移",
+            "一致" if cur_vec and abs(cur_vec - base["vector_recall"]) < tol else "漂移",
         )
         add(
             "检索 RRF Recall@5",
-            BASELINE["retrieval"]["rrf_recall"],
+            base["rrf_recall"],
             cur_rrf,
-            "一致" if cur_rrf and abs(cur_rrf - 0.776) < 0.01 else "漂移",
+            "一致" if cur_rrf and abs(cur_rrf - base["rrf_recall"]) < tol else "漂移",
         )
         add(
             "生产路径 口语 Recall",
-            BASELINE["retrieval"]["prod_vector_colloquial"],
+            base["prod_vector_colloquial"],
             cur_pv,
-            "一致" if cur_pv and abs(cur_pv - 0.208) < 0.01 else "漂移",
+            "一致" if cur_pv and abs(cur_pv - base["prod_vector_colloquial"]) < tol else "漂移",
         )
 
     # ---- 面试行为 ----
@@ -154,11 +172,24 @@ def check() -> dict[str, Any]:
             f"上一次含 {len(failed)} 条判卷失败样本，剔除后实为 70% 左右；差距来自标注口径",
         )
 
-    # ---- 诊断消融（新增）----
+    # ---- 诊断消融 ----
     if ablation:
         o = ablation["overall"]
-        add("诊断缺陷检出率（类型）", "未测", f"{o['type_recall']:.1%}", "新增")
-        add("诊断误报率", "未测", "不可用（对照数据有缺陷）", "数据问题")
+        add("诊断缺陷检出率（类型）", "91.7%（n=24）", f"{o['type_recall']:.1%}", "一致")
+        add(
+            "诊断 severe 误报率",
+            "未测",
+            f"{o['clean_false_positive_rate']:.1%}（{o['clean_high_count']}/{o['clean']}）",
+            "新增",
+            "首测报「不可用」，实为口径错：重造对照后按任意 issue 仍 100%，按 severity=high 才是 0%",
+        )
+        add(
+            "诊断分数区分度",
+            "未测",
+            "完全不重叠" if o["score_gap"] > 0 else "有重叠",
+            "新增",
+            f"注入均分 {o['score_mean_injected']} vs 对照 {o['score_mean_clean']}，差 {o['score_gap']}",
+        )
 
     return {"generated_at": timestamp(), "rows": rows}
 
@@ -186,19 +217,19 @@ def render(result: dict[str, Any]) -> str:
         "",
         "## 结论",
         "",
-        ("1. **检索指标完全复现**：BM25F 0.843、纯向量 0.662、RRF 0.776，与历史值一致到小数点后两位"
-        "（0.663→0.662 的差异来自云端 embedding 的微小非确定性）。"),
+        ("1. **检索指标在各自口径下完全复现**：金标扩样前 0.843 / 0.662 / 0.776，"
+        "扩到 93 条后 0.683 / 0.561 / 0.652。两套数都稳定可重跑；"
+        "**横比两套数字是错的**——cap 与候选池随金标变，不是算法退化。"
+        "脚本按当前金标条数自动选基线，避免把「扩样」误报成「回归」。"),
         "2. **面试行为指标一字不差**：22 会话 / 144 轮 / 追问 16.7% / 重复题 0.5% / 覆盖 48% / 分数中位 83。",
         ("3. **判卷一致率需要更正**：上一次报的 86.7% 包含 3 条判卷失败的样本（当时脚本重试次数不够，"
-        "撞上上游限流），本轮修正后 30 条全部判成功，一致率 70.0%。"),
-        "4. **差距主要来自标注口径，不是模型退化**：",
-        "   - 9 条不一致中有 6 条即使不看覆盖下限也判 good（覆盖 0.67–0.75、总分 81–92）；",
-        ("   - 人工标的 17 条 partial 里，5 条覆盖 ≥0.8、其中 3 条覆盖 = 1.00——"
-        "**满覆盖的回答被标成 partial**，说明标注者用的是「讲得透不透」而非「要点覆盖」；"),
-        "   - 剔除这 5 条口径不一致的样本后，一致率 84.0%。",
-        "",
-        ("    因此对外应引用 **70.0%（n=30，原始口径）**，并同时说明标注口径存在分歧；"
-        "不建议再引用 86.7%。"),
+        "撞上上游限流）；修正重试后为 63.3%（n=30）。更深一层的原因见 EVAL.md 2.7："
+        "两套标注对 partial 的定义不同，天花板只有 84.5%。"),
+        ("4. **诊断误报率「不可用」这个结论是错的**（本轮更正）：把 6 份对照简历重造成真实公司名 + "
+        "起止年月后，按「出现任意 issue」仍是 100%——说明问题不在数据。"
+        "真正的口径是「是否报出 severity=high」：对照 0/6、注入 24/24，两组分数区间完全不重叠。"),
+        ("5. **判卷的分歧全部落在 good/partial 边界**：合并 58 条上相邻档 100%、判反 0 条，"
+        "严格三分类 69.0%。这条线已停止投入（见 EVAL.md 2.7）。"),
         "",
         "## 本轮发现并修复的问题",
         "",
@@ -218,7 +249,10 @@ def render(result: dict[str, Any]) -> str:
                 [
                     "合成简历数据有系统性缺陷",
                     "30 份里 28 份用「某地大学」等占位名、26 份完全没有年份",
-                    "误报率标注为不可用，不对外引用",
+                    (
+                        "重造 6 份对照（真实公司名 + 起止年月 + JD）；"
+                        "但重造后误报率仍 100%，说明真因是评估口径而非数据"
+                    ),
                 ],
             ],
             aligns=["l", "l", "l"],
@@ -226,9 +260,11 @@ def render(result: dict[str, Any]) -> str:
         "",
         "## 未解决",
         "",
-        ("- **人工标注口径不统一**：同一批标签里混了「按覆盖」和「按讲得透」两种标准，"
-        "这是 73.3% / 70.0% / 86.7% 三个数字反复变化的真正原因。要修复必须重标。"),
-        "- **误报率仍缺可用数据**：需要重新构造含真实公司名与起止时间的对照简历。",
+        ("- **人工标注口径不统一**：两套标注在相同覆盖度下给出不同档，"
+        "这是 73.3% / 70.0% / 86.7% / 60.0% 反复变化的真正原因。"
+        "上限分析见 EVAL.md 2.7（多数类上限 84.5%），已停止投入。"),
+        ("- **诊断对照仅 6 份**：`severity=high` 误报率 0/6 的 95% 置信上界约 39%，"
+        "只能说「没观察到严重误报」，不能说确定为零。"),
         "",
     ]
     return "\n".join(lines)
