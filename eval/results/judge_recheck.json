@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T12:51:33+08:00",
+  "generated_at": "2026-12-03T13:27:45+08:00",
   "config": {
     "repeats": 2,
     "labels": "judge_labels_blind.csv"
@@ -12,15 +12,16 @@
   "agreement": {
     "current_vs_human": {
       "n": 30,
-      "hits": 26,
-      "rate": 0.867,
-      "kappa": 0.764,
+      "hits": 21,
+      "rate": 0.7,
+      "kappa": 0.51,
       "confusion": {
         "bad->bad": 2,
         "bad->partial": 1,
         "good->good": 10,
-        "partial->good": 3,
-        "partial->partial": 14
+        "partial->bad": 1,
+        "partial->good": 7,
+        "partial->partial": 9
       }
     },
     "old_vs_human": {
@@ -38,10 +39,10 @@
     }
   },
   "drift": {
-    "mean": -12.1,
-    "min": -43.5,
-    "max": 12.5,
-    "verdict_changed": 8
+    "mean": -5.7,
+    "min": -45.0,
+    "max": 12.0,
+    "verdict_changed": 7
   },
   "items": [
     {
@@ -72,19 +73,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 82,
+          "score": 94,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 80,
+          "score": 94,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 81.0,
+      "new_score": 94.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -116,19 +117,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 72,
+          "score": 85,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 70,
+          "score": 85,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 71.0,
+      "new_score": 85.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -160,21 +161,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 62,
+          "score": 85,
           "verdict": "good",
-          "coverage_ratio": 0.833,
+          "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 71,
+          "score": 85,
           "verdict": "good",
-          "coverage_ratio": 0.833,
+          "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 66.5,
+      "new_score": 85.0,
       "new_verdict": "good",
-      "new_coverage": 0.833
+      "new_coverage": 1.0
     },
     {
       "turn_id": 4,
@@ -204,21 +205,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 56,
-          "verdict": "partial",
-          "coverage_ratio": 0.667,
+          "score": 79,
+          "verdict": "good",
+          "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 52,
-          "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "score": 79,
+          "verdict": "good",
+          "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 54.0,
-      "new_verdict": "partial",
-      "new_coverage": 0.667
+      "new_score": 79.0,
+      "new_verdict": "good",
+      "new_coverage": 1.0
     },
     {
       "turn_id": 5,
@@ -248,19 +249,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 58,
+          "score": 66,
           "verdict": "partial",
           "coverage_ratio": 0.5,
           "capped_by": ""
         },
         {
-          "score": 59,
+          "score": 66,
           "verdict": "partial",
           "coverage_ratio": 0.5,
           "capped_by": ""
         }
       ],
-      "new_score": 58.5,
+      "new_score": 66.0,
       "new_verdict": "partial",
       "new_coverage": 0.5
     },
@@ -292,21 +293,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 56,
-          "verdict": "partial",
-          "coverage_ratio": 0.333,
+          "score": 43,
+          "verdict": "bad",
+          "coverage_ratio": 0.167,
           "capped_by": ""
         },
         {
-          "score": 35,
+          "score": 43,
           "verdict": "bad",
-          "coverage_ratio": 0.0,
-          "capped_by": "所有要点缺失"
+          "coverage_ratio": 0.167,
+          "capped_by": ""
         }
       ],
-      "new_score": 45.5,
-      "new_verdict": "partial",
-      "new_coverage": 0.333
+      "new_score": 43.0,
+      "new_verdict": "bad",
+      "new_coverage": 0.167
     },
     {
       "turn_id": 7,
@@ -336,21 +337,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 57,
+          "score": 74,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.667,
           "capped_by": ""
         },
         {
-          "score": 53,
+          "score": 74,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.667,
           "capped_by": ""
         }
       ],
-      "new_score": 55.0,
+      "new_score": 74.0,
       "new_verdict": "partial",
-      "new_coverage": 0.5
+      "new_coverage": 0.667
     },
     {
       "turn_id": 9,
@@ -380,21 +381,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 87,
+          "score": 100,
           "verdict": "good",
-          "coverage_ratio": 0.833,
+          "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 87,
+          "score": 100,
           "verdict": "good",
-          "coverage_ratio": 0.833,
+          "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 87.0,
+      "new_score": 100.0,
       "new_verdict": "good",
-      "new_coverage": 0.833
+      "new_coverage": 1.0
     },
     {
       "turn_id": 27,
@@ -416,20 +417,20 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 77,
-          "verdict": "partial",
+          "score": 81,
+          "verdict": "good",
           "coverage_ratio": 0.667,
           "capped_by": ""
         },
         {
-          "score": 75,
-          "verdict": "partial",
+          "score": 81,
+          "verdict": "good",
           "coverage_ratio": 0.667,
           "capped_by": ""
         }
       ],
-      "new_score": 76.0,
-      "new_verdict": "partial",
+      "new_score": 81.0,
+      "new_verdict": "good",
       "new_coverage": 0.667
     },
     {
@@ -453,21 +454,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 79,
-          "verdict": "partial",
-          "coverage_ratio": 0.75,
+          "score": 90,
+          "verdict": "good",
+          "coverage_ratio": 0.875,
           "capped_by": ""
         },
         {
-          "score": 82,
+          "score": 90,
           "verdict": "good",
-          "coverage_ratio": 0.75,
+          "coverage_ratio": 0.875,
           "capped_by": ""
         }
       ],
-      "new_score": 80.5,
-      "new_verdict": "partial",
-      "new_coverage": 0.75
+      "new_score": 90.0,
+      "new_verdict": "good",
+      "new_coverage": 0.875
     },
     {
       "turn_id": 29,
@@ -490,21 +491,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 69,
-          "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "score": 82,
+          "verdict": "good",
+          "coverage_ratio": 0.75,
           "capped_by": ""
         },
         {
-          "score": 66,
-          "verdict": "partial",
-          "coverage_ratio": 0.375,
+          "score": 82,
+          "verdict": "good",
+          "coverage_ratio": 0.75,
           "capped_by": ""
         }
       ],
-      "new_score": 67.5,
-      "new_verdict": "partial",
-      "new_coverage": 0.5
+      "new_score": 82.0,
+      "new_verdict": "good",
+      "new_coverage": 0.75
     },
     {
       "turn_id": 31,
@@ -528,19 +529,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 85,
+          "score": 88,
           "verdict": "good",
           "coverage_ratio": 0.7,
           "capped_by": ""
         },
         {
-          "score": 83,
+          "score": 88,
           "verdict": "good",
           "coverage_ratio": 0.7,
           "capped_by": ""
         }
       ],
-      "new_score": 84.0,
+      "new_score": 88.0,
       "new_verdict": "good",
       "new_coverage": 0.7
     },
@@ -565,19 +566,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 89,
+          "score": 92,
           "verdict": "good",
           "coverage_ratio": 0.75,
           "capped_by": ""
         },
         {
-          "score": 89,
+          "score": 92,
           "verdict": "good",
           "coverage_ratio": 0.75,
           "capped_by": ""
         }
       ],
-      "new_score": 89.0,
+      "new_score": 92.0,
       "new_verdict": "good",
       "new_coverage": 0.75
     },
@@ -599,24 +600,24 @@
       "answer": "这块我确实做过，而且现在线上评测流程里 LLM-as-a-Judge 已经替代了大约 70% 的人工抽检工作量。\n整体架构——我把评估拆成了两个独立维度，分别用两个 Prompt 来跑：\n上下文相关性（Context Relevance）：给 LLM 一个 query + 一段检索到的文本，让它判断这段文本对回答该 query 有没有帮助，输出 relevant / partially_relevant / irrelevant，同时要求输出判断理由。\n回答事实一致性（Faithfulness）：给 LLM 一个 query + 检索上下文 + 模型最终回答，让它逐条列出回答中的 claim，标注每个 claim 是否能在上下文中找到支撑，输出 supported / partially_supported / contradicted / no_evidence。\nPrompt 设计上我做了几件事来保证稳定性：\nFew-shot 示例：每个 Prompt 里塞了 4 个示例（2 个正例 2 个反例），示例是从人工标注的历史数据里挑的，覆盖边界 case。比如『部分相关但有关键信息缺失』这种灰色地带的示例特意放了一个进去。\n输出格式强制：要求 JSON 格式输出，带 label、confidence、reason 三个字段。我解析的时候如果 JSON 格式不对就重试一次，重试失败就 fallback 到人工队列。\n角色设定：在 System Prompt 里明确写了『你是一个严格的信息检索质量评估员，你的判断标准应该基于文本是否包含直接回答 query 的信息，而不是基于文本看起来是否专业』。这个角色设定是我对比了三种不同表述后选的——加了『直接回答』这个限定词后，误判率明显下降。\n温度设的 0，保证同一条数据多次评估结果一致。\n稳定性验证——我跑了一个一致性测试：用 200 条人工标注过的数据，让 LLM Judge 跑三遍，计算三遍结果之间的 Cohen's Kappa。Kappa 值在上下文相关性这个维度达到了 0.82，事实一致性维度 0.77。然后和人工标注做对比，上下文相关性维度的准确率是 84%，事实一致性是 79%。\n但有个问题我一直没完全解决——对于 partially_relevant 这个中间档，LLM 的判断和人工标注的一致性只有 0.61，明显低于 relevant 和 irrelevant 的 0.85+。我怀疑是『部分相关』本身定义就比较模糊，人工标注员之间对这个档位的判断也不太一致。我后来试过把三档改成两档（只判 relevant / irrelevant），一致性立刻上到 0.88，但这样又丢掉了部分相关的细粒度信息，对优化检索排序的帮助变小了。目前还在两档和三档之间纠结。\n另外我还做了一个校准机制：每周从 LLM Judge 的评估结果里抽 50 条送人工复核，如果某一周的准确率掉到 80% 以下就触发 Prompt 迭代。上线三个月来 Prompt 迭代了两次，主要是补充新的边界 case 示例。\"",
       "position": "Agent 开发",
       "depth": 2,
-      "judge_failures": 0,
+      "judge_failures": 1,
       "runs": [
         {
-          "score": 91,
+          "score": 92,
           "verdict": "good",
-          "coverage_ratio": 0.875,
+          "coverage_ratio": 0.75,
           "capped_by": ""
         },
         {
-          "score": 88,
+          "score": 92,
           "verdict": "good",
           "coverage_ratio": 0.75,
           "capped_by": ""
         }
       ],
-      "new_score": 89.5,
+      "new_score": 92.0,
       "new_verdict": "good",
-      "new_coverage": 0.875
+      "new_coverage": 0.75
     },
     {
       "turn_id": 34,
@@ -636,24 +637,24 @@
       "answer": "\"这两个偏见我确实都遇到过，而且是在做一致性测试的时候发现的——当时我随机打乱了检索结果的顺序重新跑 Judge，发现同一段文本排在第 1 位和第 3 位时，被判为 relevant 的概率差了大概 18 个百分点，位置偏见非常明显。\n位置偏见的处理——我用了两个策略叠加：\n一是位置随机化（Position Shuffling）：每次评估的时候，把候选文档的顺序随机打乱再送给 Judge，每个 query 跑两遍（不同顺序），取两次结果的一致性投票。如果两遍结果一样就采信，不一样就标记为 borderline 送人工。这个方案上线后，位置偏见带来的评分波动从 18% 降到了 5% 左右。\n二是去位置化 Prompt 改写：在 Prompt 里明确告诉模型『文档的顺序是随机的，不代表相关性高低』，同时把文档编号从 [1][2][3] 改成随机字母 [A][X][M] 这种无顺序暗示的标识。这个改动单独测过，能再降 2-3 个百分点。\n长度偏见的处理——我发现模型确实倾向于给写得长、看起来\"全面\"的回答打高分，即使长回答里有一半是废话。我的解法是：\n在 Faithfulness 评估的 Prompt 里加了一条约束：『请仅基于回答中每个 claim 是否能在上下文中找到支撑来评分，不要因为回答的篇幅长或语言流畅而提高评分。』同时在 Context Relevance 评估里，我加了一个长度归一化的逻辑——如果一段文本超过 500 字，Prompt 里会额外提示『注意区分文本长度和实际相关性，一段长文本可能包含大量无关背景信息』。\n验证方式——我构造了一个对抗测试集：把同一段高相关内容分别放在长文档（混了无关段落）和短文档（纯相关）里，看 Judge 的评分差异。加了去偏见 Prompt 之后，长短文档的评分差距从原来的 0.31（1 分制）缩小到了 0.12。\n不过说实话，位置随机化跑两遍的方案延迟翻倍了，线上如果流量大这个成本挺高的。我后来试过只跑一遍但加更强的去位置化 Prompt，效果比随机化两遍差 3 个百分点左右，目前还在权衡成本和准确性的平衡。\"",
       "position": "Agent 开发",
       "depth": 3,
-      "judge_failures": 0,
+      "judge_failures": 2,
       "runs": [
         {
-          "score": 88,
+          "score": 92,
           "verdict": "good",
-          "coverage_ratio": 0.625,
+          "coverage_ratio": 0.75,
           "capped_by": ""
         },
         {
-          "score": 84,
+          "score": 92,
           "verdict": "good",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.75,
           "capped_by": ""
         }
       ],
-      "new_score": 86.0,
+      "new_score": 92.0,
       "new_verdict": "good",
-      "new_coverage": 0.625
+      "new_coverage": 0.75
     },
     {
       "turn_id": 35,
@@ -682,13 +683,13 @@
           "capped_by": ""
         },
         {
-          "score": 65,
+          "score": 60,
           "verdict": "partial",
           "coverage_ratio": 0.625,
           "capped_by": ""
         }
       ],
-      "new_score": 62.5,
+      "new_score": 60.0,
       "new_verdict": "partial",
       "new_coverage": 0.625
     },
@@ -712,19 +713,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 2,
+          "score": 0,
           "verdict": "bad",
           "coverage_ratio": 0.0,
           "capped_by": ""
         },
         {
-          "score": 1,
+          "score": 0,
           "verdict": "bad",
           "coverage_ratio": 0.0,
           "capped_by": ""
         }
       ],
-      "new_score": 1.5,
+      "new_score": 0.0,
       "new_verdict": "bad",
       "new_coverage": 0.0
     },
@@ -748,19 +749,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 2,
+          "score": 0,
           "verdict": "bad",
           "coverage_ratio": 0.0,
           "capped_by": ""
         },
         {
-          "score": 1,
+          "score": 0,
           "verdict": "bad",
           "coverage_ratio": 0.0,
           "capped_by": ""
         }
       ],
-      "new_score": 1.5,
+      "new_score": 0.0,
       "new_verdict": "bad",
       "new_coverage": 0.0
     },
@@ -785,21 +786,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 59,
+          "score": 75,
           "verdict": "partial",
-          "coverage_ratio": 0.625,
+          "coverage_ratio": 0.75,
           "capped_by": ""
         },
         {
-          "score": 61,
+          "score": 75,
           "verdict": "partial",
-          "coverage_ratio": 0.625,
+          "coverage_ratio": 0.75,
           "capped_by": ""
         }
       ],
-      "new_score": 60.0,
+      "new_score": 75.0,
       "new_verdict": "partial",
-      "new_coverage": 0.625
+      "new_coverage": 0.75
     },
     {
       "turn_id": 57,
@@ -824,19 +825,19 @@
         {
           "score": 55,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.75,
           "capped_by": ""
         },
         {
-          "score": 57,
+          "score": 55,
           "verdict": "partial",
-          "coverage_ratio": 0.625,
+          "coverage_ratio": 0.75,
           "capped_by": ""
         }
       ],
-      "new_score": 56.0,
+      "new_score": 55.0,
       "new_verdict": "partial",
-      "new_coverage": 0.5
+      "new_coverage": 0.75
     },
     {
       "turn_id": 58,
@@ -858,19 +859,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 71,
+          "score": 87,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 75,
+          "score": 87,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 73.0,
+      "new_score": 87.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -895,19 +896,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 70,
+          "score": 75,
           "verdict": "partial",
           "coverage_ratio": 0.75,
           "capped_by": ""
         },
         {
-          "score": 67,
+          "score": 75,
           "verdict": "partial",
           "coverage_ratio": 0.75,
           "capped_by": ""
         }
       ],
-      "new_score": 68.5,
+      "new_score": 75.0,
       "new_verdict": "partial",
       "new_coverage": 0.75
     },
@@ -933,19 +934,19 @@
         {
           "score": 65,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.667,
           "capped_by": ""
         },
         {
-          "score": 67,
+          "score": 65,
           "verdict": "partial",
           "coverage_ratio": 0.667,
           "capped_by": ""
         }
       ],
-      "new_score": 66.0,
+      "new_score": 65.0,
       "new_verdict": "partial",
-      "new_coverage": 0.5
+      "new_coverage": 0.667
     },
     {
       "turn_id": 65,
@@ -967,21 +968,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 90,
+          "score": 91,
           "verdict": "good",
-          "coverage_ratio": 1.0,
+          "coverage_ratio": 0.833,
           "capped_by": ""
         },
         {
-          "score": 87,
+          "score": 91,
           "verdict": "good",
-          "coverage_ratio": 1.0,
+          "coverage_ratio": 0.833,
           "capped_by": ""
         }
       ],
-      "new_score": 88.5,
+      "new_score": 91.0,
       "new_verdict": "good",
-      "new_coverage": 1.0
+      "new_coverage": 0.833
     },
     {
       "turn_id": 68,
@@ -1000,22 +1001,22 @@
       "answer": "这个问题我用的是分布式锁 + Lua 脚本的方案，保证回补操作的原子性。\n具体流程是这样的：\n定时任务节点扫描 deduct_log 表中状态为 PRE_DEDUCTED 且超过 5 分钟未变为 CONFIRMED 的记录，对每一条记录执行补偿。补偿前先用 Redis 分布式锁锁住这个 orderId：\nString lockKey = \"compensate_lock:\" + orderId;\nString lockValue = UUID.randomUUID().toString();\nBoolean locked = redisTemplate.opsForValue()\n    .setIfAbsent(lockKey, lockValue, 30, TimeUnit.SECONDS);\nif (!locked) {\n    return; // 别的节点在处理，跳过\n}\ntry {\n    // 双重检查：再查一次 deduct_log 状态\n    DeductLog log = deductLogMapper.selectById(orderId);\n    if (log.getStatus() != PRE_DEDUCTED) {\n        return;\n    }\n    // Lua 脚本原子性回补库存\n    String luaScript = \n        \"if redis.call('exists', KEYS[1]) == 1 then \" +\n        \"   redis.call('incrby', KEYS[1], ARGV[1]) \" +\n        \"   return 1 \" +\n        \"else \" +\n        \"   return 0 \" +\n        \"end\";\n    redisTemplate.execute(\n        new DefaultRedisScript<>(luaScript, Long.class),\n        Arrays.asList(\"stock:\" + skuId),\n        log.getDeductCount()\n    );\n    // 更新流水状态\n    log.setStatus(COMPENSATED);\n    deductLogMapper.updateById(log);\n} finally {\n    // 释放锁\n    if (lockValue.equals(redisTemplate.opsForValue().get(lockKey))) {\n        redisTemplate.delete(lockKey);\n    }\n}\n核心思路就是：分布式锁防并发 + 双重检查防重复 + Lua 脚本保证 Redis 操作的原子性。这样即使 3 个定时任务节点同时扫到同一条记录，只有一个能拿到锁执行回补，其他两个直接 return，不会重复加库存。\n另外锁的过期时间设了 30 秒，防止节点宕机导致死锁。释放锁的时候用 get 再 delete 做校验，避免误删别人的锁。",
       "position": "后端开发",
       "depth": 3,
-      "judge_failures": 0,
+      "judge_failures": 2,
       "runs": [
         {
-          "score": 84,
+          "score": 94,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 82,
+          "score": 94,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 83.0,
+      "new_score": 94.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -1039,21 +1040,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 75,
+          "score": 79,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.667,
           "capped_by": ""
         },
         {
-          "score": 76,
+          "score": 79,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.667,
           "capped_by": ""
         }
       ],
-      "new_score": 75.5,
+      "new_score": 79.0,
       "new_verdict": "partial",
-      "new_coverage": 0.5
+      "new_coverage": 0.667
     },
     {
       "turn_id": 76,
@@ -1075,21 +1076,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 41,
+          "score": 36,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.333,
           "capped_by": ""
         },
         {
           "score": 36,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.333,
           "capped_by": ""
         }
       ],
-      "new_score": 38.5,
+      "new_score": 36.0,
       "new_verdict": "partial",
-      "new_coverage": 0.5
+      "new_coverage": 0.333
     },
     {
       "turn_id": 79,
@@ -1111,19 +1112,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 74,
+          "score": 71,
           "verdict": "partial",
           "coverage_ratio": 0.667,
           "capped_by": ""
         },
         {
-          "score": 74,
-          "verdict": "good",
-          "coverage_ratio": 0.833,
+          "score": 71,
+          "verdict": "partial",
+          "coverage_ratio": 0.667,
           "capped_by": ""
         }
       ],
-      "new_score": 74.0,
+      "new_score": 71.0,
       "new_verdict": "partial",
       "new_coverage": 0.667
     },
@@ -1147,19 +1148,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 82,
+          "score": 69,
           "verdict": "good",
           "coverage_ratio": 0.833,
           "capped_by": ""
         },
         {
-          "score": 81,
+          "score": 69,
           "verdict": "good",
           "coverage_ratio": 0.833,
           "capped_by": ""
         }
       ],
-      "new_score": 81.5,
+      "new_score": 69.0,
       "new_verdict": "good",
       "new_coverage": 0.833
     },
@@ -1183,21 +1184,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 64,
+          "score": 79,
           "verdict": "good",
-          "coverage_ratio": 0.833,
+          "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 68,
+          "score": 79,
           "verdict": "good",
-          "coverage_ratio": 0.833,
+          "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 66.0,
+      "new_score": 79.0,
       "new_verdict": "good",
-      "new_coverage": 0.833
+      "new_coverage": 1.0
     }
   ]
 }

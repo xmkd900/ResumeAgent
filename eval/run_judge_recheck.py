@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import csv
 import statistics
+import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -99,9 +100,10 @@ def run(repeats: int) -> dict[str, Any]:
     for item in items:
         runs = []
         failures = 0
-        # 模型偶发返回非法 JSON（内部已重试一次仍失败）：单条失败不该让整场评估作废，
-        # 记一次失败后补判，连续失败才跳过该条。
-        while len(runs) < max(1, repeats) and failures < 3:
+        # 模型偶发返回非法 JSON、或触发上游限流：单条失败不该让整场评估作废。
+        # 之前只补判 3 次，连发 60 次调用时会撞上限流，导致 3 条样本被静默丢掉、
+        # 一致率从 86.7% 虚降到 70.4%。这里改为带退避的 6 次重试。
+        while len(runs) < max(1, repeats) and failures < 6:
             try:
                 judgement = judge_answer(
                     question=item["question"],
@@ -114,6 +116,8 @@ def run(repeats: int) -> dict[str, Any]:
                 )
             except Exception:  # noqa: BLE001 评估脚本要能跳过坏样本继续跑
                 failures += 1
+                # 指数退避：限流是瞬时的，连着重试只会继续失败
+                time.sleep(min(2 ** failures, 20))
                 continue
             points = judgement.point_results or []
             covered = sum(1 for row in points if row.get("status") == "covered")

@@ -1,31 +1,79 @@
 {
-  "generated_at": "2026-11-29T18:42:29+08:00",
+  "generated_at": "2026-12-03T13:20:25+08:00",
   "window_days": 7,
   "total": {
-    "calls": 171,
-    "attributed_calls": 0,
-    "cost_yuan": 0.475686,
-    "prompt_tokens": 259955,
-    "completion_tokens": 172845,
-    "cache_hit_rate": 0.0,
-    "error_rate": 0.0,
-    "latency_p95_ms": 8128
+    "calls": 838,
+    "attributed_calls": 36,
+    "cost_yuan": 2.023296,
+    "prompt_tokens": 1155841,
+    "completion_tokens": 725147,
+    "cache_hit_rate": 0.013,
+    "error_rate": 0.013,
+    "latency_p95_ms": 10061
   },
   "scenes": [
     {
       "scene": "judge",
-      "calls": 171,
-      "ok": 171,
+      "calls": 779,
+      "ok": 776,
+      "cache_hit": 0,
+      "error": 3,
+      "cache_hit_rate": 0.0,
+      "error_rate": 0.004,
+      "prompt_tokens": 1121892,
+      "completion_tokens": 700661,
+      "cost_yuan": 1.962317,
+      "latency_p50_ms": 5578,
+      "latency_p95_ms": 9846,
+      "latency_mean_ms": 6009.9,
+      "cached_cost_saved_yuan": 0
+    },
+    {
+      "scene": "diagnosis",
+      "calls": 32,
+      "ok": 32,
       "cache_hit": 0,
       "error": 0,
       "cache_hit_rate": 0.0,
       "error_rate": 0.0,
-      "prompt_tokens": 259955,
-      "completion_tokens": 172845,
-      "cost_yuan": 0.475686,
-      "latency_p50_ms": 5575,
-      "latency_p95_ms": 8128,
-      "latency_mean_ms": 5507.8,
+      "prompt_tokens": 22786,
+      "completion_tokens": 23116,
+      "cost_yuan": 0.057628,
+      "latency_p50_ms": 3668,
+      "latency_p95_ms": 7203,
+      "latency_mean_ms": 6690.4,
+      "cached_cost_saved_yuan": 0
+    },
+    {
+      "scene": "growth_suggest",
+      "calls": 26,
+      "ok": 7,
+      "cache_hit": 11,
+      "error": 8,
+      "cache_hit_rate": 0.423,
+      "error_rate": 0.308,
+      "prompt_tokens": 10988,
+      "completion_tokens": 1310,
+      "cost_yuan": 0.003143,
+      "latency_p50_ms": 2074,
+      "latency_p95_ms": 98704,
+      "latency_mean_ms": 21148.3,
+      "cached_cost_saved_yuan": 0.0
+    },
+    {
+      "scene": "growth_rewrite",
+      "calls": 1,
+      "ok": 1,
+      "cache_hit": 0,
+      "error": 0,
+      "cache_hit_rate": 0.0,
+      "error_rate": 0.0,
+      "prompt_tokens": 175,
+      "completion_tokens": 60,
+      "cost_yuan": 0.000208,
+      "latency_p50_ms": 943,
+      "latency_p95_ms": 943,
+      "latency_mean_ms": 943.0,
       "cached_cost_saved_yuan": 0
     }
   ],
@@ -34,6 +82,24 @@
       "day": "2026-11-29",
       "calls": 171,
       "cost_yuan": 0.475686,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "day": "2026-12-01",
+      "calls": 234,
+      "cost_yuan": 0.557024,
+      "cache_hit_rate": 0.0
+    },
+    {
+      "day": "2026-12-02",
+      "calls": 401,
+      "cost_yuan": 0.932958,
+      "cache_hit_rate": 0.027
+    },
+    {
+      "day": "2026-12-03",
+      "calls": 32,
+      "cost_yuan": 0.057628,
       "cache_hit_rate": 0.0
     }
   ],

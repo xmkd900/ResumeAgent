@@ -1,6 +1,6 @@
 # 题库检索离线评估
 
-- 生成时间：2026-11-29T18:17:34+08:00
+- 生成时间：2026-12-03T13:20:15+08:00
 - 金标集：`eval/data/retrieval_gold.jsonl`，共 37 条
 - 题库：522 道已发布题；Qdrant `interview_questions` 索引 522 条
 - embedding：`openai:BAAI/bge-m3:1024d`

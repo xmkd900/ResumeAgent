@@ -273,7 +273,13 @@ def run_diagnosis(resume_text: str, jd_text: str | None = None) -> tuple[Diagnos
         content = ""
         try:
             with llm_scene("diagnosis"):
-                response = chat(messages, max_tokens=2000 if attempt == 0 else 3000)
+                # 诊断要出完整 JSON 报告，是链路里最长的输出：给 90s 上限，
+                # 但仍显式设置，避免落回全局默认值后无法按场景调
+                response = chat(
+                    messages,
+                    max_tokens=2000 if attempt == 0 else 3000,
+                    timeout=settings.LLM_TIMEOUT_LONG_SECONDS,
+                )
             content = response.content
             if response.finish_reason == "length":
                 raise ValueError("模型输出被截断（finish_reason=length）")

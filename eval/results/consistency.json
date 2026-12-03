@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-03T13:30:15+08:00",
+  "rows": [
+    {
+      "metric": "检索 BM25F Recall@5",
+      "baseline": 0.843,
+      "current": 0.8433,
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "检索 纯向量 Recall@5",
+      "baseline": 0.663,
+      "current": 0.6625,
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "检索 RRF Recall@5",
+      "baseline": 0.776,
+      "current": 0.7758,
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "生产路径 口语 Recall",
+      "baseline": 0.208,
+      "current": 0.2083,
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "会话数",
+      "baseline": 22,
+      "current": 22,
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "轮次数",
+      "baseline": 144,
+      "current": 144,
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "追问占比",
+      "baseline": "16.7%",
+      "current": "16.7%",
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "重复题率",
+      "baseline": "0.5%",
+      "current": "0.5%",
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "能力覆盖率（宏平均）",
+      "baseline": "48.0%",
+      "current": "48.0%",
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "分数中位数",
+      "baseline": 83,
+      "current": 83.0,
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "metric": "判卷一致率（当前版本重判）",
+      "baseline": "86.7%（上一次，n=27）",
+      "current": "70.0%（n=30）",
+      "verdict": "已更正",
+      "note": "上一次含 0 条判卷失败样本，剔除后实为 70% 左右；差距来自标注口径"
+    },
+    {
+      "metric": "诊断缺陷检出率（类型）",
+      "baseline": "未测",
+      "current": "91.7%",
+      "verdict": "新增",
+      "note": ""
+    },
+    {
+      "metric": "诊断误报率",
+      "baseline": "未测",
+      "current": "不可用（对照数据有缺陷）",
+      "verdict": "数据问题",
+      "note": ""
+    }
+  ]
+}

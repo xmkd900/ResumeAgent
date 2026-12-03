@@ -36,6 +36,14 @@ class Settings(BaseSettings):
     LLM_MOCK: bool = False  # 无 key 时自动使用启发式诊断
     LLM_TIMEOUT_SECONDS: int = 60
 
+    # 按场景的超时。全局 60s 对"短输出"场景太宽：实测 growth_suggest 单次成功
+    # 平均 21s、最慢 98.7s（叠加内部重试），把成长页拖到不可用。
+    # 短输出的调用应当更快失败、走降级，而不是让用户干等。
+    LLM_TIMEOUT_SHORT_SECONDS: int = 20    # 补法、改写、选题这类 ≤400 token 的输出
+    LLM_TIMEOUT_JUDGE_SECONDS: int = 45    # 判卷：输出稍长，但仍不该等到 60s
+    LLM_TIMEOUT_DIRECTOR_SECONDS: int = 45  # 面试官决策
+    LLM_TIMEOUT_LONG_SECONDS: int = 90     # 诊断报告、claim 批量抽取这类长 JSON 输出
+
     # 调用观测：每次模型调用落一条 llm_call_log，按 token 估算成本
     LLM_LOG_ENABLED: bool = True
     # 单价（元 / 1K token），按所用模型填；报表与熔断都用这个口径

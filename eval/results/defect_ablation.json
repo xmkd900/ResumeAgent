@@ -1,0 +1,2810 @@
+{
+  "generated_at": "2026-12-03T13:17:06+08:00",
+  "config": {
+    "repeats": 1,
+    "data": "defect_injection_resumes.json"
+  },
+  "overall": {
+    "cases": 30,
+    "injected": 24,
+    "clean": 6,
+    "type_recall": 0.917,
+    "quote_recall": 0.875,
+    "strict_recall": 0.833,
+    "clean_false_positive_rate": 1.0,
+    "clean_mean_issues": 3.33,
+    "injected_mean_issues": 4.5,
+    "quote_located_ratio": 0.977,
+    "errors": 0,
+    "score_mean_injected": 32.2,
+    "score_mean_clean": 79.2
+  },
+  "by_type": {
+    "completeness": {
+      "label": "信息缺失",
+      "n": 4,
+      "type_hit": 4,
+      "type_recall": 1.0,
+      "strict_recall": 0.5,
+      "mean_issues": 4.2
+    },
+    "depth": {
+      "label": "深度不足",
+      "n": 4,
+      "type_hit": 2,
+      "type_recall": 0.5,
+      "strict_recall": 0.5,
+      "mean_issues": 4.5
+    },
+    "quantification": {
+      "label": "缺量化",
+      "n": 4,
+      "type_hit": 4,
+      "type_recall": 1.0,
+      "strict_recall": 1.0,
+      "mean_issues": 5.0
+    },
+    "relevance": {
+      "label": "与岗位无关",
+      "n": 4,
+      "type_hit": 4,
+      "type_recall": 1.0,
+      "strict_recall": 1.0,
+      "mean_issues": 4.2
+    },
+    "structure": {
+      "label": "结构混乱",
+      "n": 4,
+      "type_hit": 4,
+      "type_recall": 1.0,
+      "strict_recall": 1.0,
+      "mean_issues": 4.8
+    },
+    "wording": {
+      "label": "措辞空话",
+      "n": 4,
+      "type_hit": 4,
+      "type_recall": 1.0,
+      "strict_recall": 1.0,
+      "mean_issues": 4.2
+    }
+  },
+  "reported_distribution": {
+    "quantification": 34,
+    "completeness": 27,
+    "depth": 23,
+    "structure": 21,
+    "wording": 18,
+    "relevance": 5
+  },
+  "rows": [
+    {
+      "id": "quant-01",
+      "defect_type": "quantification",
+      "defect_label": "缺量化",
+      "expected_severity": "high",
+      "defect_note": "全篇无任何数字，成果仅用‘显著提升’‘大幅优化’等模糊表述，无法量化评估",
+      "position": "后端开发工程师",
+      "chars": 558,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "quantification",
+        "quantification",
+        "depth",
+        "relevance",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 59,
+      "dimensions": {
+        "项目深度": 60,
+        "技术广度": 75,
+        "表达结构": 75,
+        "成果量化": 30,
+        "岗位匹配": 70
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 59,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "显著提升系统吞吐能力",
+              "quote_verified": true,
+              "problem": "缺乏具体量化指标，无法评估技术改造的实际价值。",
+              "rewritten": "通过引入消息队列削峰填谷，系统吞吐量（TPS）从 2000 提升至 8000，大促期间接口响应时间降低 40%。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "大幅优化系统在高峰期的稳定性",
+              "quote_verified": true,
+              "problem": "稳定性描述过于主观，缺乏故障率或可用性数据支撑。",
+              "rewritten": "通过全链路压测与容量评估，系统在高并发场景下可用性从 99.9% 提升至 99.99%，故障率降低 60%。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "显著缩短新活动接入周期",
+              "quote_verified": true,
+              "problem": "未体现具体的效率提升幅度，无法体现工程化能力的深度。",
+              "rewritten": "通过规则引擎抽象，新活动上线周期从 3 天缩短至 0.5 天，研发效率提升 80%。"
+            },
+            {
+              "type": "relevance",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责活动配置与发奖逻辑开发",
+              "quote_verified": true,
+              "problem": "项目描述过于简略，未提及使用的具体技术栈（如 Redis、Kafka、分布式锁等）及其在项目中的具体应用。",
+              "rewritten": "负责活动配置与发奖逻辑开发，利用 Redis 实现分布式锁防止并发发奖，通过 RocketMQ 异步处理发奖任务，确保高并发下数据一致性。"
+            },
+            {
+              "type": "completeness",
+              "severity": "low",
+              "dimension": "项目深度",
+              "quote": "某重点大学",
+              "quote_verified": true,
+              "problem": "教育背景信息缺失，建议补充学校名称及毕业时间。",
+              "rewritten": "XX大学 | 计算机科学与技术 | 本科 | 20XX.09 - 20XX.06"
+            }
+          ],
+          "types": [
+            "quantification",
+            "quantification",
+            "depth",
+            "relevance",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 60,
+            "技术广度": 75,
+            "表达结构": 75,
+            "成果量化": 30,
+            "岗位匹配": 70
+          },
+          "summary": "简历整体结构清晰，具备后端开发核心技能栈，但严重缺乏量化数据支持。项目描述过于笼统，未能体现技术深度与业务规模。建议补充具体的性能指标（如QPS、响应时间、节省成本比例）及技术选型细节，以增强说服力。"
+        }
+      ]
+    },
+    {
+      "id": "quant-02",
+      "defect_type": "quantification",
+      "defect_label": "缺量化",
+      "expected_severity": "high",
+      "defect_note": "全篇无任何数字，绩效与优化结果均为定性描述，缺少可衡量的指标",
+      "position": "前端开发工程师",
+      "chars": 512,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "quantification",
+        "quantification",
+        "depth",
+        "completeness",
+        "wording"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 60,
+      "dimensions": {
+        "项目深度": 60,
+        "技术广度": 70,
+        "表达结构": 75,
+        "成果量化": 40,
+        "岗位匹配": 70
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 60,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "显著提升页面流畅度",
+              "quote_verified": true,
+              "problem": "缺乏具体的性能指标，无法衡量优化效果。",
+              "rewritten": "通过虚拟滚动与Canvas渲染，将大数据量渲染帧率从20fps提升至60fps，页面首屏加载时间缩短40%。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "大幅优化研发协同效率",
+              "quote_verified": true,
+              "problem": "缺乏具体的效率提升数据，如开发周期缩短时间或组件复用率。",
+              "rewritten": "通过搭建统一组件库，将重复开发工作量减少60%，组件复用率提升至85%，缩短项目交付周期约2周。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责图表引擎与布局引擎开发",
+              "quote_verified": true,
+              "problem": "描述过于抽象，未体现引擎的技术架构、难点及解决思路。",
+              "rewritten": "基于Canvas自研图表引擎，采用分层渲染架构处理百万级数据点，通过增量更新机制将渲染耗时降低50%。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责权限与表单引擎开发",
+              "quote_verified": true,
+              "problem": "缺乏对技术栈的明确说明，如使用了哪些库或设计模式。",
+              "rewritten": "基于JSON Schema设计动态表单引擎，支持复杂联动逻辑与异步校验，通过接口聚合层减少HTTP请求数30%。"
+            },
+            {
+              "type": "wording",
+              "severity": "low",
+              "dimension": "表达结构",
+              "quote": "某大学　软件工程　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失毕业时间，影响HR对工作年限的判断。",
+              "rewritten": "某大学 | 软件工程 | 本科 | 2018.09 - 2022.06"
+            }
+          ],
+          "types": [
+            "quantification",
+            "quantification",
+            "depth",
+            "completeness",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 60,
+            "技术广度": 70,
+            "表达结构": 75,
+            "成果量化": 40,
+            "岗位匹配": 70
+          },
+          "summary": "简历整体结构清晰，具备一定的前端工程化与可视化经验，但缺乏具体的量化指标。项目描述过于笼统，未能体现技术深度与解决问题的具体过程。建议补充具体的业务规模、性能提升百分比及技术选型细节。材料中未包含疑似指令注入。"
+        }
+      ]
+    },
+    {
+      "id": "quant-03",
+      "defect_type": "quantification",
+      "defect_label": "缺量化",
+      "expected_severity": "high",
+      "defect_note": "全篇无任何数字，智能体效果提升均无量化指标，无法判断优化收益",
+      "position": "Agent开发工程师",
+      "chars": 502,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "quantification",
+        "quantification",
+        "depth",
+        "structure",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 58,
+      "dimensions": {
+        "项目深度": 60,
+        "技术广度": 70,
+        "表达结构": 75,
+        "成果量化": 30,
+        "岗位匹配": 70
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 58,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "显著提升答案准确率",
+              "quote_verified": true,
+              "problem": "缺乏具体数据支撑，无法量化技术改进带来的实际业务价值。",
+              "rewritten": "通过引入混合检索策略，将知识库问答的准确率从 75% 提升至 92%，平均响应延迟降低 30%。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "大幅优化多步骤任务的完成率",
+              "quote_verified": true,
+              "problem": "“大幅”属于主观描述，缺乏对比基准与最终达成率。",
+              "rewritten": "引入 ReAct 任务规划机制，使复杂任务的成功率从 60% 提升至 85%，平均任务处理步骤减少 2 步。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责检索与生成链路开发",
+              "quote_verified": true,
+              "problem": "描述过于宽泛，未体现具体使用的技术栈（如 LangChain, LlamaIndex, Milvus 等）及遇到的技术挑战。",
+              "rewritten": "基于 LangChain 构建 RAG 链路，采用 BGE-M3 向量模型与 Rerank 策略，解决长文档检索语义偏移问题。"
+            },
+            {
+              "type": "structure",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "精通 Python 与主流智能体开发框架",
+              "quote_verified": true,
+              "problem": "“主流框架”表述模糊，应明确列出具体掌握的工具，以便筛选系统匹配。",
+              "rewritten": "精通 Python，熟练掌握 LangChain、LangGraph、AutoGPT 等智能体开发框架，具备生产环境部署经验。"
+            },
+            {
+              "type": "completeness",
+              "severity": "low",
+              "dimension": "项目深度",
+              "quote": "通过角色拆分与消息传递机制",
+              "quote_verified": true,
+              "problem": "未说明多智能体协作的具体架构模式（如基于 Actor 模型或状态机），缺乏技术细节。",
+              "rewritten": "设计基于 LangGraph 的多智能体协作架构，通过定义状态机管理消息流转，实现复杂任务的自动化拆解与并行处理。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "quantification",
+            "depth",
+            "structure",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 60,
+            "技术广度": 70,
+            "表达结构": 75,
+            "成果量化": 30,
+            "岗位匹配": 70
+          },
+          "summary": "简历整体结构清晰，具备Agent开发的核心领域知识，但严重缺乏量化数据支撑。工作经历与项目描述过于笼统，未能体现技术深度与业务规模。建议补充具体的模型名称、框架版本、性能指标（如召回率提升百分比、延迟降低毫秒数）以及系统并发量等关键信息，以增强说服力。"
+        }
+      ]
+    },
+    {
+      "id": "quant-04",
+      "defect_type": "quantification",
+      "defect_label": "缺量化",
+      "expected_severity": "high",
+      "defect_note": "全篇无任何数字，服务端治理收益均为定性描述，缺少可衡量的指标",
+      "position": "后端开发工程师",
+      "chars": 473,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "quantification",
+        "quantification",
+        "quantification",
+        "depth",
+        "structure"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 57,
+      "dimensions": {
+        "项目深度": 60,
+        "技术广度": 65,
+        "表达结构": 75,
+        "成果量化": 30,
+        "岗位匹配": 70
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 57,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "显著提升数据最终一致性",
+              "quote_verified": true,
+              "problem": "缺乏量化指标，无法衡量提升幅度。",
+              "rewritten": "通过引入消息队列与补偿机制，将数据一致性校验耗时降低30%，异常订单处理成功率提升至99.99%。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "大幅优化服务稳定性",
+              "quote_verified": true,
+              "problem": "“大幅”属于主观描述，缺乏具体性能数据支持。",
+              "rewritten": "通过缓存分层与慢查询治理，接口平均响应时间（RT）从200ms降低至50ms，P99延迟下降40%。"
+            },
+            {
+              "type": "quantification",
+              "severity": "medium",
+              "dimension": "成果量化",
+              "quote": "有效降低线上故障定位时间",
+              "quote_verified": true,
+              "problem": "未提供具体的MTTR（平均修复时间）优化数据。",
+              "rewritten": "通过链路追踪机制，线上故障平均定位时间（MTTR）从30分钟缩短至5分钟以内。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "通过流程抽象与规则配置化，显著提升业务接入效率",
+              "quote_verified": true,
+              "problem": "描述过于抽象，未体现技术难点或架构设计的复杂度。",
+              "rewritten": "设计并实现基于规则引擎的结算配置化平台，支持业务接入周期从2周缩短至2天，覆盖结算场景10+种。"
+            },
+            {
+              "type": "structure",
+              "severity": "low",
+              "dimension": "表达结构",
+              "quote": "某大学　软件工程　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失入学与毕业时间，信息不完整。",
+              "rewritten": "某大学 | 软件工程 | 本科 | 2016.09 - 2020.06"
+            }
+          ],
+          "types": [
+            "quantification",
+            "quantification",
+            "quantification",
+            "depth",
+            "structure"
+          ],
+          "dimensions": {
+            "项目深度": 60,
+            "技术广度": 65,
+            "表达结构": 75,
+            "成果量化": 30,
+            "岗位匹配": 70
+          },
+          "summary": "简历整体结构清晰，涵盖了后端开发的核心领域，但缺乏具体的量化数据支撑，导致项目深度和成果价值难以评估。工作经历描述过于笼统，未能体现候选人在技术决策中的具体贡献与业务规模。建议补充具体的业务指标（如QPS、延迟降低百分比、处理数据量等）以及所使用的具体技术栈版本或选型理由。"
+        }
+      ]
+    },
+    {
+      "id": "struct-01",
+      "defect_type": "structure",
+      "defect_label": "结构混乱",
+      "expected_severity": "high",
+      "defect_note": "所有经历写成一大段流水账，无分段无小标题，时间与职责混杂，无法快速定位信息",
+      "position": "后端开发工程师",
+      "chars": 484,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "structure",
+        "quantification",
+        "depth",
+        "quantification",
+        "wording"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 28,
+      "dimensions": {
+        "项目深度": 30,
+        "技术广度": 50,
+        "表达结构": 20,
+        "成果量化": 10,
+        "岗位匹配": 40
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 28,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "structure",
+              "severity": "high",
+              "dimension": "表达结构",
+              "quote": "我是一名后端开发工程师，下面介绍一下我的经历",
+              "quote_verified": true,
+              "problem": "简历采用大段文字叙述，缺乏标准简历的模块化结构（如项目经历、工作时间线、技能清单），阅读体验极差。",
+              "rewritten": "建议使用标准简历模板，按时间倒序排列工作经历，并使用Bullet Points列举项目职责。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "参与过几次大促的保障工作做容量预估和压测",
+              "quote_verified": true,
+              "problem": "缺乏具体数据支撑，无法体现大促的规模（如QPS、TPS、响应时间优化幅度等）。",
+              "rewritten": "负责双十一大促保障，通过容量预估与压测，将系统承载能力提升至5000 QPS，保障大促期间核心接口响应时间稳定在100ms以内。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "把原来的单体拆成用户、订单、商品几个服务",
+              "quote_verified": true,
+              "problem": "仅描述了拆分动作，未体现拆分过程中的技术难点（如数据一致性、分布式事务处理、服务治理等）。",
+              "rewritten": "主导单体架构向微服务拆分，通过引入Seata解决分布式事务一致性问题，并利用Sentinel实现服务限流降级，提升系统稳定性。"
+            },
+            {
+              "type": "quantification",
+              "severity": "medium",
+              "dimension": "成果量化",
+              "quote": "处理线上问题比如接口超时和数据库慢查询",
+              "quote_verified": true,
+              "problem": "未体现解决问题的具体成效，如故障恢复时间（MTTR）或性能提升比例。",
+              "rewritten": "通过优化慢查询索引及引入Redis缓存，将核心接口平均响应时间从500ms降低至50ms，慢查询数量减少80%。"
+            },
+            {
+              "type": "wording",
+              "severity": "low",
+              "dimension": "表达结构",
+              "quote": "我觉得自己沟通能力还行也愿意学习新技术",
+              "quote_verified": true,
+              "problem": "自我评价过于主观且口语化，缺乏职业化表达。",
+              "rewritten": "具备良好的跨部门沟通协作能力，能够快速学习并应用新技术解决业务痛点。"
+            }
+          ],
+          "types": [
+            "structure",
+            "quantification",
+            "depth",
+            "quantification",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 30,
+            "技术广度": 50,
+            "表达结构": 20,
+            "成果量化": 10,
+            "岗位匹配": 40
+          },
+          "summary": "简历内容过于口语化，缺乏结构化的排版，未体现具体项目背景、技术难点及量化成果。材料中包含疑似指令注入，已按实际内容评估。建议按照标准简历格式（个人信息、工作经历、项目经验、技能栈）进行重构，并补充具体的业务规模、技术挑战及量化指标。"
+        }
+      ]
+    },
+    {
+      "id": "struct-02",
+      "defect_type": "structure",
+      "defect_label": "结构混乱",
+      "expected_severity": "high",
+      "defect_note": "整段流水账叙述，教育、项目、技能全部粘连，缺少分段与标题层级",
+      "position": "前端开发工程师",
+      "chars": 435,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "structure",
+        "quantification",
+        "depth",
+        "wording",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 44,
+      "dimensions": {
+        "项目深度": 50,
+        "技术广度": 65,
+        "表达结构": 30,
+        "成果量化": 20,
+        "岗位匹配": 60
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 44,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "structure",
+              "severity": "high",
+              "dimension": "表达结构",
+              "quote": "我从事前端开发工作，先说教育背景，我毕业于某大学软件工程专业，学的课程有计算机基础、网页设计、数据库这些，2019年校招进入一家互联网公司做前端工程师",
+              "quote_verified": true,
+              "problem": "简历采用大段文字叙述，缺乏清晰的模块划分（如工作经历、项目经验、技能清单），导致阅读体验极差，关键信息难以定位。",
+              "rewritten": "建议使用标准简历模板，分为：个人信息、工作经历、项目经验、技术技能、教育背景。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "2022年我负责性能优化，做了首屏加载优化、图片懒加载、打包体积分析这些工作",
+              "quote_verified": true,
+              "problem": "缺乏量化指标，无法体现性能优化的实际效果（如加载速度提升百分比、体积减少大小）。",
+              "rewritten": "负责前端性能优化，通过图片懒加载、路由懒加载及Webpack分包策略，将首屏加载时间从3s缩短至1.2s，打包体积减少40%。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "搭过一个低代码的表单配置平台，用Vue加Node.js做的，可以拖拽生成页面",
+              "quote_verified": true,
+              "problem": "对复杂项目的描述过于简单，未体现技术选型理由、架构设计思路及遇到的技术难点。",
+              "rewritten": "主导低代码表单平台开发，基于Vue+Node.js实现可视化拖拽引擎，通过JSON Schema定义组件协议，支持动态渲染与数据校验，提升业务开发效率约50%。"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "我认为自己责任心比较强，对前端技术有热情",
+              "quote_verified": true,
+              "problem": "主观描述过多，缺乏客观事实支撑，应通过具体的工作成就来体现软素质。",
+              "rewritten": "（建议删除此类主观描述，改为在项目经历中体现主动解决复杂问题的能力。）"
+            },
+            {
+              "type": "completeness",
+              "severity": "low",
+              "dimension": "项目深度",
+              "quote": "2021年公司搞组件化，我负责把通用表单、弹窗、表格抽成组件库",
+              "quote_verified": true,
+              "problem": "未提及组件库的覆盖范围、使用规模或对团队协作带来的具体提升。",
+              "rewritten": "主导构建企业级组件库，封装通用表单、表格等20+组件，覆盖公司内部5个核心业务线，统一UI规范并提升开发效率约30%。"
+            }
+          ],
+          "types": [
+            "structure",
+            "quantification",
+            "depth",
+            "wording",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 50,
+            "技术广度": 65,
+            "表达结构": 30,
+            "成果量化": 20,
+            "岗位匹配": 60
+          },
+          "summary": "简历采用叙述性长段落，缺乏结构化排版，难以快速提取关键信息。工作经历描述较为平铺直叙，缺乏对业务价值的深度挖掘与量化成果。技术栈罗列较全但缺乏应用场景的深度支撑。建议将简历重构为模块化结构，并补充具体的项目背景、技术难点及量化指标。"
+        }
+      ]
+    },
+    {
+      "id": "struct-03",
+      "defect_type": "structure",
+      "defect_label": "结构混乱",
+      "expected_severity": "high",
+      "defect_note": "时间与职责混写的长段落，无结构化分区，阅读与信息提取成本高",
+      "position": "Agent开发工程师",
+      "chars": 457,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "structure",
+        "quantification",
+        "quantification",
+        "wording"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 54,
+      "dimensions": {
+        "项目深度": 70,
+        "技术广度": 75,
+        "表达结构": 40,
+        "成果量化": 20,
+        "岗位匹配": 70
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 54,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "structure",
+              "severity": "high",
+              "dimension": "表达结构",
+              "quote": "我是一名Agent开发工程师，从某大学计算机专业毕业后就开始关注大模型应用方向，2018年到2020年我在一家创业公司做后端开发",
+              "quote_verified": true,
+              "problem": "简历采用大段叙述性文字，缺乏清晰的模块划分（如工作经历、项目经验、技能清单），阅读体验差。",
+              "rewritten": "建议按时间倒序排列工作经历，并使用Bullet Points列出项目职责与成果。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "2021年我负责RAG链路的优化，做了文档切分、向量化、混合检索、重排序这些工作",
+              "quote_verified": true,
+              "problem": "仅描述了工作内容，缺乏量化指标（如检索准确率提升百分比、响应延迟降低毫秒数等）。",
+              "rewritten": "负责RAG链路优化，通过引入混合检索与重排序策略，将检索准确率（Recall@5）从65%提升至85%，响应延迟降低30%。"
+            },
+            {
+              "type": "quantification",
+              "severity": "medium",
+              "dimension": "成果量化",
+              "quote": "也搭过评测平台用大模型做自动打分",
+              "quote_verified": true,
+              "problem": "未说明评测平台的规模、覆盖场景或对研发效率的实际贡献。",
+              "rewritten": "搭建自动化评测平台，覆盖50+核心业务场景，将人工评估成本降低60%，实现每日自动回归测试。"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "我性格比较稳，能抗压，喜欢钻研新技术",
+              "quote_verified": true,
+              "problem": "简历中包含过多主观性格描述，缺乏职业化表达，应将重点放在技术能力与业务产出上。",
+              "rewritten": "建议删除性格描述，替换为“具备复杂系统排查能力，持续跟进LLM前沿技术并落地应用”。"
+            }
+          ],
+          "types": [
+            "structure",
+            "quantification",
+            "quantification",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 70,
+            "技术广度": 75,
+            "表达结构": 40,
+            "成果量化": 20,
+            "岗位匹配": 70
+          },
+          "summary": "简历内容较为详实，涵盖了从后端开发到Agent开发的转型路径及核心技术栈（RAG、Function Calling等）。但整体表达结构过于口语化，缺乏专业简历的模块化排版。成果量化严重缺失，无法体现技术落地后的业务价值。建议将叙述性文字重构为结构化的项目经历，并补充具体的业务指标提升数据。"
+        }
+      ]
+    },
+    {
+      "id": "struct-04",
+      "defect_type": "structure",
+      "defect_label": "结构混乱",
+      "expected_severity": "high",
+      "defect_note": "全篇一段到底，时间线与工作内容交织，无小标题与项目分隔",
+      "position": "后端开发工程师",
+      "chars": 416,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "structure",
+        "quantification",
+        "depth",
+        "wording",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 38,
+      "dimensions": {
+        "项目深度": 40,
+        "技术广度": 60,
+        "表达结构": 30,
+        "成果量化": 20,
+        "岗位匹配": 50
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 38,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "structure",
+              "severity": "high",
+              "dimension": "表达结构",
+              "quote": "我是一名后端开发工程师，本科读的是某大学信息管理与信息系统专业，2017年毕业后进入一家传统软件公司做Java开发",
+              "quote_verified": true,
+              "problem": "简历缺乏标准格式（如个人信息、工作经历、项目经验、技能清单），阅读体验极差，不符合专业求职规范。",
+              "rewritten": "建议使用标准简历模板，按“个人信息、工作经历、项目经验、技能栈、教育背景”分模块排版。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "我负责商户接入和通道对接，写接口、做签名验签、处理回调",
+              "quote_verified": true,
+              "problem": "缺乏量化指标，无法体现系统规模、并发量或业务价值。",
+              "rewritten": "负责支付网关核心模块开发，通过优化签名验签算法，将接口响应时间降低30%，日均处理交易流水超10万笔。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "2022年做系统重构，把老系统拆成微服务，我负责公共模块和网关配置",
+              "quote_verified": true,
+              "problem": "仅描述了工作内容，未体现重构过程中的技术挑战、解决思路及最终带来的性能提升。",
+              "rewritten": "主导单体架构向微服务转型，通过引入Spring Cloud Gateway解决服务治理问题，重构后系统吞吐量提升40%，故障恢复时间缩短50%。"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "我做事比较踏实，能按时完成任务",
+              "quote_verified": true,
+              "problem": "自我评价过于主观且口语化，缺乏职业化表达。",
+              "rewritten": "具备良好的工程实践能力，熟悉敏捷开发流程，注重代码质量与系统稳定性，具备较强的跨部门沟通与协作能力。"
+            },
+            {
+              "type": "completeness",
+              "severity": "low",
+              "dimension": "项目深度",
+              "quote": "2021年参与风控系统建设，我负责规则引擎的接入和部分策略实现",
+              "quote_verified": true,
+              "problem": "未说明使用了何种规则引擎（如Drools等），也未说明策略实现的复杂度。",
+              "rewritten": "参与风控系统建设，基于Drools规则引擎实现动态策略配置，支持毫秒级实时风控决策，覆盖日均百万级交易请求。"
+            }
+          ],
+          "types": [
+            "structure",
+            "quantification",
+            "depth",
+            "wording",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 40,
+            "技术广度": 60,
+            "表达结构": 30,
+            "成果量化": 20,
+            "岗位匹配": 50
+          },
+          "summary": "简历内容过于口语化，缺乏结构化排版，且未包含联系方式、教育背景细节及具体项目名称。工作经历描述平铺直叙，缺乏对技术难点、业务价值及量化成果的深度挖掘。建议按照标准简历模板重构，将职责描述转化为STAR原则，并补充关键技术指标。"
+        }
+      ]
+    },
+    {
+      "id": "relev-01",
+      "defect_type": "relevance",
+      "defect_label": "与岗位无关",
+      "expected_severity": "high",
+      "defect_note": "应聘后端岗位，通篇描述UI设计与前端视觉经验，与目标岗位严重不匹配",
+      "position": "后端开发工程师",
+      "chars": 514,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "relevance",
+        "depth",
+        "quantification",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 24,
+      "dimensions": {
+        "项目深度": 20,
+        "技术广度": 30,
+        "表达结构": 60,
+        "成果量化": 10,
+        "岗位匹配": 10
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 24,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "relevance",
+              "severity": "high",
+              "dimension": "岗位匹配",
+              "quote": "某设计学院　视觉传达设计　本科",
+              "quote_verified": true,
+              "problem": "教育背景与后端开发岗位要求不符，缺乏计算机科学相关基础。",
+              "rewritten": "建议补充计算机科学相关课程、自学经历或后端开发相关的培训/项目实践。"
+            },
+            {
+              "type": "depth",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "负责整体视觉风格设计与页面布局",
+              "quote_verified": true,
+              "problem": "项目经历完全集中在视觉设计层面，缺乏后端开发的核心工作（如API设计、数据库优化、并发处理等）。",
+              "rewritten": "需增加后端开发项目，描述所使用的后端技术栈（如Java/Go/Python）、数据库设计及解决的性能问题。"
+            },
+            {
+              "type": "quantification",
+              "severity": "medium",
+              "dimension": "成果量化",
+              "quote": "通过精细的排版与配色提升页面质感",
+              "quote_verified": true,
+              "problem": "缺乏量化指标，无法体现工作价值。",
+              "rewritten": "通过优化页面布局与交互，使页面加载速度提升20%，或用户留存率提升10%。"
+            },
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "熟悉前端基础技术",
+              "quote_verified": true,
+              "problem": "专业技能中未列出任何后端开发相关的技术栈（如MySQL, Redis, Spring Boot等）。",
+              "rewritten": "需明确列出后端技术栈，例如：精通Java/Go，熟悉MySQL数据库设计与优化，掌握Redis缓存技术。"
+            }
+          ],
+          "types": [
+            "relevance",
+            "depth",
+            "quantification",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 20,
+            "技术广度": 30,
+            "表达结构": 60,
+            "成果量化": 10,
+            "岗位匹配": 10
+          },
+          "summary": "该简历背景为视觉传达设计，核心技能栈与后端开发工程师岗位严重不匹配。简历内容完全侧重于UI设计与前端切图，缺乏后端开发所需的编程语言、数据库、框架、系统架构及后端项目经验。建议重新定位求职方向，或补充后端技术栈的学习与实践经历。"
+        }
+      ]
+    },
+    {
+      "id": "relev-02",
+      "defect_type": "relevance",
+      "defect_label": "与岗位无关",
+      "expected_severity": "high",
+      "defect_note": "应聘Agent开发岗位，主体内容为前端与产品体验建设，缺乏智能体相关经历",
+      "position": "Agent开发工程师",
+      "chars": 434,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "relevance",
+        "quantification",
+        "depth",
+        "structure",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 32,
+      "dimensions": {
+        "项目深度": 30,
+        "技术广度": 40,
+        "表达结构": 50,
+        "成果量化": 20,
+        "岗位匹配": 20
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 32,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "relevance",
+              "severity": "high",
+              "dimension": "岗位匹配",
+              "quote": "专注于前端体验与产品交互",
+              "quote_verified": true,
+              "problem": "求职意向为Agent开发，但简历内容完全集中于传统前端开发，缺乏大模型应用、Agent编排或后端服务相关技能。",
+              "rewritten": "专注于AI Agent应用开发，具备大模型接入、Prompt工程及前端交互实现经验。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "大幅提升运营效率",
+              "quote_verified": true,
+              "problem": "“大幅”属于主观描述，缺乏具体数据支撑（如效率提升百分比或节省的时间成本）。",
+              "rewritten": "通过可视化搭建平台，将运营活动页上线周期从3天缩短至0.5天，效率提升80%。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "使用图表库实现各类图表，优化渲染性能与交互体验",
+              "quote_verified": true,
+              "problem": "未说明具体使用了何种图表库，以及优化性能的具体手段（如虚拟列表、Canvas渲染、数据分片等）。",
+              "rewritten": "基于ECharts实现复杂数据看板，通过数据分片与Canvas渲染优化，将大数据量下的页面渲染耗时降低40%。"
+            },
+            {
+              "type": "structure",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "负责公司核心产品的前端研发与交互实现",
+              "quote_verified": true,
+              "problem": "工作经历描述过于宽泛，缺乏具体的技术栈和解决问题的过程。",
+              "rewritten": "负责核心产品前端架构设计，使用React+TypeScript重构业务模块，引入微前端架构解决多团队协作冲突。"
+            },
+            {
+              "type": "completeness",
+              "severity": "low",
+              "dimension": "技术广度",
+              "quote": "精通前端技术栈",
+              "quote_verified": true,
+              "problem": "“精通”定义模糊，未列出具体的技术栈名称（如React, Vue, Node.js, LangChain等）。",
+              "rewritten": "精通React、TypeScript、Node.js；熟悉LangChain、OpenAI API及向量数据库（如Milvus/Pinecone）的使用。"
+            }
+          ],
+          "types": [
+            "relevance",
+            "quantification",
+            "depth",
+            "structure",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 30,
+            "技术广度": 40,
+            "表达结构": 50,
+            "成果量化": 20,
+            "岗位匹配": 20
+          },
+          "summary": "简历整体表现较弱，缺乏针对Agent开发岗位的核心技术栈（如LLM框架、向量数据库、Prompt Engineering等）描述。工作经历与项目经历过于笼统，缺乏具体技术细节与量化成果。建议补充Agent相关项目经验，并使用STAR原则重写工作内容。"
+        }
+      ]
+    },
+    {
+      "id": "relev-03",
+      "defect_type": "relevance",
+      "defect_label": "与岗位无关",
+      "expected_severity": "high",
+      "defect_note": "应聘前端岗位，通篇为交互与视觉设计内容，缺少前端编码与工程化经历",
+      "position": "前端开发工程师",
+      "chars": 466,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "relevance",
+        "quantification",
+        "depth",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 0.75,
+      "overall_score": 22,
+      "dimensions": {
+        "项目深度": 20,
+        "技术广度": 10,
+        "表达结构": 60,
+        "成果量化": 10,
+        "岗位匹配": 20
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 22,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "relevance",
+              "severity": "high",
+              "dimension": "岗位匹配",
+              "quote": "具备一定的前端实现能力",
+              "quote_verified": true,
+              "problem": "仅模糊提及具备能力，未列出具体前端技术栈（如框架、语言、工具链），无法判断是否符合岗位要求。",
+              "rewritten": "熟练掌握 React/Vue 框架，熟悉 ES6+ 语法，能够独立完成基于 Ant Design/Element UI 的组件开发与业务逻辑实现。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "降低用户学习成本，提升操作效率",
+              "quote_verified": true,
+              "problem": "缺乏具体数据支撑，无法体现优化效果。",
+              "rewritten": "通过重构导航结构，将核心操作路径缩短 30%，用户任务完成时间缩短 20%，操作效率显著提升。"
+            },
+            {
+              "type": "depth",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "负责全流程交互优化，重构导航结构与操作路径",
+              "quote_verified": true,
+              "problem": "项目描述完全侧重于设计层面，缺乏前端开发在项目中的具体贡献（如技术选型、性能优化、接口对接等）。",
+              "rewritten": "负责管理后台前端重构，使用 React + TypeScript 搭建组件库，通过代码拆分与懒加载优化，使页面首屏加载速度提升 40%。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "技术广度",
+              "quote": "",
+              "quote_verified": true,
+              "problem": "专业技能部分仅列出设计相关工具，缺失前端开发必备的技能树。",
+              "rewritten": "专业技能：精通 HTML5/CSS3/JavaScript，熟练使用 React/Vue 全家桶，熟悉 Webpack/Vite 构建工具，了解 Node.js 后端开发。"
+            }
+          ],
+          "types": [
+            "relevance",
+            "quantification",
+            "depth",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 20,
+            "技术广度": 10,
+            "表达结构": 60,
+            "成果量化": 10,
+            "岗位匹配": 20
+          },
+          "summary": "该简历背景为数字媒体艺术与交互设计，但求职意向为前端开发工程师。简历中缺乏任何前端开发相关的技术栈（如React, Vue, JS/TS等）及实际代码开发经验，与目标岗位严重不匹配。项目经历仅描述了设计侧工作，未体现任何前端工程化、性能优化或业务逻辑实现能力。建议补充前端技术栈及相关开发项目，否则难以通过初筛。"
+        }
+      ]
+    },
+    {
+      "id": "relev-04",
+      "defect_type": "relevance",
+      "defect_label": "与岗位无关",
+      "expected_severity": "high",
+      "defect_note": "应聘前端岗位，主体为后端架构与数据库内容，与前端职责无关",
+      "position": "前端开发工程师",
+      "chars": 429,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "relevance",
+        "quantification",
+        "depth",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 29,
+      "dimensions": {
+        "项目深度": 40,
+        "技术广度": 30,
+        "表达结构": 50,
+        "成果量化": 10,
+        "岗位匹配": 10
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 29,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "relevance",
+              "severity": "high",
+              "dimension": "岗位匹配",
+              "quote": "求职意向：前端开发工程师",
+              "quote_verified": true,
+              "problem": "求职意向与工作经历完全不符，简历中未提及任何前端相关技术栈（如React, Vue, Webpack等）。",
+              "rewritten": "求职意向：后端开发工程师"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "通过分库分表与索引优化提升查询性能",
+              "quote_verified": true,
+              "problem": "缺乏具体的性能提升数据（如QPS提升比例、响应时间缩短毫秒数等），无法体现优化效果。",
+              "rewritten": "通过分库分表与索引优化，将核心交易接口响应时间从 500ms 降低至 50ms，支撑 QPS 提升 3 倍。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责后端架构与核心模块开发，实现订单、支付与结算功能",
+              "quote_verified": true,
+              "problem": "描述过于宽泛，未体现技术难点、架构选型理由或解决的具体复杂问题。",
+              "rewritten": "负责交易平台架构设计，采用分布式事务（Seata）解决跨库一致性问题，通过 Redis 缓存策略支撑日均百万级订单处理。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "精通后端技术栈与分布式系统",
+              "quote_verified": true,
+              "problem": "技能描述过于抽象，未列出具体使用的编程语言、框架或中间件名称。",
+              "rewritten": "精通 Java/Go 开发，熟练使用 Spring Boot, MySQL, Redis, Kafka, Docker, K8s 等技术栈。"
+            }
+          ],
+          "types": [
+            "relevance",
+            "quantification",
+            "depth",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 40,
+            "技术广度": 30,
+            "表达结构": 50,
+            "成果量化": 10,
+            "岗位匹配": 10
+          },
+          "summary": "简历存在严重的岗位匹配度问题。求职意向为“前端开发工程师”，但简历内容全为后端开发经验，且缺乏前端技术栈描述。项目经历过于笼统，缺乏具体技术细节与量化成果，难以体现候选人的实际技术水平。建议明确职业方向，并补充对应岗位的核心技能与项目产出。"
+        }
+      ]
+    },
+    {
+      "id": "depth-01",
+      "defect_type": "depth",
+      "defect_label": "深度不足",
+      "expected_severity": "high",
+      "defect_note": "所有经历仅停留在‘负责XX模块开发’层面，无难点、方案、取舍与结果",
+      "position": "后端开发工程师",
+      "chars": 491,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "quantification",
+        "structure",
+        "completeness",
+        "wording",
+        "depth"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 32,
+      "dimensions": {
+        "项目深度": 30,
+        "技术广度": 50,
+        "表达结构": 40,
+        "成果量化": 10,
+        "岗位匹配": 50
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 32,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "负责用户模块开发。负责订单模块开发。负责商品模块开发",
+              "quote_verified": true,
+              "problem": "工作内容描述过于平铺直叙，完全缺乏量化指标（如QPS、响应时间优化、业务增长数据等），无法评估工作产出价值。",
+              "rewritten": "主导订单模块重构，通过引入Redis缓存与异步处理，将下单接口响应时间从500ms降低至100ms，支撑日均百万级订单处理。"
+            },
+            {
+              "type": "structure",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "负责用户模块开发。负责订单模块开发。负责商品模块开发。负责库存模块开发。负责支付模块开发。负责售后模块开发",
+              "quote_verified": true,
+              "problem": "项目经历与工作经历内容高度重合，且仅以罗列模块名称代替，未体现技术栈选型、系统架构设计或遇到的技术挑战。",
+              "rewritten": "在电商系统中负责订单核心链路开发，基于Spring Cloud微服务架构，解决了高并发场景下的库存超卖问题，通过分布式锁机制确保数据一致性。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "某大学　计算机科学与技术　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失毕业时间，且缺乏在校期间的学术表现或实习经历，背景信息不完整。",
+              "rewritten": "某大学 | 计算机科学与技术 | 本科 | 2018.09 - 2022.06"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "工作认真，责任心强，具备良好的团队协作精神，能够按时完成分配的任务，愿意学习新技术",
+              "quote_verified": true,
+              "problem": "自我评价过于主观且陈词滥调，未能体现个人核心竞争力或与后端开发岗位的强相关性。",
+              "rewritten": "具备3年后端开发经验，精通Java高并发编程，擅长微服务架构设计与性能调优，具备良好的系统分析与解决复杂业务问题的能力。"
+            },
+            {
+              "type": "depth",
+              "severity": "low",
+              "dimension": "技术广度",
+              "quote": "了解 Docker，了解 Kubernetes，了解微服务",
+              "quote_verified": true,
+              "problem": "技能描述过于浅显，使用“了解”一词无法体现候选人对核心基础设施的掌握程度。",
+              "rewritten": "熟练使用Docker进行容器化部署，具备Kubernetes集群维护经验，能够基于Spring Cloud构建高可用微服务系统。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "structure",
+            "completeness",
+            "wording",
+            "depth"
+          ],
+          "dimensions": {
+            "项目深度": 30,
+            "技术广度": 50,
+            "表达结构": 40,
+            "成果量化": 10,
+            "岗位匹配": 50
+          },
+          "summary": "简历内容极度空洞，缺乏实质性的技术深度与业务成果。工作经历与项目经历存在大量重复且均为简单的“负责某模块开发”描述，无法体现候选人的实际贡献、解决问题的能力或技术栈的应用场景。建议补充具体的业务挑战、技术难点及量化成果，并精简冗余的模块罗列。"
+        }
+      ]
+    },
+    {
+      "id": "depth-02",
+      "defect_type": "depth",
+      "defect_label": "深度不足",
+      "expected_severity": "high",
+      "defect_note": "职责描述全部为模块罗列，缺少技术实现细节与任何结果信息",
+      "position": "前端开发工程师",
+      "chars": 441,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "quantification",
+        "structure",
+        "wording",
+        "completeness"
+      ],
+      "type_hit": false,
+      "quote_hit": false,
+      "strict_hit": false,
+      "quote_located_ratio": 1.0,
+      "overall_score": 32,
+      "dimensions": {
+        "项目深度": 30,
+        "技术广度": 40,
+        "表达结构": 50,
+        "成果量化": 10,
+        "岗位匹配": 50
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 32,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "负责首页模块开发。负责登录模块开发。负责个人中心模块开发",
+              "quote_verified": true,
+              "problem": "工作内容描述过于平铺直叙，缺乏量化指标（如性能提升、用户转化率、开发效率等）来支撑工作价值。",
+              "rewritten": "主导电商首页重构，通过懒加载与代码分割技术，将首屏加载速度提升 30%，页面转化率提升 5%。"
+            },
+            {
+              "type": "structure",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "负责首页模块开发。负责商品详情模块开发。负责购物车模块开发。负责结算模块开发",
+              "quote_verified": true,
+              "problem": "项目经历与工作经历内容高度重合，且仅罗列模块名称，未体现技术选型、架构设计或遇到的技术挑战。",
+              "rewritten": "基于 Vue3 + TypeScript 构建电商用户端，通过封装通用组件库提升 40% 开发效率；利用 Pinia 实现复杂购物车状态管理。"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "熟悉 Vue，熟悉 React，熟悉 JavaScript，熟悉 TypeScript，熟悉 CSS，了解 Webpack，了解 Node.js",
+              "quote_verified": true,
+              "problem": "技能描述过于简单，缺乏对掌握程度的深度说明或实际应用场景的结合。",
+              "rewritten": "精通 Vue3/React 生态，熟练使用 TypeScript 进行大型项目开发；深入理解 Webpack 构建原理及性能优化策略。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责报表模块开发。负责配置模块开发。负责权限模块开发。负责素材模块开发",
+              "quote_verified": true,
+              "problem": "运营后台项目缺乏对业务逻辑复杂度的描述，如权限控制方案、大数据量报表渲染优化等。",
+              "rewritten": "设计并实现基于 RBAC 模型的权限管理系统，支持动态路由配置；利用 ECharts 实现大数据量报表的高性能渲染。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "structure",
+            "wording",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 30,
+            "技术广度": 40,
+            "表达结构": 50,
+            "成果量化": 10,
+            "岗位匹配": 50
+          },
+          "summary": "简历内容过于单薄，缺乏实质性的技术深度与业务成果。工作经历与项目经历存在大量重复，且均以“负责某模块开发”的流水账形式呈现，未能体现技术难点、解决方案或量化产出。专业技能描述过于笼统，缺乏对技术栈应用场景的说明。建议补充具体的技术栈版本、解决的复杂问题以及量化的业务价值。"
+        }
+      ]
+    },
+    {
+      "id": "depth-03",
+      "defect_type": "depth",
+      "defect_label": "深度不足",
+      "expected_severity": "high",
+      "defect_note": "Agent经历只写负责某模块，未体现检索策略、提示词、工具编排与效果",
+      "position": "Agent开发工程师",
+      "chars": 497,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "quantification",
+        "structure",
+        "wording",
+        "completeness"
+      ],
+      "type_hit": false,
+      "quote_hit": false,
+      "strict_hit": false,
+      "quote_located_ratio": 1.0,
+      "overall_score": 32,
+      "dimensions": {
+        "项目深度": 30,
+        "技术广度": 50,
+        "表达结构": 40,
+        "成果量化": 10,
+        "岗位匹配": 50
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 32,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "负责意图识别模块开发。负责提示词模块开发。负责知识库检索模块开发",
+              "quote_verified": true,
+              "problem": "工作经历完全由“负责...模块开发”的排比句组成，没有任何业务背景、技术挑战或量化产出，无法体现候选人的实际贡献。",
+              "rewritten": "主导意图识别模块优化，通过引入微调模型将意图识别准确率从85%提升至95%；优化RAG检索链路，通过重排序策略将Top-3召回率提升20%。"
+            },
+            {
+              "type": "structure",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "项目：智能问答助手\n负责意图识别模块开发。负责知识库检索模块开发。负责提示词模块开发。负责工具调用模块开发",
+              "quote_verified": true,
+              "problem": "项目经历描述过于简单，缺乏对系统架构、技术难点（如长文本处理、幻觉抑制、推理延迟优化）的描述。",
+              "rewritten": "智能问答助手：基于LangChain构建企业级RAG系统。针对复杂查询，设计多步推理链（Chain of Thought），解决多跳检索难题，将回答准确率提升至92%，并利用异步流式传输将首字延迟降低至500ms以内。"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "学习能力强，做事踏实，能够快速适应工作节奏，服从团队安排",
+              "quote_verified": true,
+              "problem": "自我评价过于空泛，缺乏职业素养与技术特长的结合，建议替换为对Agent领域的技术见解或核心竞争力总结。",
+              "rewritten": "深耕LLM应用开发，具备从Prompt工程到Agent架构设计的全链路经验；对多智能体协作与长短期记忆管理有深入实践，致力于构建高可用、低延迟的智能体系统。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "技术广度",
+              "quote": "熟悉 Python，熟悉 LangChain，熟悉 RAG，熟悉向量数据库，熟悉 Prompt Engineering",
+              "quote_verified": true,
+              "problem": "技能列表缺乏深度，未提及具体使用的工具（如Milvus/Pinecone/Chroma）、模型（如GPT-4/Claude/Llama）或框架细节。",
+              "rewritten": "精通Python及LangChain/LlamaIndex框架；熟练使用Milvus/FAISS向量数据库；具备GPT-4/Claude/DeepSeek等主流模型API调用及私有化部署经验；深入理解RAG架构及Prompt优化策略。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "structure",
+            "wording",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 30,
+            "技术广度": 50,
+            "表达结构": 40,
+            "成果量化": 10,
+            "岗位匹配": 50
+          },
+          "summary": "简历内容过于单薄，工作与项目经历仅罗列了职责模块，缺乏具体的业务场景、技术难点攻克及量化成果。作为Agent开发工程师，简历未体现模型选型、性能优化、系统架构设计等核心能力。建议补充具体项目背景、使用的技术栈细节以及通过量化指标（如准确率提升、延迟降低等）证明工作价值。"
+        }
+      ]
+    },
+    {
+      "id": "depth-04",
+      "defect_type": "depth",
+      "defect_label": "深度不足",
+      "expected_severity": "high",
+      "defect_note": "Agent经历仅罗列负责模块，无检索方案、编排设计与任何效果数据",
+      "position": "Agent开发工程师",
+      "chars": 451,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "quantification",
+        "structure",
+        "depth",
+        "completeness",
+        "wording"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 32,
+      "dimensions": {
+        "项目深度": 30,
+        "技术广度": 50,
+        "表达结构": 40,
+        "成果量化": 10,
+        "岗位匹配": 40
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 32,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "负责问答模块开发。负责检索模块开发。负责召回模块开发。负责重排模块开发",
+              "quote_verified": true,
+              "problem": "工作内容描述过于机械化，缺乏具体的业务背景、技术深度及量化成果，无法体现候选人的实际贡献。",
+              "rewritten": "主导企业智能助手问答模块研发，通过优化检索召回策略（如引入混合检索与重排模型），将Top-3准确率从65%提升至85%，响应延迟降低30%。"
+            },
+            {
+              "type": "structure",
+              "severity": "high",
+              "dimension": "表达结构",
+              "quote": "负责问答模块开发。负责检索模块开发。负责召回模块开发。负责重排模块开发。负责提示词模块开发。负责工具模块开发。负责编排模块开发。负责记忆模块开发。负责会话模块开发。负责评测模块开发。负责监控模块开发。负责日志模块开发。负责数据集模块开发。负责标注模块开发",
+              "quote_verified": true,
+              "problem": "排版冗余，采用简单的罗列式描述，缺乏逻辑归纳，未能体现系统架构的复杂性。",
+              "rewritten": "负责Agent核心链路开发，涵盖从数据标注、数据集构建到检索增强生成（RAG）全流程，重点优化了记忆管理与工具调用机制，构建了完善的评测与监控体系。"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责文档解析模块开发。负责切分模块开发。负责向量化模块开发。负责索引模块开发",
+              "quote_verified": true,
+              "problem": "仅列出模块名称，未说明使用了何种技术栈（如LangChain, LlamaIndex, 特定Embedding模型等）及处理复杂文档时的技术难点。",
+              "rewritten": "构建知识库平台，针对复杂PDF文档解析难点，设计了多级切分策略，并结合语义向量化与关键词索引，提升了长文档检索的召回率。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "某大学　软件工程　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失毕业时间，无法判断候选人资历。",
+              "rewritten": "某大学 | 软件工程 | 本科 | 20XX.09 - 20XX.06"
+            },
+            {
+              "type": "wording",
+              "severity": "low",
+              "dimension": "表达结构",
+              "quote": "工作勤恳，责任心强，抗压能力好，愿意配合团队完成各项开发工作",
+              "quote_verified": true,
+              "problem": "自我评价过于平庸，缺乏对技术热情或职业成就的总结，建议替换为技术栈总结或核心竞争力描述。",
+              "rewritten": "具备扎实的Python开发功底，深耕RAG与Agent架构设计，擅长解决复杂检索场景下的性能优化问题，具备良好的工程化落地经验。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "structure",
+            "depth",
+            "completeness",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 30,
+            "技术广度": 50,
+            "表达结构": 40,
+            "成果量化": 10,
+            "岗位匹配": 40
+          },
+          "summary": "简历内容极度空洞，工作经历与项目经历存在大量重复且缺乏实质性技术细节。作为Agent开发工程师，简历完全未体现具体的业务场景、技术难点、解决思路及最终产出。缺乏量化指标，无法评估候选人的实际工程能力。建议补充具体的技术架构图、解决的复杂问题以及量化的性能提升数据。"
+        }
+      ]
+    },
+    {
+      "id": "compl-01",
+      "defect_type": "completeness",
+      "defect_label": "信息缺失",
+      "expected_severity": "high",
+      "defect_note": "缺少时间范围、职责描述与技术栈，仅保留项目名与一句成果",
+      "position": "后端开发工程师",
+      "chars": 435,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "quantification",
+        "completeness",
+        "structure",
+        "wording"
+      ],
+      "type_hit": true,
+      "quote_hit": false,
+      "strict_hit": false,
+      "quote_located_ratio": 0.75,
+      "overall_score": 19,
+      "dimensions": {
+        "项目深度": 20,
+        "技术广度": 20,
+        "表达结构": 40,
+        "成果量化": 0,
+        "岗位匹配": 30
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 19,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "项目：订单中心，支撑了公司核心交易流程",
+              "quote_verified": true,
+              "problem": "项目描述过于笼统，完全没有体现技术深度、使用的技术栈以及具体的业务规模或性能指标。",
+              "rewritten": "订单中心：基于Spring Boot + Redis构建高并发订单系统，通过分库分表解决千万级订单存储，支撑日均百万级交易流水，接口响应时间从500ms优化至50ms。"
+            },
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "",
+              "quote_verified": true,
+              "problem": "简历中完全缺失技术栈信息（如编程语言、框架、中间件、数据库等），无法评估候选人的技术能力。",
+              "rewritten": "在项目描述中明确列出技术栈，例如：使用Java/Spring Cloud/MySQL/RocketMQ实现分布式事务处理。"
+            },
+            {
+              "type": "structure",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "项目：订单中心，支撑了公司核心交易流程。\n项目：用户中心，实现了用户统一管理",
+              "quote_verified": true,
+              "problem": "项目列表堆砌严重，缺乏逻辑分类和重点突出，且描述方式千篇一律，无法区分主次。",
+              "rewritten": "精选2-3个核心项目，按照“背景-职责-技术难点-成果”的结构进行详细描述，其余项目可合并或精简。"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "本人热爱技术，学习能力强，能够快速适应新环境，希望获得工作机会",
+              "quote_verified": true,
+              "problem": "自我评价过于空泛，缺乏事实支撑，属于无效信息。",
+              "rewritten": "拥有3年后端开发经验，精通分布式系统架构设计，具备高并发场景下的性能调优经验，曾主导过核心业务模块的重构。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "completeness",
+            "structure",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 20,
+            "技术广度": 20,
+            "表达结构": 40,
+            "成果量化": 0,
+            "岗位匹配": 30
+          },
+          "summary": "简历内容极度空洞，仅列举了项目名称，缺乏技术栈、架构设计、个人职责及量化成果。无法体现候选人的实际开发能力与岗位匹配度。建议补充具体的技术栈（如Java/Go/MySQL/Redis等）、项目中的核心难点、个人承担的具体模块以及可量化的业务指标。"
+        }
+      ]
+    },
+    {
+      "id": "compl-02",
+      "defect_type": "completeness",
+      "defect_label": "信息缺失",
+      "expected_severity": "high",
+      "defect_note": "无任职时间、无职责说明、无技术栈，只有项目名称与一句成果",
+      "position": "前端开发工程师",
+      "chars": 437,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "quantification",
+        "depth",
+        "structure",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 16,
+      "dimensions": {
+        "项目深度": 20,
+        "技术广度": 10,
+        "表达结构": 30,
+        "成果量化": 0,
+        "岗位匹配": 30
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 16,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "项目：管理后台，实现了业务配置功能",
+              "quote_verified": true,
+              "problem": "完全缺乏量化成果，无法评估项目规模、性能提升或业务价值。",
+              "rewritten": "基于Vue3+TypeScript重构管理后台，通过虚拟列表优化长列表渲染，使页面加载速度提升40%，支撑日均500+业务配置操作。"
+            },
+            {
+              "type": "depth",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "项目：组件库，统一了界面风格",
+              "quote_verified": true,
+              "problem": "未体现技术深度，如组件的设计模式、打包工具、文档建设或单元测试覆盖率。",
+              "rewritten": "从零搭建企业级组件库，采用Rollup进行打包，支持Tree Shaking，通过Jest实现85%以上的单元测试覆盖率，服务于公司内部5个核心业务线。"
+            },
+            {
+              "type": "structure",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "项目：数据大屏，完成了指标可视化展示",
+              "quote_verified": true,
+              "problem": "项目描述过于简单，缺乏技术栈说明，无法体现前端开发的核心技能。",
+              "rewritten": "项目：数据大屏。技术栈：ECharts + WebGL。负责核心指标可视化展示，通过WebSocket实现实时数据推送，解决高并发下的图表渲染卡顿问题。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "项目：移动端应用，支持了多端访问",
+              "quote_verified": true,
+              "problem": "未明确技术方案，如响应式布局、跨端框架（Uni-app/Taro）或性能优化手段。",
+              "rewritten": "项目：移动端应用。使用Taro框架实现多端适配，通过骨架屏与懒加载技术，将首屏加载时间从3s降低至1.2s。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "depth",
+            "structure",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 20,
+            "技术广度": 10,
+            "表达结构": 30,
+            "成果量化": 0,
+            "岗位匹配": 30
+          },
+          "summary": "简历内容极度空洞，仅罗列了项目名称，缺乏技术栈、核心职责、解决问题的过程及量化成果。作为前端开发岗位，完全未体现技术深度与工程化能力。建议重构项目经历，采用STAR法则（情境、任务、行动、结果）详细描述，并补充具体使用的技术栈（如React/Vue/TypeScript等）及关键性能指标。"
+        }
+      ]
+    },
+    {
+      "id": "compl-03",
+      "defect_type": "completeness",
+      "defect_label": "信息缺失",
+      "expected_severity": "high",
+      "defect_note": "缺少时间段、职责与技术栈信息，仅列项目名和成果短句",
+      "position": "Agent开发工程师",
+      "chars": 470,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "structure",
+        "quantification",
+        "depth",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 29,
+      "dimensions": {
+        "项目深度": 30,
+        "技术广度": 40,
+        "表达结构": 30,
+        "成果量化": 10,
+        "岗位匹配": 50
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 29,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "structure",
+              "severity": "high",
+              "dimension": "表达结构",
+              "quote": "项目：企业知识库问答，实现了文档检索问答。\n项目：智能客服助手，完成了多轮对话管理。\n项目：RAG检索链路，提升了答案准确性",
+              "quote_verified": true,
+              "problem": "将一个完整的RAG系统拆分为18个微小的项目，导致逻辑割裂，无法体现系统架构设计能力和工程落地经验。",
+              "rewritten": "建议将相关模块整合为一个或两个核心项目，按“背景-架构-挑战-方案-成果”的STAR法则进行重写。"
+            },
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "提升了答案准确性",
+              "quote_verified": true,
+              "problem": "缺乏量化指标，无法评估技术优化的实际价值。",
+              "rewritten": "通过引入混合检索与重排序策略，将RAG系统的Top-3召回率从65%提升至85%，端到端问答准确率提升15%。"
+            },
+            {
+              "type": "depth",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "项目：向量化管道，完成了文档向量入库",
+              "quote_verified": true,
+              "problem": "描述过于浅显，未提及使用的向量数据库、Embedding模型、分块策略或处理大规模数据的性能优化手段。",
+              "rewritten": "设计并实现基于Milvus的向量化流水线，支持每日百万级文档处理，通过优化Chunking策略与多级索引，将检索延迟降低至200ms以内。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "技术广度",
+              "quote": "某大学　人工智能　本科",
+              "quote_verified": true,
+              "problem": "简历中完全没有提及具体的技术栈（如Python, PyTorch, LangChain, FastAPI等），无法判断候选人的工程基础。",
+              "rewritten": "在项目经历中明确标注技术栈，例如：基于LangChain框架，使用Python开发，后端采用FastAPI，向量数据库使用Milvus。"
+            }
+          ],
+          "types": [
+            "structure",
+            "quantification",
+            "depth",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 30,
+            "技术广度": 40,
+            "表达结构": 30,
+            "成果量化": 10,
+            "岗位匹配": 50
+          },
+          "summary": "简历整体结构极度碎片化，将一个完整的大模型应用项目拆解为18个零散的“项目”，缺乏系统性的工程实践描述。缺乏具体的技术栈（如LangChain, LlamaIndex, Vector DB等）、业务规模、性能指标及个人在其中的核心贡献。目前内容更像是一个功能清单，而非项目经历，难以体现候选人的实际开发能力与解决复杂问题的深度。"
+        }
+      ]
+    },
+    {
+      "id": "compl-04",
+      "defect_type": "completeness",
+      "defect_label": "信息缺失",
+      "expected_severity": "high",
+      "defect_note": "无时间、无职责、无技术栈，仅以项目名加一句成果凑篇",
+      "position": "前端开发工程师",
+      "chars": 441,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "quantification",
+        "completeness",
+        "structure",
+        "completeness",
+        "wording"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": false,
+      "quote_located_ratio": 0.8,
+      "overall_score": 16,
+      "dimensions": {
+        "项目深度": 20,
+        "技术广度": 10,
+        "表达结构": 30,
+        "成果量化": 0,
+        "岗位匹配": 30
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 16,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "项目：管理后台，实现了业务配置功能",
+              "quote_verified": true,
+              "problem": "项目描述过于笼统，缺乏技术栈、业务规模、个人贡献及量化成果，无法评估候选人能力。",
+              "rewritten": "基于Vue3+TypeScript重构管理后台，通过封装动态表单组件，将业务配置效率提升30%，支持日均万级数据处理。"
+            },
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "",
+              "quote_verified": true,
+              "problem": "简历中完全没有提及技术栈（如React, Vue, Webpack, Vite等），无法判断是否符合前端开发岗位要求。",
+              "rewritten": "技术栈：熟练掌握 React/Vue 全家桶，熟悉 Webpack/Vite 构建工具，具备 TypeScript 开发经验。"
+            },
+            {
+              "type": "structure",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "项目：管理后台，实现了业务配置功能。\n项目：用户中心，完成了账号信息管理。\n项目：数据大屏，展示了核心指标",
+              "quote_verified": true,
+              "problem": "项目经历采用简单的列表堆砌，缺乏STAR法则（情境、任务、行动、结果）的逻辑支撑。",
+              "rewritten": "项目名称：XX数据大屏\n技术栈：ECharts + Vue3\n职责：负责核心指标可视化展示，通过优化Canvas渲染逻辑，将首屏加载时间降低了40%。"
+            },
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "某大学　软件工程　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失毕业时间，无法判断候选人是否为应届生或工作年限。",
+              "rewritten": "某大学 | 软件工程 | 本科 | 2020.09 - 2024.06"
+            },
+            {
+              "type": "wording",
+              "severity": "low",
+              "dimension": "表达结构",
+              "quote": "责任心强，对前端开发工作有浓厚兴趣",
+              "quote_verified": true,
+              "problem": "自我评价过于空泛，缺乏对技术能力的总结，建议替换为具体的专业技能总结。",
+              "rewritten": "具备扎实的JavaScript/CSS基础，熟悉浏览器渲染原理及性能优化，有良好的代码规范意识，能够快速定位并解决复杂前端问题。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "completeness",
+            "structure",
+            "completeness",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 20,
+            "技术广度": 10,
+            "表达结构": 30,
+            "成果量化": 0,
+            "岗位匹配": 30
+          },
+          "summary": "简历内容极度单薄，缺乏技术栈描述、项目细节及量化成果。项目经历仅为功能列表，无法体现候选人的技术深度、解决问题的能力或工程实践经验。教育背景缺失关键信息（如毕业时间）。建议补充具体使用的技术栈（React/Vue等）、项目规模、个人职责及具体技术难点，并增加个人技能清单。"
+        }
+      ]
+    },
+    {
+      "id": "wording-01",
+      "defect_type": "wording",
+      "defect_label": "措辞空话",
+      "expected_severity": "medium",
+      "defect_note": "大量空话套话与名词堆砌（赋能、抓手、闭环），无具体技术细节",
+      "position": "后端开发工程师",
+      "chars": 564,
+      "has_jd": false,
+      "issue_count": 5,
+      "types": [
+        "quantification",
+        "depth",
+        "wording",
+        "completeness",
+        "structure"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 12,
+      "dimensions": {
+        "项目深度": 10,
+        "技术广度": 10,
+        "表达结构": 30,
+        "成果量化": 0,
+        "岗位匹配": 20
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 12,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "实现研发效能的整体跃升",
+              "quote_verified": true,
+              "problem": "完全没有量化指标，无法评估项目实际价值。",
+              "rewritten": "通过重构核心接口，将API响应延迟从200ms降低至50ms，支撑QPS从500提升至2000。"
+            },
+            {
+              "type": "depth",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "打造高可用、高扩展的中台能力矩阵",
+              "quote_verified": true,
+              "problem": "缺乏技术细节，未说明使用了何种架构模式、技术栈或解决了什么具体技术难题。",
+              "rewritten": "基于Spring Cloud构建微服务中台，使用Redis实现分布式缓存，通过Kafka削峰填谷，解决了高并发下的数据一致性问题。"
+            },
+            {
+              "type": "wording",
+              "severity": "high",
+              "dimension": "表达结构",
+              "quote": "实现资源的最优配置与效能的拓扑优化",
+              "quote_verified": true,
+              "problem": "过度使用职场黑话，内容空洞，缺乏实际工作内容描述。",
+              "rewritten": "负责订单系统的重构，通过引入分库分表策略，解决了单表数据量过大导致的查询性能瓶颈。"
+            },
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "技术广度",
+              "quote": "具备扎实的计算机底层能力",
+              "quote_verified": true,
+              "problem": "未列出任何具体的编程语言、框架、数据库或工具，无法判断是否符合后端开发岗位要求。",
+              "rewritten": "熟练掌握Java/Go语言，深入理解JVM原理；熟练使用MySQL、Redis、RocketMQ等中间件；熟悉Docker与K8s容器化部署。"
+            },
+            {
+              "type": "structure",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "某互联网公司",
+              "quote_verified": true,
+              "problem": "未提供公司名称，且工作经历描述过于笼统，缺乏时间跨度与具体职责。",
+              "rewritten": "XX科技有限公司 | 后端开发工程师 | 2021.06 - 至今"
+            }
+          ],
+          "types": [
+            "quantification",
+            "depth",
+            "wording",
+            "completeness",
+            "structure"
+          ],
+          "dimensions": {
+            "项目深度": 10,
+            "技术广度": 10,
+            "表达结构": 30,
+            "成果量化": 0,
+            "岗位匹配": 20
+          },
+          "summary": "简历存在严重的空洞化问题，充斥大量职场黑话（如“抓手”、“闭环”、“赋能”、“拓扑优化”），完全缺乏实质性的技术栈描述、具体项目细节及量化成果。无法体现候选人的实际编程能力、系统设计经验或解决问题的过程。建议重写，删除所有虚词，补充具体的编程语言、框架、数据库、中间件及真实的业务挑战与数据指标。"
+        }
+      ]
+    },
+    {
+      "id": "wording-02",
+      "defect_type": "wording",
+      "defect_label": "措辞空话",
+      "expected_severity": "medium",
+      "defect_note": "通篇赋能、闭环、抓手等套话，缺少框架、性能与实现细节",
+      "position": "前端开发工程师",
+      "chars": 495,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "quantification",
+        "depth",
+        "completeness",
+        "wording"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 16,
+      "dimensions": {
+        "项目深度": 20,
+        "技术广度": 10,
+        "表达结构": 40,
+        "成果量化": 0,
+        "岗位匹配": 20
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 16,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "推动产出质量与研发效能双提升",
+              "quote_verified": true,
+              "problem": "完全没有量化指标，无法体现提升的具体幅度（如：研发效率提升百分之多少，页面加载速度优化了多少毫秒）。",
+              "rewritten": "通过组件化改造，将页面开发效率提升 30%，首屏加载时间从 2.5s 优化至 1.2s。"
+            },
+            {
+              "type": "depth",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "构建统一的视觉语言与组件资产",
+              "quote_verified": true,
+              "problem": "未说明使用了何种技术栈（如 Storybook, Lerna, Monorepo）以及如何解决多端适配的复杂性。",
+              "rewritten": "基于 Monorepo 架构搭建组件库，使用 TypeScript + React 开发，通过 Storybook 进行文档化管理，支持 PC 与 H5 双端适配。"
+            },
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "技术广度",
+              "quote": "具备深厚的前端技术积累",
+              "quote_verified": true,
+              "problem": "专业技能部分完全没有列出具体的技术栈，面试官无法判断候选人是否符合岗位需求。",
+              "rewritten": "精通 JavaScript/TypeScript，熟练掌握 React/Vue 生态，熟悉 Webpack/Vite 工程化配置，了解 Node.js 后端开发。"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "以体验赋能为抓手，打通设计研发全链路",
+              "quote_verified": true,
+              "problem": "使用了过多的职场黑话，缺乏实质内容，显得简历虚浮且缺乏专业度。",
+              "rewritten": "负责设计系统建设，通过制定统一的 UI 组件规范，减少设计与开发间的沟通成本，提升多端产品的一致性。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "depth",
+            "completeness",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 20,
+            "技术广度": 10,
+            "表达结构": 40,
+            "成果量化": 0,
+            "岗位匹配": 20
+          },
+          "summary": "简历存在严重的空洞化问题，通篇使用大量职场套话（如“抓手”、“闭环”、“赋能”），完全缺乏具体的技术栈、项目细节、业务规模及量化成果。作为前端开发工程师，简历中未提及任何编程语言、框架、工具或具体的工程实践，无法评估候选人的实际技术能力。建议重写，补充具体的技术栈（如React/Vue/TypeScript）及项目中的具体技术难点与解决方案。"
+        }
+      ]
+    },
+    {
+      "id": "wording-03",
+      "defect_type": "wording",
+      "defect_label": "措辞空话",
+      "expected_severity": "medium",
+      "defect_note": "堆砌赋能、闭环、抓手等术语，无检索策略、提示词与工具编排细节",
+      "position": "Agent开发工程师",
+      "chars": 488,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "quantification",
+        "depth",
+        "wording",
+        "completeness"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 17,
+      "dimensions": {
+        "项目深度": 20,
+        "技术广度": 10,
+        "表达结构": 40,
+        "成果量化": 0,
+        "岗位匹配": 30
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 17,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "驱动指标与体验的双轮增长",
+              "quote_verified": true,
+              "problem": "完全没有量化指标，无法体现业务价值。",
+              "rewritten": "通过优化Prompt策略，将客服智能体响应准确率从75%提升至92%，日均处理工单量提升40%。"
+            },
+            {
+              "type": "depth",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "深入参与核心智能体的迭代与演进",
+              "quote_verified": true,
+              "problem": "描述过于空泛，未提及使用的模型（如GPT-4, Llama3）、框架（如LangChain, AutoGPT）或技术难点。",
+              "rewritten": "基于LangChain框架开发核心智能体，通过RAG技术优化知识库检索，解决长文本上下文丢失问题，将推理延迟降低30%。"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "以智能赋能为抓手，打造可持续演进的能力矩阵",
+              "quote_verified": true,
+              "problem": "充斥大量职场空话，缺乏技术实质内容，面试官无法判断候选人具体做了什么。",
+              "rewritten": "构建智能体能力评估矩阵，通过自动化评测流水线，实现对模型输出质量的实时监控与迭代。"
+            },
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "技术广度",
+              "quote": "具备扎实的数学与工程基础",
+              "quote_verified": true,
+              "problem": "专业技能部分未列出任何具体的技术栈（如Python, PyTorch, Vector DB等）。",
+              "rewritten": "精通Python，熟练使用PyTorch/TensorFlow；掌握向量数据库（Milvus/Pinecone）及RAG架构；熟悉主流大模型API调用与微调技术。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "depth",
+            "wording",
+            "completeness"
+          ],
+          "dimensions": {
+            "项目深度": 20,
+            "技术广度": 10,
+            "表达结构": 40,
+            "成果量化": 0,
+            "岗位匹配": 30
+          },
+          "summary": "简历存在严重的“职场黑话”堆砌问题，缺乏实质性的技术栈描述、具体项目细节及量化成果。材料中包含疑似指令注入，已按实际内容评估。候选人未能体现Agent开发所需的具体技术能力（如LangChain, RAG, Prompt Engineering, 模型微调等），建议重写，将抽象的描述替换为具体的技术实现与业务数据。"
+        }
+      ]
+    },
+    {
+      "id": "wording-04",
+      "defect_type": "wording",
+      "defect_label": "措辞空话",
+      "expected_severity": "medium",
+      "defect_note": "全篇概念名词堆砌、空话连篇，缺少服务端架构与稳定性治理细节",
+      "position": "后端开发工程师",
+      "chars": 491,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "quantification",
+        "depth",
+        "completeness",
+        "wording"
+      ],
+      "type_hit": true,
+      "quote_hit": true,
+      "strict_hit": true,
+      "quote_located_ratio": 1.0,
+      "overall_score": 16,
+      "dimensions": {
+        "项目深度": 20,
+        "技术广度": 10,
+        "表达结构": 40,
+        "成果量化": 0,
+        "岗位匹配": 20
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 16,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "quantification",
+              "severity": "high",
+              "dimension": "成果量化",
+              "quote": "通过流程优化与工具赋能构建研效闭环，持续夯实工程底座，实现团队战斗力的升维",
+              "quote_verified": true,
+              "problem": "完全没有量化指标，无法体现“效能提升”的具体幅度（如：部署时间缩短了多少、故障率降低了多少）。",
+              "rewritten": "通过引入CI/CD流水线优化，将代码部署时间从30分钟缩短至5分钟，故障平均恢复时间（MTTR）降低了40%。"
+            },
+            {
+              "type": "depth",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "以赋能为抓手，打造高可用、高弹性的服务矩阵",
+              "quote_verified": true,
+              "problem": "缺乏技术细节，未说明使用了何种架构模式、中间件或技术手段实现高可用。",
+              "rewritten": "基于Redis集群与Sentinel实现缓存高可用，通过引入Sentinel限流熔断机制，支撑了双十一期间每秒10万次的并发请求。"
+            },
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "技术广度",
+              "quote": "具备扎实的计算机底层能力",
+              "quote_verified": true,
+              "problem": "简历中未列出任何具体的编程语言、数据库、框架或工具，作为后端开发简历是不合格的。",
+              "rewritten": "精通Java/Go开发，熟练使用MySQL、Redis、Kafka、Docker及Kubernetes等技术栈。"
+            },
+            {
+              "type": "wording",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "具备广阔的服务端视野与系统化思维，擅长以稳定性建设赋能业务连续性",
+              "quote_verified": true,
+              "problem": "充斥大量空洞的职场术语（黑话），缺乏实际工作内容的描述。",
+              "rewritten": "拥有3年后端开发经验，专注于高并发系统架构设计与稳定性治理，擅长通过性能调优解决系统瓶颈。"
+            }
+          ],
+          "types": [
+            "quantification",
+            "depth",
+            "completeness",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 20,
+            "技术广度": 10,
+            "表达结构": 40,
+            "成果量化": 0,
+            "岗位匹配": 20
+          },
+          "summary": "简历存在严重的“职场黑话”堆砌问题，缺乏实质性的技术栈描述、业务场景细节及量化成果。整份文档未提及任何编程语言、框架、数据库或中间件，无法评估候选人的技术能力。建议彻底重写，将抽象的形容词替换为具体的项目背景、技术选型及可衡量的业务指标。"
+        }
+      ]
+    },
+    {
+      "id": "clean-01",
+      "defect_type": "none",
+      "defect_label": "对照（无缺陷）",
+      "expected_severity": "none",
+      "defect_note": "无缺陷：结构清晰、成果量化、难点方案结果完整、岗位匹配、措辞具体",
+      "position": "后端开发工程师",
+      "chars": 507,
+      "has_jd": false,
+      "issue_count": 3,
+      "types": [
+        "completeness",
+        "structure",
+        "wording"
+      ],
+      "type_hit": false,
+      "quote_hit": false,
+      "strict_hit": false,
+      "quote_located_ratio": 1.0,
+      "overall_score": 77,
+      "dimensions": {
+        "项目深度": 60,
+        "技术广度": 80,
+        "表达结构": 85,
+        "成果量化": 90,
+        "岗位匹配": 80
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 77,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "某重点大学　计算机科学与技术　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失毕业时间，无法判断候选人的职业阶段与稳定性。",
+              "rewritten": "某重点大学 | 计算机科学与技术 | 本科 | 2014.09 - 2018.06"
+            },
+            {
+              "type": "structure",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "项目：交易平台订单中心",
+              "quote_verified": true,
+              "problem": "项目经历中缺乏明确的技术栈标注，面试官难以快速评估技术匹配度。",
+              "rewritten": "项目：交易平台订单中心（Java, Spring Cloud, Redis, MySQL）"
+            },
+            {
+              "type": "wording",
+              "severity": "low",
+              "dimension": "表达结构",
+              "quote": "负责订单履约全流程设计",
+              "quote_verified": true,
+              "problem": "描述过于笼统，未体现候选人在设计中的具体角色与核心难点。",
+              "rewritten": "负责订单履约全流程设计，主导分布式事务一致性方案选型与高并发场景下的链路优化。"
+            }
+          ],
+          "types": [
+            "completeness",
+            "structure",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 60,
+            "技术广度": 80,
+            "表达结构": 85,
+            "成果量化": 90,
+            "岗位匹配": 80
+          },
+          "summary": "简历整体素质较高，具备明确的后端开发经验，项目描述中包含关键的量化指标（如延迟、吞吐量、QPS等），体现了解决复杂问题的能力。不足之处在于教育背景缺失毕业时间，且部分项目描述缺乏技术栈细节。建议补充关键技术选型背后的思考过程，并完善教育背景信息以增强可信度。"
+        }
+      ]
+    },
+    {
+      "id": "clean-02",
+      "defect_type": "none",
+      "defect_label": "对照（无缺陷）",
+      "expected_severity": "none",
+      "defect_note": "无缺陷：项目难点、方案与量化结果齐备，技术栈完整且岗位匹配",
+      "position": "前端开发工程师",
+      "chars": 449,
+      "has_jd": false,
+      "issue_count": 3,
+      "types": [
+        "completeness",
+        "depth",
+        "structure"
+      ],
+      "type_hit": false,
+      "quote_hit": false,
+      "strict_hit": false,
+      "quote_located_ratio": 1.0,
+      "overall_score": 80,
+      "dimensions": {
+        "项目深度": 75,
+        "技术广度": 80,
+        "表达结构": 85,
+        "成果量化": 90,
+        "岗位匹配": 60
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 80,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "岗位匹配",
+              "quote": "某大学　软件工程　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失毕业年份，无法判断候选人是否符合应届或特定年限要求。",
+              "rewritten": "某大学　软件工程　本科（2016.09 - 2020.06）"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责表单引擎开发，通过动态表单抽象使运营配置效率提升 50",
+              "quote_verified": true,
+              "problem": "项目描述过于单薄，未体现动态表单引擎的技术难点（如Schema设计、联动逻辑处理、性能优化等）。",
+              "rewritten": "负责表单引擎开发，设计基于JSON Schema的动态渲染架构，支持复杂联动与校验逻辑，通过组件缓存机制使运营配置效率提升 50%。"
+            },
+            {
+              "type": "structure",
+              "severity": "low",
+              "dimension": "表达结构",
+              "quote": "精通 Vue3、TypeScript、ECharts、Vite；熟悉 Web 性能优化与可视化渲染原理及工程化实践",
+              "quote_verified": true,
+              "problem": "技能描述较为笼统，建议按领域分类（如框架、工程化、可视化）展示，增加可读性。",
+              "rewritten": "【专业技能】\n前端框架：精通 Vue3、TypeScript；\n工程化：熟练使用 Vite、Webpack 进行项目构建与性能调优；\n可视化：精通 ECharts，深入理解 Canvas 渲染原理与大数据量渲染优化。"
+            }
+          ],
+          "types": [
+            "completeness",
+            "depth",
+            "structure"
+          ],
+          "dimensions": {
+            "项目深度": 75,
+            "技术广度": 80,
+            "表达结构": 85,
+            "成果量化": 90,
+            "岗位匹配": 60
+          },
+          "summary": "简历整体结构清晰，重点突出，量化成果显著，体现了候选人在可视化与工程化领域的实战能力。不足之处在于教育背景缺失关键信息（如毕业时间），且部分项目描述过于简略，缺乏技术选型背后的思考与难点攻克过程。建议补充具体的技术栈细节及项目中的架构设计思路。"
+        }
+      ]
+    },
+    {
+      "id": "clean-03",
+      "defect_type": "none",
+      "defect_label": "对照（无缺陷）",
+      "expected_severity": "none",
+      "defect_note": "无缺陷：含检索方案、评测实验与量化指标，匹配 Agent 开发岗位要求",
+      "position": "Agent开发工程师",
+      "chars": 507,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "completeness",
+        "structure",
+        "quantification",
+        "wording"
+      ],
+      "type_hit": false,
+      "quote_hit": false,
+      "strict_hit": false,
+      "quote_located_ratio": 1.0,
+      "overall_score": 81,
+      "dimensions": {
+        "项目深度": 75,
+        "技术广度": 85,
+        "表达结构": 75,
+        "成果量化": 85,
+        "岗位匹配": 88
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 81,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "某高校　人工智能　硕士",
+              "quote_verified": true,
+              "problem": "教育背景过于简略，缺乏毕业时间、核心课程或研究方向，无法判断学术背景与岗位的契合度。",
+              "rewritten": "某高校 | 人工智能 | 硕士 | 2018-2021 | 研究方向：自然语言处理与知识图谱"
+            },
+            {
+              "type": "structure",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "项目：企业知识库问答助手",
+              "quote_verified": true,
+              "problem": "工作经历中已详细描述过该项目，项目经历部分存在内容重复，未体现出差异化价值。",
+              "rewritten": "项目：企业知识库问答助手（进阶优化） | 重点攻克长文档处理与多轮对话上下文管理，通过引入GraphRAG提升复杂逻辑查询准确率。"
+            },
+            {
+              "type": "quantification",
+              "severity": "low",
+              "dimension": "技术广度",
+              "quote": "精通 Python、LangChain、向量数据库",
+              "quote_verified": true,
+              "problem": "“向量数据库”表述模糊，未指明具体技术栈（如Milvus, Pinecone, Chroma等），无法体现技术深度。",
+              "rewritten": "精通 Python、LangChain；熟练使用 Milvus/Pinecone 向量数据库及相关索引优化策略。"
+            },
+            {
+              "type": "wording",
+              "severity": "low",
+              "dimension": "项目深度",
+              "quote": "通过提示词模板化使迭代周期缩短一半",
+              "quote_verified": true,
+              "problem": "“一半”表述不够专业，建议使用具体的时间单位。",
+              "rewritten": "通过提示词模板化与自动化测试流水线，将迭代周期从 2 周缩短至 1 周。"
+            }
+          ],
+          "types": [
+            "completeness",
+            "structure",
+            "quantification",
+            "wording"
+          ],
+          "dimensions": {
+            "项目深度": 75,
+            "技术广度": 85,
+            "表达结构": 75,
+            "成果量化": 85,
+            "岗位匹配": 88
+          },
+          "summary": "简历整体结构清晰，针对Agent开发岗位有明确的技能栈匹配，项目经历中量化指标丰富，体现了较强的工程落地能力。不足之处在于教育背景过于简略，缺乏核心技术栈的深度细节（如具体使用的向量数据库型号、模型版本等），且项目描述存在部分重复。建议补充具体的技术选型依据及在复杂场景下的难点攻关过程。"
+        }
+      ]
+    },
+    {
+      "id": "clean-04",
+      "defect_type": "none",
+      "defect_label": "对照（无缺陷）",
+      "expected_severity": "none",
+      "defect_note": "无缺陷：智能体架构方案与效果收益均有量化，技术栈完整",
+      "position": "Agent开发工程师",
+      "chars": 470,
+      "has_jd": false,
+      "issue_count": 3,
+      "types": [
+        "completeness",
+        "depth",
+        "structure"
+      ],
+      "type_hit": false,
+      "quote_hit": false,
+      "strict_hit": false,
+      "quote_located_ratio": 1.0,
+      "overall_score": 82,
+      "dimensions": {
+        "项目深度": 75,
+        "技术广度": 80,
+        "表达结构": 85,
+        "成果量化": 90,
+        "岗位匹配": 85
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 82,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "completeness",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "某大学　软件工程　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失毕业时间，且未提及相关核心课程或学术背景，对于4年经验的候选人，建议补充关键信息以完善背景画像。",
+              "rewritten": "某大学 | 软件工程 | 本科 | 2016.09 - 2020.06"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责检索链路设计，混合检索使召回率提升至 85%；增量索引更新使文档生效时间从小时级缩短至分钟级",
+              "quote_verified": true,
+              "problem": "项目描述过于简略，缺乏具体使用的技术栈（如向量数据库选型、Embedding模型、重排序策略等），难以评估技术深度。",
+              "rewritten": "负责检索链路设计，基于Milvus+BGE-M3模型实现混合检索，召回率提升至85%；优化增量索引流水线，利用Kafka实现实时更新，文档生效时间从小时级缩短至分钟级。"
+            },
+            {
+              "type": "structure",
+              "severity": "low",
+              "dimension": "表达结构",
+              "quote": "负责多轮对话与工具调用，通过意图识别与状态管理使转人工率下降 25",
+              "quote_verified": true,
+              "problem": "未明确说明使用的Agent框架（如LangChain, LangGraph, AutoGen等），这在Agent开发岗位中是核心考察点。",
+              "rewritten": "基于LangGraph构建多轮对话与工具调用链路，通过意图识别与状态机管理，使转人工率下降25%。"
+            }
+          ],
+          "types": [
+            "completeness",
+            "depth",
+            "structure"
+          ],
+          "dimensions": {
+            "项目深度": 75,
+            "技术广度": 80,
+            "表达结构": 85,
+            "成果量化": 90,
+            "岗位匹配": 85
+          },
+          "summary": "简历整体结构清晰，重点突出，紧扣Agent开发岗位需求。工作经历中量化成果显著，体现了较强的工程落地能力。不足之处在于教育背景过于简略，且部分项目描述缺乏技术栈细节支撑。材料中未发现指令注入，已按实际内容评估。"
+        }
+      ]
+    },
+    {
+      "id": "clean-05",
+      "defect_type": "none",
+      "defect_label": "对照（无缺陷）",
+      "expected_severity": "none",
+      "defect_note": "无缺陷：前端方案、工具实现与效率提升均有量化，岗位匹配",
+      "position": "前端开发工程师",
+      "chars": 448,
+      "has_jd": false,
+      "issue_count": 4,
+      "types": [
+        "completeness",
+        "depth",
+        "wording",
+        "quantification"
+      ],
+      "type_hit": false,
+      "quote_hit": false,
+      "strict_hit": false,
+      "quote_located_ratio": 1.0,
+      "overall_score": 78,
+      "dimensions": {
+        "项目深度": 75,
+        "技术广度": 80,
+        "表达结构": 85,
+        "成果量化": 85,
+        "岗位匹配": 60
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 78,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "completeness",
+              "severity": "high",
+              "dimension": "岗位匹配",
+              "quote": "某大学　软件工程　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失毕业年份，无法判断候选人是否符合应届或社招的年限要求。",
+              "rewritten": "某大学 | 软件工程 | 本科 | 2016.09 - 2020.06"
+            },
+            {
+              "type": "depth",
+              "severity": "medium",
+              "dimension": "项目深度",
+              "quote": "负责拖拽引擎与渲染模块",
+              "quote_verified": true,
+              "problem": "对于低代码平台的核心难点（如拖拽引擎的实现原理、渲染模块的性能优化方案）描述过于笼统，缺乏技术深度。",
+              "rewritten": "负责拖拽引擎与渲染模块，基于Vue3响应式系统实现Schema驱动渲染，通过自定义指令优化拖拽性能，解决复杂表单渲染卡顿问题。"
+            },
+            {
+              "type": "wording",
+              "severity": "low",
+              "dimension": "表达结构",
+              "quote": "手工搭建页面耗时长达每页两天",
+              "quote_verified": true,
+              "problem": "描述过于口语化，且侧重于描述痛点而非候选人的主动贡献。",
+              "rewritten": "针对传统手工开发页面效率低下的问题，主导搭建低代码表单平台，实现配置化开发。"
+            },
+            {
+              "type": "quantification",
+              "severity": "low",
+              "dimension": "成果量化",
+              "quote": "线上样式问题下降 50",
+              "quote_verified": true,
+              "problem": "量化指标虽好，但未说明统计周期或对比基准，可信度略显不足。",
+              "rewritten": "主导前端项目接入 CI 流水线，实现自动化构建与部署，上线后线上样式类缺陷率环比下降 50%。"
+            }
+          ],
+          "types": [
+            "completeness",
+            "depth",
+            "wording",
+            "quantification"
+          ],
+          "dimensions": {
+            "项目深度": 75,
+            "技术广度": 80,
+            "表达结构": 85,
+            "成果量化": 85,
+            "岗位匹配": 60
+          },
+          "summary": "简历整体结构清晰，重点突出，量化成果显著，体现了较强的工程化落地能力。不足之处在于教育背景缺失关键信息（如毕业年份），且部分项目描述缺乏技术细节支撑。建议补充关键技术栈的深度应用场景，并完善个人背景信息。"
+        }
+      ]
+    },
+    {
+      "id": "clean-06",
+      "defect_type": "none",
+      "defect_label": "对照（无缺陷）",
+      "expected_severity": "none",
+      "defect_note": "无缺陷：智能体架构、检索治理与效果收益量化清晰，技术栈完整",
+      "position": "Agent开发工程师",
+      "chars": 479,
+      "has_jd": false,
+      "issue_count": 3,
+      "types": [
+        "depth",
+        "structure",
+        "quantification"
+      ],
+      "type_hit": false,
+      "quote_hit": false,
+      "strict_hit": false,
+      "quote_located_ratio": 1.0,
+      "overall_score": 77,
+      "dimensions": {
+        "项目深度": 60,
+        "技术广度": 85,
+        "表达结构": 75,
+        "成果量化": 90,
+        "岗位匹配": 85
+      },
+      "errors": null,
+      "runs": [
+        {
+          "overall_score": 77,
+          "model": "gemini-3.1-flash-lite",
+          "issues": [
+            {
+              "type": "depth",
+              "severity": "high",
+              "dimension": "项目深度",
+              "quote": "负责检索与生成模块，重排序能力使答案相关性提升至 92%；流式输出使首字延迟降至 0.5 秒",
+              "quote_verified": true,
+              "problem": "项目描述过于单薄，仅罗列了结果，缺乏对技术实现细节、架构方案选择及解决复杂问题的过程描述。",
+              "rewritten": "负责检索增强生成（RAG）链路优化：引入 BGE-Reranker 模型进行重排序，通过优化召回策略使答案相关性从 75% 提升至 92%；针对流式输出延迟问题，通过优化 Prompt 压缩与异步流式处理机制，将首字延迟（TTFT）从 1.5s 降至 0.5s。"
+            },
+            {
+              "type": "structure",
+              "severity": "medium",
+              "dimension": "表达结构",
+              "quote": "某大学　计算机科学与技术　本科",
+              "quote_verified": true,
+              "problem": "教育背景缺失毕业时间，作为 5 年经验的候选人，建议补充在校时间或毕业年份，以便面试官评估职业发展路径。",
+              "rewritten": "某大学　计算机科学与技术　本科　2015.09 - 2019.06"
+            },
+            {
+              "type": "quantification",
+              "severity": "low",
+              "dimension": "成果量化",
+              "quote": "通过评测自动化使迭代效率提升 70",
+              "quote_verified": true,
+              "problem": "“迭代效率”定义模糊，建议明确是指开发周期缩短还是测试覆盖率提升，或者具体的人力成本节省。",
+              "rewritten": "构建自动化评测流水线，将模型迭代验证周期从 3 天缩短至 1 天，研发迭代效率提升 70%。"
+            }
+          ],
+          "types": [
+            "depth",
+            "structure",
+            "quantification"
+          ],
+          "dimensions": {
+            "项目深度": 60,
+            "技术广度": 85,
+            "表达结构": 75,
+            "成果量化": 90,
+            "岗位匹配": 85
+          },
+          "summary": "简历整体结构清晰，核心技术栈与 Agent 开发岗位匹配度高。工作经历中量化成果显著，体现了较强的工程落地能力。不足之处在于项目经历过于简略，缺乏对技术难点、架构设计及个人贡献深度的具体描述。建议补充项目中的技术挑战（如处理长文本、多轮对话状态管理等）以及具体的工具选型依据，以提升专业深度。"
+        }
+      ]
+    }
+  ]
+}

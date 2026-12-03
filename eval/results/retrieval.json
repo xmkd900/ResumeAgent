@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T18:17:34+08:00",
+  "generated_at": "2026-12-03T13:20:15+08:00",
   "dataset": {
     "path": "eval/data/retrieval_gold.jsonl",
     "total": 37,
@@ -1721,31 +1721,31 @@
               "rank": 1,
               "id": 27,
               "competency": "联合索引",
-              "score": 0.803763
+              "score": 0.803924
             },
             {
               "rank": 2,
               "id": 186,
               "competency": "联合索引",
-              "score": 0.661636
+              "score": 0.662132
             },
             {
               "rank": 3,
               "id": 357,
               "competency": "联合索引",
-              "score": 0.634141
+              "score": 0.634229
             },
             {
               "rank": 4,
               "id": 153,
               "competency": "联合索引",
-              "score": 0.603245
+              "score": 0.603232
             },
             {
               "rank": 5,
               "id": 26,
               "competency": "索引结构",
-              "score": 0.568184
+              "score": 0.56859
             }
           ],
           "hits": 4,
@@ -1770,31 +1770,31 @@
               "rank": 1,
               "id": 46,
               "competency": "事务",
-              "score": 0.831338
+              "score": 0.830599
             },
             {
               "rank": 2,
               "id": 445,
               "competency": "事务",
-              "score": 0.655484
+              "score": 0.654476
             },
             {
               "rank": 3,
-              "id": 343,
-              "competency": "分布式事务",
-              "score": 0.598119
+              "id": 48,
+              "competency": "MVC",
+              "score": 0.598024
             },
             {
               "rank": 4,
-              "id": 48,
-              "competency": "MVC",
-              "score": 0.597868
+              "id": 343,
+              "competency": "分布式事务",
+              "score": 0.597009
             },
             {
               "rank": 5,
               "id": 199,
               "competency": "事务",
-              "score": 0.597247
+              "score": 0.596637
             }
           ],
           "hits": 3,
@@ -1820,31 +1820,31 @@
               "rank": 1,
               "id": 52,
               "competency": "消息队列",
-              "score": 0.775353
+              "score": 0.77634
             },
             {
               "rank": 2,
               "id": 453,
               "competency": "消费与堆积",
-              "score": 0.690468
+              "score": 0.691494
             },
             {
               "rank": 3,
               "id": 188,
               "competency": "MVCC",
-              "score": 0.672427
+              "score": 0.672035
             },
             {
               "rank": 4,
               "id": 164,
               "competency": "幂等",
-              "score": 0.664372
+              "score": 0.664933
             },
             {
               "rank": 5,
               "id": 300,
               "competency": "消息队列",
-              "score": 0.650014
+              "score": 0.64977
             }
           ],
           "hits": 3,
@@ -1869,31 +1869,31 @@
               "rank": 1,
               "id": 33,
               "competency": "分布式锁",
-              "score": 0.780279
+              "score": 0.780217
             },
             {
               "rank": 2,
               "id": 161,
               "competency": "分布式锁",
-              "score": 0.705731
+              "score": 0.705394
             },
             {
               "rank": 3,
               "id": 194,
               "competency": "分布式锁",
-              "score": 0.698237
+              "score": 0.698085
             },
             {
               "rank": 4,
               "id": 226,
               "competency": "分布式锁",
-              "score": 0.621427
+              "score": 0.620895
             },
             {
               "rank": 5,
               "id": 208,
               "competency": "锁",
-              "score": 0.613468
+              "score": 0.612685
             }
           ],
           "hits": 4,
@@ -1918,31 +1918,31 @@
               "rank": 1,
               "id": 147,
               "competency": "线程池",
-              "score": 0.75433
+              "score": 0.754042
             },
             {
               "rank": 2,
               "id": 207,
               "competency": "线程池",
-              "score": 0.716328
+              "score": 0.716199
             },
             {
               "rank": 3,
               "id": 36,
               "competency": "线程池",
-              "score": 0.707309
+              "score": 0.707279
             },
             {
               "rank": 4,
               "id": 439,
               "competency": "并发工具与虚拟线程",
-              "score": 0.63496
+              "score": 0.635503
             },
             {
               "rank": 5,
               "id": 39,
               "competency": "ThreadLocal",
-              "score": 0.627258
+              "score": 0.627772
             }
           ],
           "hits": 3,
@@ -1969,31 +1969,31 @@
               "rank": 1,
               "id": 143,
               "competency": "垃圾回收",
-              "score": 0.693767
+              "score": 0.693805
             },
             {
               "rank": 2,
               "id": 25,
               "competency": "性能诊断",
-              "score": 0.65512
+              "score": 0.655472
             },
             {
               "rank": 3,
               "id": 346,
               "competency": "垃圾回收",
-              "score": 0.618135
+              "score": 0.617316
             },
             {
               "rank": 4,
               "id": 317,
               "competency": "类加载",
-              "score": 0.592051
+              "score": 0.592512
             },
             {
               "rank": 5,
               "id": 188,
               "competency": "MVCC",
-              "score": 0.569865
+              "score": 0.570693
             }
           ],
           "hits": 3,
@@ -2018,31 +2018,31 @@
               "rank": 1,
               "id": 501,
               "competency": "数据分片",
-              "score": 0.715033
+              "score": 0.714852
             },
             {
               "rank": 2,
               "id": 500,
               "competency": "数据分片",
-              "score": 0.635079
+              "score": 0.634685
             },
             {
               "rank": 3,
               "id": 190,
               "competency": "缓存一致性",
-              "score": 0.587143
+              "score": 0.587131
             },
             {
               "rank": 4,
               "id": 189,
               "competency": "慢查询优化",
-              "score": 0.575655
+              "score": 0.575434
             },
             {
               "rank": 5,
               "id": 53,
               "competency": "高并发读",
-              "score": 0.559258
+              "score": 0.559276
             }
           ],
           "hits": 1,
@@ -2067,31 +2067,31 @@
               "rank": 1,
               "id": 51,
               "competency": "限流",
-              "score": 0.802727
+              "score": 0.802883
             },
             {
               "rank": 2,
               "id": 175,
               "competency": "限流",
-              "score": 0.701239
+              "score": 0.701057
             },
             {
               "rank": 3,
               "id": 360,
               "competency": "限流",
-              "score": 0.66721
+              "score": 0.66717
             },
             {
               "rank": 4,
               "id": 204,
               "competency": "TCP",
-              "score": 0.645652
+              "score": 0.645827
             },
             {
               "rank": 5,
               "id": 451,
               "competency": "限流",
-              "score": 0.640115
+              "score": 0.640078
             }
           ],
           "hits": 4,
@@ -2116,31 +2116,31 @@
               "rank": 1,
               "id": 59,
               "competency": "线上事故",
-              "score": 0.732638
+              "score": 0.732173
             },
             {
               "rank": 2,
               "id": 355,
               "competency": "线上事故",
-              "score": 0.66221
+              "score": 0.661556
             },
             {
               "rank": 3,
               "id": 176,
               "competency": "线上事故",
-              "score": 0.599895
+              "score": 0.599446
             },
             {
               "rank": 4,
               "id": 453,
               "competency": "消费与堆积",
-              "score": 0.5974
+              "score": 0.597285
             },
             {
               "rank": 5,
               "id": 429,
               "competency": "锁机制",
-              "score": 0.596188
+              "score": 0.595934
             }
           ],
           "hits": 3,
@@ -2216,31 +2216,31 @@
               "rank": 1,
               "id": 99,
               "competency": "懒加载",
-              "score": 0.770872
+              "score": 0.771799
             },
             {
               "rank": 2,
               "id": 261,
               "competency": "构建工具",
-              "score": 0.76278
+              "score": 0.762632
             },
             {
               "rank": 3,
               "id": 265,
               "competency": "性能优化",
-              "score": 0.690706
+              "score": 0.690512
             },
             {
               "rank": 4,
               "id": 371,
               "competency": "性能优化",
-              "score": 0.674377
+              "score": 0.674929
             },
             {
               "rank": 5,
               "id": 254,
               "competency": "渲染机制",
-              "score": 0.652569
+              "score": 0.652467
             }
           ],
           "hits": 3,
@@ -2317,31 +2317,31 @@
               "rank": 1,
               "id": 270,
               "competency": "闭包",
-              "score": 0.726389
+              "score": 0.726048
             },
             {
               "rank": 2,
               "id": 266,
               "competency": "监控",
-              "score": 0.624812
+              "score": 0.624386
             },
             {
               "rank": 3,
               "id": 472,
               "competency": "浏览器运行时",
-              "score": 0.605238
+              "score": 0.604662
             },
             {
               "rank": 4,
               "id": 377,
               "competency": "监控",
-              "score": 0.601081
+              "score": 0.601198
             },
             {
               "rank": 5,
               "id": 479,
               "competency": "监控",
-              "score": 0.6001
+              "score": 0.599999
             }
           ],
           "hits": 4,
@@ -2367,31 +2367,31 @@
               "rank": 1,
               "id": 259,
               "competency": "跨域",
-              "score": 0.800858
+              "score": 0.800956
             },
             {
               "rank": 2,
               "id": 284,
               "competency": "XSS/CSRF",
-              "score": 0.60545
+              "score": 0.605429
             },
             {
               "rank": 3,
               "id": 308,
               "competency": "存储",
-              "score": 0.573664
+              "score": 0.57314
             },
             {
               "rank": 4,
               "id": 93,
               "competency": "存储",
-              "score": 0.566112
+              "score": 0.565959
             },
             {
               "rank": 5,
               "id": 86,
               "competency": "组件通信",
-              "score": 0.547235
+              "score": 0.547375
             }
           ],
           "hits": 2,
@@ -2418,31 +2418,31 @@
               "rank": 1,
               "id": 131,
               "competency": "引用与评估",
-              "score": 0.635184
+              "score": 0.635742
             },
             {
               "rank": 2,
               "id": 388,
               "competency": "引用与评估",
-              "score": 0.633707
+              "score": 0.634441
             },
             {
               "rank": 3,
               "id": 110,
               "competency": "混合检索",
-              "score": 0.623121
+              "score": 0.622875
             },
             {
               "rank": 4,
               "id": 9,
               "competency": "引用与评估",
-              "score": 0.609347
+              "score": 0.610065
             },
             {
               "rank": 5,
               "id": 410,
               "competency": "检索进阶",
-              "score": 0.58416
+              "score": 0.584217
             }
           ],
           "hits": 1,
@@ -2468,31 +2468,31 @@
               "rank": 1,
               "id": 386,
               "competency": "工具可靠性",
-              "score": 0.805371
+              "score": 0.806545
             },
             {
               "rank": 2,
               "id": 13,
               "competency": "工具可靠性",
-              "score": 0.760576
+              "score": 0.759797
             },
             {
               "rank": 3,
               "id": 107,
               "competency": "工具可靠性",
-              "score": 0.751713
+              "score": 0.751762
             },
             {
               "rank": 4,
               "id": 127,
               "competency": "工具可靠性",
-              "score": 0.693354
+              "score": 0.692814
             },
             {
               "rank": 5,
               "id": 385,
               "competency": "可观测",
-              "score": 0.688103
+              "score": 0.68711
             }
           ],
           "hits": 4,
@@ -2566,31 +2566,31 @@
               "rank": 1,
               "id": 3,
               "competency": "上下文管理",
-              "score": 0.834105
+              "score": 0.833464
             },
             {
               "rank": 2,
-              "id": 108,
-              "competency": "切分",
-              "score": 0.646239
+              "id": 382,
+              "competency": "上下文管理",
+              "score": 0.64633
             },
             {
               "rank": 3,
-              "id": 382,
-              "competency": "上下文管理",
-              "score": 0.645732
+              "id": 108,
+              "competency": "切分",
+              "score": 0.64603
             },
             {
               "rank": 4,
               "id": 394,
               "competency": "Transformer",
-              "score": 0.591822
+              "score": 0.591836
             },
             {
               "rank": 5,
               "id": 112,
               "competency": "幻觉",
-              "score": 0.587881
+              "score": 0.587149
             }
           ],
           "hits": 2,
@@ -2615,31 +2615,31 @@
               "rank": 1,
               "id": 65,
               "competency": "冲突处理",
-              "score": 0.827721
+              "score": 0.827639
             },
             {
               "rank": 2,
               "id": 323,
               "competency": "冲突处理",
-              "score": 0.721476
+              "score": 0.721021
             },
             {
               "rank": 3,
               "id": 231,
               "competency": "冲突处理",
-              "score": 0.680212
+              "score": 0.679724
             },
             {
               "rank": 4,
               "id": 73,
               "competency": "接受反馈",
-              "score": 0.646338
+              "score": 0.646061
             },
             {
               "rank": 5,
               "id": 330,
               "competency": "接受反馈",
-              "score": 0.634783
+              "score": 0.634608
             }
           ],
           "hits": 3,
@@ -2764,31 +2764,31 @@
               "rank": 1,
               "id": 166,
               "competency": "幂等",
-              "score": 0.701717
+              "score": 0.701773
             },
             {
               "rank": 2,
               "id": 177,
               "competency": "问题排查",
-              "score": 0.599898
+              "score": 0.599495
             },
             {
               "rank": 3,
               "id": 52,
               "competency": "消息队列",
-              "score": 0.58731
+              "score": 0.587304
             },
             {
               "rank": 4,
-              "id": 217,
-              "competency": "问题排查",
-              "score": 0.565739
+              "id": 59,
+              "competency": "线上事故",
+              "score": 0.565329
             },
             {
               "rank": 5,
-              "id": 59,
-              "competency": "线上事故",
-              "score": 0.565511
+              "id": 217,
+              "competency": "问题排查",
+              "score": 0.565284
             }
           ],
           "hits": 1,
@@ -2813,31 +2813,31 @@
               "rank": 1,
               "id": 356,
               "competency": "缓存一致性",
-              "score": 0.898327
+              "score": 0.898405
             },
             {
               "rank": 2,
               "id": 35,
               "competency": "缓存一致性",
-              "score": 0.771966
+              "score": 0.771829
             },
             {
               "rank": 3,
               "id": 158,
               "competency": "缓存一致性",
-              "score": 0.753583
+              "score": 0.753332
             },
             {
               "rank": 4,
               "id": 190,
               "competency": "缓存一致性",
-              "score": 0.72936
+              "score": 0.729081
             },
             {
               "rank": 5,
               "id": 299,
               "competency": "缓存异常",
-              "score": 0.703572
+              "score": 0.703252
             }
           ],
           "hits": 4,
@@ -2863,31 +2863,31 @@
               "rank": 1,
               "id": 350,
               "competency": "性能诊断",
-              "score": 0.789002
+              "score": 0.788901
             },
             {
               "rank": 2,
               "id": 30,
               "competency": "慢查询优化",
-              "score": 0.747864
+              "score": 0.747742
             },
             {
               "rank": 3,
               "id": 217,
               "competency": "问题排查",
-              "score": 0.743573
+              "score": 0.743626
             },
             {
               "rank": 4,
               "id": 179,
               "competency": "项目架构",
-              "score": 0.714973
+              "score": 0.715337
             },
             {
               "rank": 5,
               "id": 44,
               "competency": "TIME_WAIT",
-              "score": 0.696427
+              "score": 0.69652
             }
           ],
           "hits": 2,
@@ -2912,31 +2912,31 @@
               "rank": 1,
               "id": 52,
               "competency": "消息队列",
-              "score": 0.677634
+              "score": 0.677874
             },
             {
               "rank": 2,
               "id": 163,
               "competency": "消息队列",
-              "score": 0.644231
+              "score": 0.644589
             },
             {
               "rank": 3,
               "id": 453,
               "competency": "消费与堆积",
-              "score": 0.631386
+              "score": 0.631618
             },
             {
               "rank": 4,
               "id": 73,
               "competency": "接受反馈",
-              "score": 0.627818
+              "score": 0.627706
             },
             {
               "rank": 5,
               "id": 177,
               "competency": "问题排查",
-              "score": 0.617352
+              "score": 0.617517
             }
           ],
           "hits": 2,
@@ -2961,31 +2961,31 @@
               "rank": 1,
               "id": 166,
               "competency": "幂等",
-              "score": 0.687508
+              "score": 0.688043
             },
             {
               "rank": 2,
               "id": 52,
               "competency": "消息队列",
-              "score": 0.655048
+              "score": 0.655306
             },
             {
               "rank": 3,
               "id": 453,
               "competency": "消费与堆积",
-              "score": 0.648597
+              "score": 0.648508
             },
             {
               "rank": 4,
               "id": 199,
               "competency": "事务",
-              "score": 0.642313
+              "score": 0.642813
             },
             {
               "rank": 5,
               "id": 359,
               "competency": "问题排查",
-              "score": 0.638976
+              "score": 0.639495
             }
           ],
           "hits": 0,
@@ -3060,31 +3060,31 @@
               "rank": 1,
               "id": 513,
               "competency": "性能优化",
-              "score": 0.732421
+              "score": 0.732791
             },
             {
               "rank": 2,
               "id": 257,
               "competency": "渲染性能",
-              "score": 0.706082
+              "score": 0.706053
             },
             {
               "rank": 3,
               "id": 276,
               "competency": "列表渲染",
-              "score": 0.704297
+              "score": 0.704677
             },
             {
               "rank": 4,
               "id": 514,
               "competency": "性能优化",
-              "score": 0.695321
+              "score": 0.695807
             },
             {
               "rank": 5,
               "id": 254,
               "competency": "渲染机制",
-              "score": 0.689346
+              "score": 0.689818
             }
           ],
           "hits": 2,
@@ -3109,31 +3109,31 @@
               "rank": 1,
               "id": 289,
               "competency": "性能优化",
-              "score": 0.650916
+              "score": 0.649666
             },
             {
               "rank": 2,
               "id": 370,
               "competency": "响应式原理",
-              "score": 0.643637
+              "score": 0.643496
             },
             {
               "rank": 3,
               "id": 247,
               "competency": "响应式原理",
-              "score": 0.612424
+              "score": 0.612403
             },
             {
               "rank": 4,
               "id": 264,
               "competency": "Core Web Vitals",
-              "score": 0.607358
+              "score": 0.606864
             },
             {
               "rank": 5,
               "id": 510,
               "competency": "移动端适配",
-              "score": 0.605395
+              "score": 0.604649
             }
           ],
           "hits": 2,
@@ -3158,31 +3158,31 @@
               "rank": 1,
               "id": 112,
               "competency": "幻觉",
-              "score": 0.765806
+              "score": 0.765837
             },
             {
               "rank": 2,
               "id": 111,
               "competency": "引用与评估",
-              "score": 0.745222
+              "score": 0.745229
             },
             {
               "rank": 3,
               "id": 106,
               "competency": "Function Calling",
-              "score": 0.709374
+              "score": 0.709401
             },
             {
               "rank": 4,
               "id": 4,
               "competency": "幻觉",
-              "score": 0.634747
+              "score": 0.63418
             },
             {
               "rank": 5,
               "id": 387,
               "competency": "幻觉",
-              "score": 0.603484
+              "score": 0.603134
             }
           ],
           "hits": 3,
@@ -3208,31 +3208,31 @@
               "rank": 1,
               "id": 111,
               "competency": "引用与评估",
-              "score": 0.642249
+              "score": 0.642218
             },
             {
               "rank": 2,
               "id": 112,
               "competency": "幻觉",
-              "score": 0.601874
+              "score": 0.601929
             },
             {
               "rank": 3,
               "id": 109,
               "competency": "向量召回",
-              "score": 0.600933
+              "score": 0.600791
             },
             {
               "rank": 4,
               "id": 410,
               "competency": "检索进阶",
-              "score": 0.595986
+              "score": 0.596512
             },
             {
               "rank": 5,
               "id": 129,
               "competency": "向量召回",
-              "score": 0.587775
+              "score": 0.588315
             }
           ],
           "hits": 2,
@@ -3302,31 +3302,31 @@
               "rank": 1,
               "id": 349,
               "competency": "性能优化",
-              "score": 0.490274
+              "score": 0.489822
             },
             {
               "rank": 2,
               "id": 192,
               "competency": "热 key",
-              "score": 0.481543
+              "score": 0.481362
             },
             {
               "rank": 3,
               "id": 34,
               "competency": "热 key",
-              "score": 0.479223
+              "score": 0.479338
             },
             {
               "rank": 4,
               "id": 332,
               "competency": "优先级",
-              "score": 0.471851
+              "score": 0.471702
             },
             {
               "rank": 5,
-              "id": 354,
-              "competency": "类加载",
-              "score": 0.465475
+              "id": 325,
+              "competency": "失败复盘",
+              "score": 0.4651
             }
           ],
           "hits": 0,
@@ -3648,13 +3648,13 @@
               "rank": 3,
               "id": 199,
               "competency": "事务",
-              "score": 0.03125
+              "score": 0.03101
             },
             {
               "rank": 4,
               "id": 343,
               "competency": "分布式事务",
-              "score": 0.03009
+              "score": 0.030331
             },
             {
               "rank": 5,
@@ -3967,9 +3967,9 @@
             },
             {
               "rank": 5,
-              "id": 180,
-              "competency": "高并发读",
-              "score": 0.028405
+              "id": 199,
+              "competency": "事务",
+              "score": 0.028595
             }
           ],
           "hits": 4,
@@ -4488,7 +4488,7 @@
               "rank": 5,
               "id": 136,
               "competency": "上下文管理",
-              "score": 0.029572
+              "score": 0.029762
             }
           ],
           "hits": 4,
@@ -4694,7 +4694,7 @@
               "rank": 5,
               "id": 154,
               "competency": "事务隔离",
-              "score": 0.028718
+              "score": 0.029083
             }
           ],
           "hits": 1,
@@ -4842,7 +4842,7 @@
               "rank": 4,
               "id": 504,
               "competency": "顺序与延迟消息",
-              "score": 0.029877
+              "score": 0.03009
             },
             {
               "rank": 5,
@@ -5203,8 +5203,8 @@
             },
             {
               "rank": 5,
-              "id": 173,
-              "competency": "TCP 粘包",
+              "id": 440,
+              "competency": "并发容器与内存模型",
               "score": 0.015385
             }
           ],
@@ -5252,8 +5252,8 @@
             },
             {
               "rank": 5,
-              "id": 354,
-              "competency": "类加载",
+              "id": 325,
+              "competency": "失败复盘",
               "score": 0.015385
             }
           ],

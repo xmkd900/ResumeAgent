@@ -426,7 +426,13 @@ def judge_answer(
         content = ""
         try:
             with llm_scene("judge"):
-                response = chat(messages, max_tokens=1400, temperature=0.0)
+                # 判卷输出较长但也不该等到全局 60s：超时即走重试/降级
+                response = chat(
+                    messages,
+                    max_tokens=1400,
+                    temperature=0.0,
+                    timeout=settings.LLM_TIMEOUT_JUDGE_SECONDS,
+                )
             content = response.content
             output = JudgeOutput.model_validate(extract_json_object(content))
             return score_judgement(output=output, expected_points=points, answer=answer)

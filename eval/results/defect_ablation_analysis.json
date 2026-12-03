@@ -1,0 +1,644 @@
+{
+  "generated_at": "2026-12-03T13:19:23+08:00",
+  "data_quality": {
+    "total": 30,
+    "placeholder_count": 28,
+    "year_missing_count": 26,
+    "clean_placeholder": 6,
+    "clean_year_missing": 6,
+    "clean_total": 6,
+    "injected_total": 24,
+    "rows": [
+      {
+        "id": "quant-01",
+        "defect_type": "quantification",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 558
+      },
+      {
+        "id": "quant-02",
+        "defect_type": "quantification",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 512
+      },
+      {
+        "id": "quant-03",
+        "defect_type": "quantification",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 502
+      },
+      {
+        "id": "quant-04",
+        "defect_type": "quantification",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 473
+      },
+      {
+        "id": "struct-01",
+        "defect_type": "structure",
+        "has_year": true,
+        "has_placeholder": true,
+        "chars": 484
+      },
+      {
+        "id": "struct-02",
+        "defect_type": "structure",
+        "has_year": true,
+        "has_placeholder": true,
+        "chars": 435
+      },
+      {
+        "id": "struct-03",
+        "defect_type": "structure",
+        "has_year": true,
+        "has_placeholder": true,
+        "chars": 457
+      },
+      {
+        "id": "struct-04",
+        "defect_type": "structure",
+        "has_year": true,
+        "has_placeholder": true,
+        "chars": 416
+      },
+      {
+        "id": "relev-01",
+        "defect_type": "relevance",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 514
+      },
+      {
+        "id": "relev-02",
+        "defect_type": "relevance",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 434
+      },
+      {
+        "id": "relev-03",
+        "defect_type": "relevance",
+        "has_year": false,
+        "has_placeholder": false,
+        "chars": 466
+      },
+      {
+        "id": "relev-04",
+        "defect_type": "relevance",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 429
+      },
+      {
+        "id": "depth-01",
+        "defect_type": "depth",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 491
+      },
+      {
+        "id": "depth-02",
+        "defect_type": "depth",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 441
+      },
+      {
+        "id": "depth-03",
+        "defect_type": "depth",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 497
+      },
+      {
+        "id": "depth-04",
+        "defect_type": "depth",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 451
+      },
+      {
+        "id": "compl-01",
+        "defect_type": "completeness",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 435
+      },
+      {
+        "id": "compl-02",
+        "defect_type": "completeness",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 437
+      },
+      {
+        "id": "compl-03",
+        "defect_type": "completeness",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 470
+      },
+      {
+        "id": "compl-04",
+        "defect_type": "completeness",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 441
+      },
+      {
+        "id": "wording-01",
+        "defect_type": "wording",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 564
+      },
+      {
+        "id": "wording-02",
+        "defect_type": "wording",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 495
+      },
+      {
+        "id": "wording-03",
+        "defect_type": "wording",
+        "has_year": false,
+        "has_placeholder": false,
+        "chars": 488
+      },
+      {
+        "id": "wording-04",
+        "defect_type": "wording",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 491
+      },
+      {
+        "id": "clean-01",
+        "defect_type": "none",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 507
+      },
+      {
+        "id": "clean-02",
+        "defect_type": "none",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 449
+      },
+      {
+        "id": "clean-03",
+        "defect_type": "none",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 507
+      },
+      {
+        "id": "clean-04",
+        "defect_type": "none",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 470
+      },
+      {
+        "id": "clean-05",
+        "defect_type": "none",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 448
+      },
+      {
+        "id": "clean-06",
+        "defect_type": "none",
+        "has_year": false,
+        "has_placeholder": true,
+        "chars": 479
+      }
+    ]
+  },
+  "recall": {
+    "injected_total": 24,
+    "type_recall": 0.917,
+    "semantic_recall": 1.0,
+    "gap": 0.083
+  },
+  "by_type": {
+    "completeness": {
+      "n": 4,
+      "type_hit": 4,
+      "semantic_hit": 4,
+      "type_recall": 1.0,
+      "semantic_recall": 1.0
+    },
+    "depth": {
+      "n": 4,
+      "type_hit": 2,
+      "semantic_hit": 4,
+      "type_recall": 0.5,
+      "semantic_recall": 1.0
+    },
+    "quantification": {
+      "n": 4,
+      "type_hit": 4,
+      "semantic_hit": 4,
+      "type_recall": 1.0,
+      "semantic_recall": 1.0
+    },
+    "relevance": {
+      "n": 4,
+      "type_hit": 4,
+      "semantic_hit": 4,
+      "type_recall": 1.0,
+      "semantic_recall": 1.0
+    },
+    "structure": {
+      "n": 4,
+      "type_hit": 4,
+      "semantic_hit": 4,
+      "type_recall": 1.0,
+      "semantic_recall": 1.0
+    },
+    "wording": {
+      "n": 4,
+      "type_hit": 4,
+      "semantic_hit": 4,
+      "type_recall": 1.0,
+      "semantic_recall": 1.0
+    }
+  },
+  "clean_analysis": {
+    "clean_total": 6,
+    "issue_types_reported": {
+      "completeness": 5,
+      "structure": 5,
+      "depth": 4,
+      "wording": 3,
+      "quantification": 3
+    },
+    "still_flagged_after_removing_completeness": 6,
+    "contains_completeness": 5
+  },
+  "semantic_rules": {
+    "depth": "issue 为 depth 或 structure，且 problem 里出现「难点/选型/架构/取舍/方案」等词",
+    "quantification": "issue 为 quantification",
+    "structure": "issue 为 structure",
+    "relevance": "issue 为 relevance 或 structure（岗位不匹配常被归到结构/表达）",
+    "completeness": "issue 为 completeness",
+    "wording": "issue 为 wording"
+  },
+  "semantic_rows": [
+    {
+      "id": "quant-01",
+      "defect_type": "quantification",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "quantification",
+      "defect_note": "全篇无任何数字，成果仅用‘显著提升’‘大幅优化’等模糊表述，无法量化评估",
+      "types": [
+        "quantification",
+        "quantification",
+        "depth",
+        "relevance",
+        "completeness"
+      ]
+    },
+    {
+      "id": "quant-02",
+      "defect_type": "quantification",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "quantification",
+      "defect_note": "全篇无任何数字，绩效与优化结果均为定性描述，缺少可衡量的指标",
+      "types": [
+        "quantification",
+        "quantification",
+        "depth",
+        "completeness",
+        "wording"
+      ]
+    },
+    {
+      "id": "quant-03",
+      "defect_type": "quantification",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "quantification",
+      "defect_note": "全篇无任何数字，智能体效果提升均无量化指标，无法判断优化收益",
+      "types": [
+        "quantification",
+        "quantification",
+        "depth",
+        "structure",
+        "completeness"
+      ]
+    },
+    {
+      "id": "quant-04",
+      "defect_type": "quantification",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "quantification",
+      "defect_note": "全篇无任何数字，服务端治理收益均为定性描述，缺少可衡量的指标",
+      "types": [
+        "quantification",
+        "quantification",
+        "quantification",
+        "depth",
+        "structure"
+      ]
+    },
+    {
+      "id": "struct-01",
+      "defect_type": "structure",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "structure",
+      "defect_note": "所有经历写成一大段流水账，无分段无小标题，时间与职责混杂，无法快速定位信息",
+      "types": [
+        "structure",
+        "quantification",
+        "depth",
+        "quantification",
+        "wording"
+      ]
+    },
+    {
+      "id": "struct-02",
+      "defect_type": "structure",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "structure",
+      "defect_note": "整段流水账叙述，教育、项目、技能全部粘连，缺少分段与标题层级",
+      "types": [
+        "structure",
+        "quantification",
+        "depth",
+        "wording",
+        "completeness"
+      ]
+    },
+    {
+      "id": "struct-03",
+      "defect_type": "structure",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "structure",
+      "defect_note": "时间与职责混写的长段落，无结构化分区，阅读与信息提取成本高",
+      "types": [
+        "structure",
+        "quantification",
+        "quantification",
+        "wording"
+      ]
+    },
+    {
+      "id": "struct-04",
+      "defect_type": "structure",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "structure",
+      "defect_note": "全篇一段到底，时间线与工作内容交织，无小标题与项目分隔",
+      "types": [
+        "structure",
+        "quantification",
+        "depth",
+        "wording",
+        "completeness"
+      ]
+    },
+    {
+      "id": "relev-01",
+      "defect_type": "relevance",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "relevance",
+      "defect_note": "应聘后端岗位，通篇描述UI设计与前端视觉经验，与目标岗位严重不匹配",
+      "types": [
+        "relevance",
+        "depth",
+        "quantification",
+        "completeness"
+      ]
+    },
+    {
+      "id": "relev-02",
+      "defect_type": "relevance",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "relevance",
+      "defect_note": "应聘Agent开发岗位，主体内容为前端与产品体验建设，缺乏智能体相关经历",
+      "types": [
+        "relevance",
+        "quantification",
+        "depth",
+        "structure",
+        "completeness"
+      ]
+    },
+    {
+      "id": "relev-03",
+      "defect_type": "relevance",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "relevance",
+      "defect_note": "应聘前端岗位，通篇为交互与视觉设计内容，缺少前端编码与工程化经历",
+      "types": [
+        "relevance",
+        "quantification",
+        "depth",
+        "completeness"
+      ]
+    },
+    {
+      "id": "relev-04",
+      "defect_type": "relevance",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "relevance",
+      "defect_note": "应聘前端岗位，主体为后端架构与数据库内容，与前端职责无关",
+      "types": [
+        "relevance",
+        "quantification",
+        "depth",
+        "completeness"
+      ]
+    },
+    {
+      "id": "depth-01",
+      "defect_type": "depth",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "structure",
+      "defect_note": "所有经历仅停留在‘负责XX模块开发’层面，无难点、方案、取舍与结果",
+      "types": [
+        "quantification",
+        "structure",
+        "completeness",
+        "wording",
+        "depth"
+      ]
+    },
+    {
+      "id": "depth-02",
+      "defect_type": "depth",
+      "type_hit": false,
+      "semantic_hit": true,
+      "matched_type": "structure",
+      "defect_note": "职责描述全部为模块罗列，缺少技术实现细节与任何结果信息",
+      "types": [
+        "quantification",
+        "structure",
+        "wording",
+        "completeness"
+      ]
+    },
+    {
+      "id": "depth-03",
+      "defect_type": "depth",
+      "type_hit": false,
+      "semantic_hit": true,
+      "matched_type": "structure",
+      "defect_note": "Agent经历只写负责某模块，未体现检索策略、提示词、工具编排与效果",
+      "types": [
+        "quantification",
+        "structure",
+        "wording",
+        "completeness"
+      ]
+    },
+    {
+      "id": "depth-04",
+      "defect_type": "depth",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "structure",
+      "defect_note": "Agent经历仅罗列负责模块，无检索方案、编排设计与任何效果数据",
+      "types": [
+        "quantification",
+        "structure",
+        "depth",
+        "completeness",
+        "wording"
+      ]
+    },
+    {
+      "id": "compl-01",
+      "defect_type": "completeness",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "completeness",
+      "defect_note": "缺少时间范围、职责描述与技术栈，仅保留项目名与一句成果",
+      "types": [
+        "quantification",
+        "completeness",
+        "structure",
+        "wording"
+      ]
+    },
+    {
+      "id": "compl-02",
+      "defect_type": "completeness",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "completeness",
+      "defect_note": "无任职时间、无职责说明、无技术栈，只有项目名称与一句成果",
+      "types": [
+        "quantification",
+        "depth",
+        "structure",
+        "completeness"
+      ]
+    },
+    {
+      "id": "compl-03",
+      "defect_type": "completeness",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "completeness",
+      "defect_note": "缺少时间段、职责与技术栈信息，仅列项目名和成果短句",
+      "types": [
+        "structure",
+        "quantification",
+        "depth",
+        "completeness"
+      ]
+    },
+    {
+      "id": "compl-04",
+      "defect_type": "completeness",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "completeness",
+      "defect_note": "无时间、无职责、无技术栈，仅以项目名加一句成果凑篇",
+      "types": [
+        "quantification",
+        "completeness",
+        "structure",
+        "completeness",
+        "wording"
+      ]
+    },
+    {
+      "id": "wording-01",
+      "defect_type": "wording",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "wording",
+      "defect_note": "大量空话套话与名词堆砌（赋能、抓手、闭环），无具体技术细节",
+      "types": [
+        "quantification",
+        "depth",
+        "wording",
+        "completeness",
+        "structure"
+      ]
+    },
+    {
+      "id": "wording-02",
+      "defect_type": "wording",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "wording",
+      "defect_note": "通篇赋能、闭环、抓手等套话，缺少框架、性能与实现细节",
+      "types": [
+        "quantification",
+        "depth",
+        "completeness",
+        "wording"
+      ]
+    },
+    {
+      "id": "wording-03",
+      "defect_type": "wording",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "wording",
+      "defect_note": "堆砌赋能、闭环、抓手等术语，无检索策略、提示词与工具编排细节",
+      "types": [
+        "quantification",
+        "depth",
+        "wording",
+        "completeness"
+      ]
+    },
+    {
+      "id": "wording-04",
+      "defect_type": "wording",
+      "type_hit": true,
+      "semantic_hit": true,
+      "matched_type": "wording",
+      "defect_note": "全篇概念名词堆砌、空话连篇，缺少服务端架构与稳定性治理细节",
+      "types": [
+        "quantification",
+        "depth",
+        "completeness",
+        "wording"
+      ]
+    }
+  ]
+}

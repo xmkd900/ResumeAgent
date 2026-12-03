@@ -194,7 +194,14 @@ def _call_json(
         content = ""
         try:
             with llm_scene(scene):
-                response = chat(messages, max_tokens=max_tokens, temperature=temperature)
+                # 决策是每轮必经路径：超时太久会让整轮问答卡住，失败后重试一次，
+                # 所以单次超时要比全局值更紧
+                response = chat(
+                    messages,
+                    max_tokens=max_tokens,
+                    temperature=temperature,
+                    timeout=settings.LLM_TIMEOUT_DIRECTOR_SECONDS,
+                )
             content = response.content
             return model_cls.model_validate(extract_json_object(content))
         except (ValueError, TypeError, ValidationError) as exc:

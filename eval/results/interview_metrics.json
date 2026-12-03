@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-11-29T18:42:10+08:00",
+    "generated_at": "2026-12-03T13:19:32+08:00",
     "script": "eval/run_interview_metrics.py",
     "command": "uv run python -m eval.run_interview_metrics",
     "database": "mysql+pymysql://root:***@localhost:3307/jdagent?charset=utf8mb4",
@@ -30,7 +30,7 @@
     "可比轮对（重复题）": 429,
     "连续同能力项轮对": 122,
     "薄弱点": 21,
-    "练习记录": 40
+    "练习记录": 42
   },
   "sessions": {
     "total": 22,
@@ -1045,28 +1045,28 @@
       "max": 100.0
     },
     "practice_count_column_sum": 6,
-    "practices_n": 40,
+    "practices_n": 42,
     "practice_mastery_before": {
-      "n": 40,
-      "mean": 52.92,
-      "median": 34.5,
-      "p10": 6.8,
+      "n": 42,
+      "mean": 51.26,
+      "median": 32.5,
+      "p10": 5.2,
       "p90": 100.0,
       "min": 5.0,
       "max": 100.0
     },
     "practice_mastery_after": {
-      "n": 40,
-      "mean": 61.25,
-      "median": 58.5,
-      "p10": 23.0,
+      "n": 42,
+      "mean": 59.19,
+      "median": 56.0,
+      "p10": 7.0,
       "p90": 100.0,
       "min": 5.0,
       "max": 100.0
     },
     "practice_mastery_delta": {
-      "n": 40,
-      "mean": 8.32,
+      "n": 42,
+      "mean": 7.93,
       "median": 0.0,
       "p10": 0.0,
       "p90": 24.0,
@@ -1096,24 +1096,25 @@
         }
       },
       "review": {
-        "n": 14,
-        "mastery_before_mean": 74.64,
-        "mastery_after_mean": 81.5,
-        "delta_mean": 6.86,
+        "n": 16,
+        "mastery_before_mean": 67.56,
+        "mastery_after_mean": 73.56,
+        "delta_mean": 6.0,
         "verdict_counts": {
           "bad": 1,
-          "good": 13
+          "good": 14,
+          "partial": 1
         }
       }
     },
     "practice_verdicts": {
       "bad": 3,
-      "partial": 3,
-      "good": 34
+      "partial": 4,
+      "good": 35
     },
     "gap_covered": {
       "未记录（legacy）": 6,
-      "已补上": 32,
+      "已补上": 34,
       "未补上": 2
     },
     "weak_points_with_practice": 19
@@ -1149,7 +1150,7 @@
     },
     {
       "category": "冗余计数未回填",
-      "detail": "weak_point.practice_count 合计 6，但 weak_point_practice 实际有 40 条记录，该冗余列明显未随练习写入而更新，成长闭环统计以练习表为准。"
+      "detail": "weak_point.practice_count 合计 6，但 weak_point_practice 实际有 42 条记录，该冗余列明显未随练习写入而更新，成长闭环统计以练习表为准。"
     },
     {
       "category": "演示数据",
@@ -1170,7 +1171,7 @@
       "spearman_rho": 0.6944,
       "weak_points": 21,
       "relapse_mean": 0.14,
-      "practices": 40
+      "practices": 42
     },
     "exclude_demo": {
       "sessions": 9,
@@ -1185,7 +1186,7 @@
       "spearman_rho": 0.8559,
       "weak_points": 6,
       "relapse_mean": 0.0,
-      "practices": 12
+      "practices": 14
     }
   }
 }

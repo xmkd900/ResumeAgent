@@ -659,7 +659,12 @@ def _generate_content(
     ]
     try:
         with llm_scene("growth_content"):
-            response = chat(messages, max_tokens=700, temperature=0.4)
+            response = chat(
+                messages,
+                max_tokens=700,
+                temperature=0.4,
+                timeout=settings.LLM_TIMEOUT_SHORT_SECONDS,
+            )
         draft = _ContentDraft.model_validate(extract_json_object(response.content))
     except (LLMError, ValueError, TypeError, ValidationError) as exc:
         logger.warning("练习讲解生成失败，改用题库要点：%s", exc)
@@ -979,7 +984,12 @@ def _rewrite_review_question(
     for attempt in range(2):
         try:
             with llm_scene("growth_rewrite"):
-                response = chat(messages, max_tokens=300, temperature=0.6)
+                response = chat(
+                    messages,
+                    max_tokens=300,
+                    temperature=0.6,
+                    timeout=settings.LLM_TIMEOUT_SHORT_SECONDS,
+                )
             data = extract_json_object(response.content)
             text_value = str(data.get("question") or "").strip()
             if len(text_value) >= 8 and text_value.count("？") <= 1:
@@ -1207,7 +1217,12 @@ def _gap_suggestion(db: Session, weak_point: WeakPoint) -> str:
     for attempt in range(2):
         try:
             with llm_scene("growth_suggest"):
-                response = chat(messages, max_tokens=400, temperature=0.4)
+                response = chat(
+                    messages,
+                    max_tokens=400,
+                    temperature=0.4,
+                    timeout=settings.LLM_TIMEOUT_SHORT_SECONDS,
+                )
             data = extract_json_object(response.content)
             value = str(data.get("suggestion") or "").strip()
             if 10 <= len(value) <= 300:
