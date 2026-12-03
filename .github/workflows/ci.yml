@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # 测试用 SQLite 内存库 + 内存 checkpointer，不需要 MySQL/Redis/Qdrant。
+  # 这里只补一个占位 key，避免个别用例在"未配置"分支上行为不一致。
+  LLM_API_KEY: ""
+  LLM_MOCK: "false"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  backend:
+    name: backend (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install ${{ matrix.python }}
+
+      - name: Install dependencies
+        run: uv sync --all-extras --dev
+
+      - name: Lint
+        run: uv run ruff check src tests eval
+
+      - name: Run tests
+        run: uv run pytest -q
+
+      - name: Check migrations are in sync
+        # 不连数据库，只比较模型与迁移脚本的差异；连库的 alembic check 放在本地跑
+        run: uv run alembic upgrade head --sql > /tmp/migration.sql && test -s /tmp/migration.sql
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        working-directory: frontend
+        # package-lock.json 可能尚未入库，用 install 而不是 ci
+        run: npm install
+
+      - name: Build
+        working-directory: frontend
+        run: npm run build

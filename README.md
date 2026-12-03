@@ -102,9 +102,26 @@ finish → END
 
 ## 快速开始
 
+### 方式一：一条命令全起来（含后端）
+
 ```bash
-# 1) 基础设施（MySQL 映射 3307、Redis 6380、Qdrant 6334）
-docker compose up -d
+cp .env.example .env        # 填入 LLM_API_KEY（留空也能启动，只是诊断会 503）
+docker compose up -d --build
+curl http://127.0.0.1:8000/health
+```
+
+compose 会起 MySQL / Redis / Qdrant / app 四个容器，app 启动前自动执行 `alembic upgrade head`。
+前端仍单独跑：
+
+```bash
+cd frontend && npm install && npm run dev   # http://127.0.0.1:5173
+```
+
+### 方式二：本地开发（推荐改代码时用）
+
+```bash
+# 1) 只起基础设施（MySQL 3307 / Redis 6380 / Qdrant 6334）
+docker compose up -d mysql redis qdrant
 
 # 2) 后端
 uv sync
@@ -114,10 +131,10 @@ uv run python scripts/index_questions.py --rebuild  # 建向量索引（可选�
 uv run uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 
 # 3) 前端
-cd frontend && npm install && npm run dev   # http://127.0.0.1:5173
+cd frontend && npm install && npm run dev
 ```
 
-`.env` 最小配置（根目录）：
+`.env` 最小配置（根目录，完整项见 `.env.example`）：
 
 ```env
 DATABASE_URL=mysql+pymysql://root:123456@localhost:3307/jdagent?charset=utf8mb4
@@ -129,7 +146,7 @@ LLM_MODEL=deepseek-chat
 `LLM_API_KEY` 留空时诊断接口直接返回 503，**不会降级生成假报告**。
 仅本地测试可用 `LLM_MOCK=true` 走启发式，该模式不作为线上兜底。
 
-> `.env` 与 `src/uploads/` 已 gitignore——简历属于 PII，不要提交。
+> `.env` 与 `src/uploads/` 已 gitignore——简历属于 PII，不要提交，也不会打进镜像。
 
 ---
 
@@ -176,14 +193,18 @@ uv run python -m eval.run_length_bias        # 长度受控对照
 
 ---
 
-## 测试与规范
+## 测试与 CI
 
 ```bash
-uv run pytest -q                              # 203 passed
+uv run pytest -q                              # 203 passed（SQLite 内存库，不需 Docker）
 uv run ruff check src tests eval
 uv run alembic check                          # 期望 No new upgrade operations
 cd frontend && npm run build
 ```
+
+CI 在 `.github/workflows/ci.yml`：后端跑 lint + 203 个测试 + 迁移可生成，
+前端跑 `npm run build`。测试用内存库与内存 checkpointer，**不依赖 Docker 或真实模型**，
+因此在 GitHub 免费 runner 上可直接跑通。
 
 ---
 
@@ -192,7 +213,7 @@ cd frontend && npm run build
 - **判卷边界样本仍会错**：覆盖 0.12–0.40 区间的回答档位不稳；`verbose_partial`（话多但没答到）有 1/3 被抬到 partial
 - **单标注者**：一致率是与作者个人判断对齐，无双人标注，因此没有 inter-annotator agreement
 - **延迟**：单轮 P95 25.7s，瓶颈在一轮 2–4 次模型调用
-- **未做**：诊断消融（缺陷注入合成简历）、多面试官子图、CI（测试已就绪，工作流未接）
+- **未做**：诊断消融（缺陷注入合成简历）、多面试官子图
 
 ---
 
