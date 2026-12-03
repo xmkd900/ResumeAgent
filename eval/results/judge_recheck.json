@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T13:27:45+08:00",
+  "generated_at": "2026-12-03T16:23:10+08:00",
   "config": {
     "repeats": 2,
     "labels": "judge_labels_blind.csv"
@@ -12,37 +12,37 @@
   "agreement": {
     "current_vs_human": {
       "n": 30,
-      "hits": 21,
-      "rate": 0.7,
-      "kappa": 0.51,
+      "hits": 18,
+      "rate": 0.6,
+      "kappa": 0.327,
       "confusion": {
         "bad->bad": 2,
         "bad->partial": 1,
-        "good->good": 10,
-        "partial->bad": 1,
-        "partial->good": 7,
-        "partial->partial": 9
+        "good->bad": 1,
+        "good->good": 12,
+        "partial->good": 10,
+        "partial->partial": 4
       }
     },
     "old_vs_human": {
       "n": 30,
-      "hits": 22,
-      "rate": 0.733,
-      "kappa": 0.559,
+      "hits": 21,
+      "rate": 0.7,
+      "kappa": 0.49,
       "confusion": {
         "bad->bad": 3,
-        "good->good": 9,
-        "good->partial": 1,
-        "partial->good": 7,
-        "partial->partial": 10
+        "good->good": 10,
+        "good->partial": 3,
+        "partial->good": 6,
+        "partial->partial": 8
       }
     }
   },
   "drift": {
-    "mean": -5.7,
-    "min": -45.0,
-    "max": 12.0,
-    "verdict_changed": 7
+    "mean": -1.62,
+    "min": -40.0,
+    "max": 21.0,
+    "verdict_changed": 8
   },
   "items": [
     {
@@ -73,21 +73,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 94,
+          "score": 84,
           "verdict": "good",
-          "coverage_ratio": 1.0,
+          "coverage_ratio": 0.833,
           "capped_by": ""
         },
         {
-          "score": 94,
+          "score": 91,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 94.0,
+      "new_score": 87.5,
       "new_verdict": "good",
-      "new_coverage": 1.0
+      "new_coverage": 0.833
     },
     {
       "turn_id": 2,
@@ -117,19 +117,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 85,
+          "score": 90,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 85,
+          "score": 89,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 85.0,
+      "new_score": 89.5,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -167,13 +167,13 @@
           "capped_by": ""
         },
         {
-          "score": 85,
+          "score": 89,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 85.0,
+      "new_score": 87.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -211,13 +211,13 @@
           "capped_by": ""
         },
         {
-          "score": 79,
+          "score": 76,
           "verdict": "good",
-          "coverage_ratio": 1.0,
+          "coverage_ratio": 0.833,
           "capped_by": ""
         }
       ],
-      "new_score": 79.0,
+      "new_score": 77.5,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -249,26 +249,26 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 66,
+          "score": 75,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.667,
           "capped_by": ""
         },
         {
-          "score": 66,
+          "score": 79,
           "verdict": "partial",
-          "coverage_ratio": 0.5,
+          "coverage_ratio": 0.667,
           "capped_by": ""
         }
       ],
-      "new_score": 66.0,
+      "new_score": 77.0,
       "new_verdict": "partial",
-      "new_coverage": 0.5
+      "new_coverage": 0.667
     },
     {
       "turn_id": 6,
       "session_id": 4,
-      "human": "partial",
+      "human": "good",
       "old_score": 72,
       "old_verdict": "partial",
       "old_has_points": false,
@@ -293,21 +293,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 43,
+          "score": 35,
           "verdict": "bad",
-          "coverage_ratio": 0.167,
+          "coverage_ratio": 0.0,
           "capped_by": ""
         },
         {
-          "score": 43,
+          "score": 53,
           "verdict": "bad",
           "coverage_ratio": 0.167,
           "capped_by": ""
         }
       ],
-      "new_score": 43.0,
+      "new_score": 44.0,
       "new_verdict": "bad",
-      "new_coverage": 0.167
+      "new_coverage": 0.0
     },
     {
       "turn_id": 7,
@@ -337,20 +337,20 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 74,
-          "verdict": "partial",
+          "score": 80,
+          "verdict": "good",
           "coverage_ratio": 0.667,
           "capped_by": ""
         },
         {
-          "score": 74,
+          "score": 77,
           "verdict": "partial",
           "coverage_ratio": 0.667,
           "capped_by": ""
         }
       ],
-      "new_score": 74.0,
-      "new_verdict": "partial",
+      "new_score": 78.5,
+      "new_verdict": "good",
       "new_coverage": 0.667
     },
     {
@@ -378,22 +378,22 @@
       "answer": "面试官您好，我最有代表性的项目是校园视频平台。这是一个面向学校内部的视频社交系统，目的是方便教师分享课堂视频、家长了解学生校园生活。核心功能包括登录注册、视频上传播放评论点赞收藏搜索，用户分角色分为教师家长和和学生，注册采用邀请制保证平台只对本校人员开放。项目基于SpringCloud微服务架构，我独立负责后端全部业务模块的开发和维护，从数据库设计到接口实现到部署联调都是我一个人完成的。\n整体架构上，前端是微信小程序和H5，通过HTTPS请求经过Gateway网关做路由和JWT鉴权以及限流，然后分发到用户权限服务、视频服务和搜索服务三个核心微服务。数据存储层用MySQL存业务数据，Redis集群做缓存和计数，RabbitMQ做异步通信，ElasticSearch做全文检索。技术栈是Spring Boot、Spring Cloud、Spring Security、MySQL、Redis、RabbitMQ、ElasticSearch，部署用Docker加Nginx。\n我负责的核心模块主要有五个。第一个是用户体系和权限控制，设计了邀请制注册，管理员生成邀请码存在Redis里有过期时间，用户注册时校验邀请码有效性。权限模型是RBAC，角色分教师家长学生，教师和家长可以上传视频，学生只能观看，用Spring Security做方法级鉴权，JWT做无状态认证，Gateway统一校验token，黑名单机制支持主动登出。\n第二个是视频上传和异步处理，这也是我觉得最有技术含量的部分。一开始视频上传是同步的，接收文件后直接转码截图写库再返回，大视频转码要几十秒，接口经常超时，Tomcat线程池也容易被占满。后来我引入RabbitMQ做异步化改造，上传接口只负责接收文件、写临时存储、发消息到MQ，然后立即返回处理中状态，前端轮询查询结果。转码消费者从MQ拉消息，调用FFmpeg做转码和截图，完成后更新数据库状态。这样改造后上传接口响应时间从几十秒降到两百毫秒以内，系统吞吐量提升了五倍多。但这里引入了新问题，MQ重复消费会导致重复转码，我用videoId加taskId做幂等键，写去重表用数据库唯一约束兜底，消费者处理前先插入去重表，如果报DuplicateKeyException说明已经处理过，直接ACK跳过。转码失败的话重试三次后标记失败并告警。\n第三个是缓存设计，Redis里存了视频播放计数用Hash结构，高频写入定时批量刷回数据库，避免频繁写库。短信验证码用String结构设置五分钟过期。视频详情缓存用JSON格式，过期时间三十分钟加随机抖动防止雪崩。缓存更新用的是Cache Aside模式，写数据库后删缓存而不是更新缓存，避免并发写导致脏数据，同时用延迟双删进一步防止不一致。防护方面用布隆过滤器防穿透，互斥锁防击穿，过期时间加随机值防雪崩。\n第四个是搜索功能，视频上传完成后通过MQ异步同步视频标题标签描述到ElasticSearch，搜索接口用ES做全文检索加分页和高亮，按相关度和时间排序，搜索响应时间从原来数据库like的八百毫秒降到五十毫秒左右。\n第五个是网关和高可用，Gateway做统一路由、JWT校验和IP限流，Nacos做服务注册发现和配置中心，Sentinel做接口级限流和熔断降级。降级策略上Redis挂了就直查数据库并限流，ES挂了就降级为数据库模糊查询，转码MQ堆积就前端提示排队中。\n这个项目让我最大的收获是技术方案没有银弹，每个选择都有trade-off。异步化提升了性能但引入了幂等和一致性复杂度，缓存加速了读但带来了更新和失效问题。学会在性能和复杂度之间做权衡，是我从这个项目里得到的最大成长。",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 0,
+      "judge_failures": 2,
       "runs": [
         {
-          "score": 100,
+          "score": 96,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 100,
+          "score": 98,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 100.0,
+      "new_score": 97.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -414,24 +414,24 @@
       "answer": "\"最大的挑战其实是在消息总线的设计上。一开始我用的是简单的发布-订阅模式，每个 Agent 往总线里丢消息，其他 Agent 订阅自己关心的类型。但跑起来之后发现，当 Agent 数量超过 5 个、任务链路变长的时候，消息会互相干扰——比如规划 Agent 发出的指令还没执行完，检索 Agent 已经收到下一个任务的消息开始干活了，导致结果错乱。\n我当时的解法是加了一个任务 ID 维度的消息隔离，每个任务链路里的消息都带上 task_id，Agent 只处理属于自己当前 task 的消息。这个方案上线后基本能用，但后来发现如果某个 Agent 崩溃了，task_id 没有清理机制，会导致消息堆积。最后我是靠加了一个超时 TTL 来兜底解决的。\n说实话这块我觉得还有优化空间，比如后来我看到 AutoGen 的 GroupChat 机制其实是用 LLM 来做消息路由决策的，我那个项目没做到这一层，还是靠规则。\"",
       "position": "Agent 开发",
       "depth": 0,
-      "judge_failures": 0,
+      "judge_failures": 3,
       "runs": [
         {
-          "score": 81,
+          "score": 85,
           "verdict": "good",
-          "coverage_ratio": 0.667,
+          "coverage_ratio": 0.833,
           "capped_by": ""
         },
         {
-          "score": 81,
+          "score": 85,
           "verdict": "good",
-          "coverage_ratio": 0.667,
+          "coverage_ratio": 0.833,
           "capped_by": ""
         }
       ],
-      "new_score": 81.0,
+      "new_score": 85.0,
       "new_verdict": "good",
-      "new_coverage": 0.667
+      "new_coverage": 0.833
     },
     {
       "turn_id": 28,
@@ -454,21 +454,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 90,
+          "score": 96,
           "verdict": "good",
-          "coverage_ratio": 0.875,
+          "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 90,
+          "score": 94,
           "verdict": "good",
-          "coverage_ratio": 0.875,
+          "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 90.0,
+      "new_score": 95.0,
       "new_verdict": "good",
-      "new_coverage": 0.875
+      "new_coverage": 1.0
     },
     {
       "turn_id": 29,
@@ -491,9 +491,9 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 82,
-          "verdict": "good",
-          "coverage_ratio": 0.75,
+          "score": 73,
+          "verdict": "partial",
+          "coverage_ratio": 0.625,
           "capped_by": ""
         },
         {
@@ -503,9 +503,9 @@
           "capped_by": ""
         }
       ],
-      "new_score": 82.0,
-      "new_verdict": "good",
-      "new_coverage": 0.75
+      "new_score": 77.5,
+      "new_verdict": "partial",
+      "new_coverage": 0.625
     },
     {
       "turn_id": 31,
@@ -529,21 +529,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 88,
+          "score": 95,
           "verdict": "good",
-          "coverage_ratio": 0.7,
+          "coverage_ratio": 0.8,
           "capped_by": ""
         },
         {
-          "score": 88,
+          "score": 93,
           "verdict": "good",
           "coverage_ratio": 0.7,
           "capped_by": ""
         }
       ],
-      "new_score": 88.0,
+      "new_score": 94.0,
       "new_verdict": "good",
-      "new_coverage": 0.7
+      "new_coverage": 0.8
     },
     {
       "turn_id": 32,
@@ -566,7 +566,7 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 92,
+          "score": 94,
           "verdict": "good",
           "coverage_ratio": 0.75,
           "capped_by": ""
@@ -574,11 +574,11 @@
         {
           "score": 92,
           "verdict": "good",
-          "coverage_ratio": 0.75,
+          "coverage_ratio": 0.625,
           "capped_by": ""
         }
       ],
-      "new_score": 92.0,
+      "new_score": 93.0,
       "new_verdict": "good",
       "new_coverage": 0.75
     },
@@ -600,22 +600,22 @@
       "answer": "这块我确实做过，而且现在线上评测流程里 LLM-as-a-Judge 已经替代了大约 70% 的人工抽检工作量。\n整体架构——我把评估拆成了两个独立维度，分别用两个 Prompt 来跑：\n上下文相关性（Context Relevance）：给 LLM 一个 query + 一段检索到的文本，让它判断这段文本对回答该 query 有没有帮助，输出 relevant / partially_relevant / irrelevant，同时要求输出判断理由。\n回答事实一致性（Faithfulness）：给 LLM 一个 query + 检索上下文 + 模型最终回答，让它逐条列出回答中的 claim，标注每个 claim 是否能在上下文中找到支撑，输出 supported / partially_supported / contradicted / no_evidence。\nPrompt 设计上我做了几件事来保证稳定性：\nFew-shot 示例：每个 Prompt 里塞了 4 个示例（2 个正例 2 个反例），示例是从人工标注的历史数据里挑的，覆盖边界 case。比如『部分相关但有关键信息缺失』这种灰色地带的示例特意放了一个进去。\n输出格式强制：要求 JSON 格式输出，带 label、confidence、reason 三个字段。我解析的时候如果 JSON 格式不对就重试一次，重试失败就 fallback 到人工队列。\n角色设定：在 System Prompt 里明确写了『你是一个严格的信息检索质量评估员，你的判断标准应该基于文本是否包含直接回答 query 的信息，而不是基于文本看起来是否专业』。这个角色设定是我对比了三种不同表述后选的——加了『直接回答』这个限定词后，误判率明显下降。\n温度设的 0，保证同一条数据多次评估结果一致。\n稳定性验证——我跑了一个一致性测试：用 200 条人工标注过的数据，让 LLM Judge 跑三遍，计算三遍结果之间的 Cohen's Kappa。Kappa 值在上下文相关性这个维度达到了 0.82，事实一致性维度 0.77。然后和人工标注做对比，上下文相关性维度的准确率是 84%，事实一致性是 79%。\n但有个问题我一直没完全解决——对于 partially_relevant 这个中间档，LLM 的判断和人工标注的一致性只有 0.61，明显低于 relevant 和 irrelevant 的 0.85+。我怀疑是『部分相关』本身定义就比较模糊，人工标注员之间对这个档位的判断也不太一致。我后来试过把三档改成两档（只判 relevant / irrelevant），一致性立刻上到 0.88，但这样又丢掉了部分相关的细粒度信息，对优化检索排序的帮助变小了。目前还在两档和三档之间纠结。\n另外我还做了一个校准机制：每周从 LLM Judge 的评估结果里抽 50 条送人工复核，如果某一周的准确率掉到 80% 以下就触发 Prompt 迭代。上线三个月来 Prompt 迭代了两次，主要是补充新的边界 case 示例。\"",
       "position": "Agent 开发",
       "depth": 2,
-      "judge_failures": 1,
+      "judge_failures": 0,
       "runs": [
         {
-          "score": 92,
+          "score": 94,
           "verdict": "good",
           "coverage_ratio": 0.75,
           "capped_by": ""
         },
         {
-          "score": 92,
+          "score": 94,
           "verdict": "good",
           "coverage_ratio": 0.75,
           "capped_by": ""
         }
       ],
-      "new_score": 92.0,
+      "new_score": 94.0,
       "new_verdict": "good",
       "new_coverage": 0.75
     },
@@ -637,24 +637,24 @@
       "answer": "\"这两个偏见我确实都遇到过，而且是在做一致性测试的时候发现的——当时我随机打乱了检索结果的顺序重新跑 Judge，发现同一段文本排在第 1 位和第 3 位时，被判为 relevant 的概率差了大概 18 个百分点，位置偏见非常明显。\n位置偏见的处理——我用了两个策略叠加：\n一是位置随机化（Position Shuffling）：每次评估的时候，把候选文档的顺序随机打乱再送给 Judge，每个 query 跑两遍（不同顺序），取两次结果的一致性投票。如果两遍结果一样就采信，不一样就标记为 borderline 送人工。这个方案上线后，位置偏见带来的评分波动从 18% 降到了 5% 左右。\n二是去位置化 Prompt 改写：在 Prompt 里明确告诉模型『文档的顺序是随机的，不代表相关性高低』，同时把文档编号从 [1][2][3] 改成随机字母 [A][X][M] 这种无顺序暗示的标识。这个改动单独测过，能再降 2-3 个百分点。\n长度偏见的处理——我发现模型确实倾向于给写得长、看起来\"全面\"的回答打高分，即使长回答里有一半是废话。我的解法是：\n在 Faithfulness 评估的 Prompt 里加了一条约束：『请仅基于回答中每个 claim 是否能在上下文中找到支撑来评分，不要因为回答的篇幅长或语言流畅而提高评分。』同时在 Context Relevance 评估里，我加了一个长度归一化的逻辑——如果一段文本超过 500 字，Prompt 里会额外提示『注意区分文本长度和实际相关性，一段长文本可能包含大量无关背景信息』。\n验证方式——我构造了一个对抗测试集：把同一段高相关内容分别放在长文档（混了无关段落）和短文档（纯相关）里，看 Judge 的评分差异。加了去偏见 Prompt 之后，长短文档的评分差距从原来的 0.31（1 分制）缩小到了 0.12。\n不过说实话，位置随机化跑两遍的方案延迟翻倍了，线上如果流量大这个成本挺高的。我后来试过只跑一遍但加更强的去位置化 Prompt，效果比随机化两遍差 3 个百分点左右，目前还在权衡成本和准确性的平衡。\"",
       "position": "Agent 开发",
       "depth": 3,
-      "judge_failures": 2,
+      "judge_failures": 1,
       "runs": [
         {
           "score": 92,
           "verdict": "good",
-          "coverage_ratio": 0.75,
+          "coverage_ratio": 0.625,
           "capped_by": ""
         },
         {
           "score": 92,
           "verdict": "good",
-          "coverage_ratio": 0.75,
+          "coverage_ratio": 0.625,
           "capped_by": ""
         }
       ],
       "new_score": 92.0,
       "new_verdict": "good",
-      "new_coverage": 0.75
+      "new_coverage": 0.625
     },
     {
       "turn_id": 35,
@@ -674,24 +674,24 @@
       "answer": "长度偏见这个我当时确实遇到了，就是模型会给写得长的回答打高分。我的处理其实比较简单粗暴——就是在 Prompt 最后加了一句『请不要因为回答长就给高分』，然后就好了很多。\n具体的话我还试过把回答截断，比如超过 500 字就只取前 500 字送给 Judge 去评，这样长回答和短回答在输入长度上就一样了，应该就不会有偏见了。不过截断之后有时候会丢信息，导致评分偏低，我就又改成了取前 300 字……反正调了几次感觉差不多。\n还有一个是我在 Prompt 里加了一个例子，展示了一个短回答但质量很高得高分的 case，想让模型学一下。不过这个例子是我随手写的，不是从真实数据里挑的。\n哦对，我还想过一个办法就是把评分标准改成百分制，觉得这样粒度更细可能能缓解偏见，但后来发现模型给分都集中在 80-90 之间，区分度不大，就没继续用。\n说实话这块我确实没花太多时间深入搞，因为当时业务那边催着上线，我就先用了最简单的方式顶上了。\"",
       "position": "Agent 开发",
       "depth": 4,
-      "judge_failures": 0,
+      "judge_failures": 1,
       "runs": [
         {
-          "score": 60,
+          "score": 63,
           "verdict": "partial",
-          "coverage_ratio": 0.625,
+          "coverage_ratio": 0.5,
           "capped_by": ""
         },
         {
-          "score": 60,
+          "score": 67,
           "verdict": "partial",
           "coverage_ratio": 0.625,
           "capped_by": ""
         }
       ],
-      "new_score": 60.0,
+      "new_score": 65.0,
       "new_verdict": "partial",
-      "new_coverage": 0.625
+      "new_coverage": 0.5
     },
     {
       "turn_id": 53,
@@ -710,10 +710,10 @@
       "answer": "结束面试，不面了",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 0,
+      "judge_failures": 3,
       "runs": [
         {
-          "score": 0,
+          "score": 10,
           "verdict": "bad",
           "coverage_ratio": 0.0,
           "capped_by": ""
@@ -725,7 +725,7 @@
           "capped_by": ""
         }
       ],
-      "new_score": 0.0,
+      "new_score": 5.0,
       "new_verdict": "bad",
       "new_coverage": 0.0
     },
@@ -749,19 +749,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 0,
+          "score": 10,
           "verdict": "bad",
           "coverage_ratio": 0.0,
           "capped_by": ""
         },
         {
-          "score": 0,
+          "score": 10,
           "verdict": "bad",
           "coverage_ratio": 0.0,
           "capped_by": ""
         }
       ],
-      "new_score": 0.0,
+      "new_score": 10.0,
       "new_verdict": "bad",
       "new_coverage": 0.0
     },
@@ -786,21 +786,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 75,
-          "verdict": "partial",
-          "coverage_ratio": 0.75,
+          "score": 76,
+          "verdict": "good",
+          "coverage_ratio": 0.875,
           "capped_by": ""
         },
         {
-          "score": 75,
-          "verdict": "partial",
-          "coverage_ratio": 0.75,
+          "score": 80,
+          "verdict": "good",
+          "coverage_ratio": 0.875,
           "capped_by": ""
         }
       ],
-      "new_score": 75.0,
-      "new_verdict": "partial",
-      "new_coverage": 0.75
+      "new_score": 78.0,
+      "new_verdict": "good",
+      "new_coverage": 0.875
     },
     {
       "turn_id": 57,
@@ -823,26 +823,26 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 55,
-          "verdict": "partial",
-          "coverage_ratio": 0.75,
+          "score": 69,
+          "verdict": "good",
+          "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 55,
-          "verdict": "partial",
-          "coverage_ratio": 0.75,
+          "score": 69,
+          "verdict": "good",
+          "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 55.0,
-      "new_verdict": "partial",
-      "new_coverage": 0.75
+      "new_score": 69.0,
+      "new_verdict": "good",
+      "new_coverage": 1.0
     },
     {
       "turn_id": 58,
       "session_id": 21,
-      "human": "partial",
+      "human": "good",
       "old_score": 90,
       "old_verdict": "good",
       "old_has_points": false,
@@ -859,7 +859,7 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 87,
+          "score": 86,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
@@ -871,7 +871,7 @@
           "capped_by": ""
         }
       ],
-      "new_score": 87.0,
+      "new_score": 86.5,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -896,21 +896,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 75,
-          "verdict": "partial",
-          "coverage_ratio": 0.75,
+          "score": 86,
+          "verdict": "good",
+          "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 75,
-          "verdict": "partial",
+          "score": 82,
+          "verdict": "good",
           "coverage_ratio": 0.75,
           "capped_by": ""
         }
       ],
-      "new_score": 75.0,
-      "new_verdict": "partial",
-      "new_coverage": 0.75
+      "new_score": 84.0,
+      "new_verdict": "good",
+      "new_coverage": 1.0
     },
     {
       "turn_id": 60,
@@ -932,21 +932,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 65,
+          "score": 67,
           "verdict": "partial",
-          "coverage_ratio": 0.667,
+          "coverage_ratio": 0.5,
           "capped_by": ""
         },
         {
-          "score": 65,
+          "score": 72,
           "verdict": "partial",
-          "coverage_ratio": 0.667,
+          "coverage_ratio": 0.5,
           "capped_by": ""
         }
       ],
-      "new_score": 65.0,
+      "new_score": 69.5,
       "new_verdict": "partial",
-      "new_coverage": 0.667
+      "new_coverage": 0.5
     },
     {
       "turn_id": 65,
@@ -968,21 +968,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 91,
+          "score": 89,
           "verdict": "good",
-          "coverage_ratio": 0.833,
+          "coverage_ratio": 0.667,
           "capped_by": ""
         },
         {
-          "score": 91,
+          "score": 95,
           "verdict": "good",
           "coverage_ratio": 0.833,
           "capped_by": ""
         }
       ],
-      "new_score": 91.0,
+      "new_score": 92.0,
       "new_verdict": "good",
-      "new_coverage": 0.833
+      "new_coverage": 0.667
     },
     {
       "turn_id": 68,
@@ -1001,22 +1001,22 @@
       "answer": "这个问题我用的是分布式锁 + Lua 脚本的方案，保证回补操作的原子性。\n具体流程是这样的：\n定时任务节点扫描 deduct_log 表中状态为 PRE_DEDUCTED 且超过 5 分钟未变为 CONFIRMED 的记录，对每一条记录执行补偿。补偿前先用 Redis 分布式锁锁住这个 orderId：\nString lockKey = \"compensate_lock:\" + orderId;\nString lockValue = UUID.randomUUID().toString();\nBoolean locked = redisTemplate.opsForValue()\n    .setIfAbsent(lockKey, lockValue, 30, TimeUnit.SECONDS);\nif (!locked) {\n    return; // 别的节点在处理，跳过\n}\ntry {\n    // 双重检查：再查一次 deduct_log 状态\n    DeductLog log = deductLogMapper.selectById(orderId);\n    if (log.getStatus() != PRE_DEDUCTED) {\n        return;\n    }\n    // Lua 脚本原子性回补库存\n    String luaScript = \n        \"if redis.call('exists', KEYS[1]) == 1 then \" +\n        \"   redis.call('incrby', KEYS[1], ARGV[1]) \" +\n        \"   return 1 \" +\n        \"else \" +\n        \"   return 0 \" +\n        \"end\";\n    redisTemplate.execute(\n        new DefaultRedisScript<>(luaScript, Long.class),\n        Arrays.asList(\"stock:\" + skuId),\n        log.getDeductCount()\n    );\n    // 更新流水状态\n    log.setStatus(COMPENSATED);\n    deductLogMapper.updateById(log);\n} finally {\n    // 释放锁\n    if (lockValue.equals(redisTemplate.opsForValue().get(lockKey))) {\n        redisTemplate.delete(lockKey);\n    }\n}\n核心思路就是：分布式锁防并发 + 双重检查防重复 + Lua 脚本保证 Redis 操作的原子性。这样即使 3 个定时任务节点同时扫到同一条记录，只有一个能拿到锁执行回补，其他两个直接 return，不会重复加库存。\n另外锁的过期时间设了 30 秒，防止节点宕机导致死锁。释放锁的时候用 get 再 delete 做校验，避免误删别人的锁。",
       "position": "后端开发",
       "depth": 3,
-      "judge_failures": 2,
+      "judge_failures": 1,
       "runs": [
         {
-          "score": 94,
+          "score": 98,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 94,
+          "score": 92,
           "verdict": "good",
-          "coverage_ratio": 1.0,
+          "coverage_ratio": 0.833,
           "capped_by": ""
         }
       ],
-      "new_score": 94.0,
+      "new_score": 95.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     },
@@ -1037,23 +1037,23 @@
       "answer": "嗯，这个其实是我们当时做的时候一个体验上的取舍。\n用户点击下单之后，下单接口本身只做订单创建 + 库存预占，这两个是同步的，所以下单接口 P99 能压到 190ms。优惠券核算我们异步化之后，用户下单成功那一刻看到的订单详情页，优惠金额其实是下单时同步返回的\"预估优惠\"——就是调用优惠券服务查一个当前可用券的最大面额或者最优券，先展示给用户，让用户觉得\"哦，优惠生效了\"。\n然后真正的核算——就是优惠券的核销、使用记录写入、优惠金额精确计算——是 MQ 消费者异步做的。正常情况下消费者消费延迟在 50ms 以内，所以用户基本感知不到差异，下单后刷新一下订单详情就能看到准确金额。\n但如果优惠券核算服务积压了，比如消费者挂了或者处理变慢，消息延迟可能到 几秒甚至几十秒。这时候用户看到的还是那个\"预估优惠\"金额，不是精确值。等积压消化完，消费者处理完这条消息，订单表的优惠金额字段才会更新成真实值，用户再刷新就能看到准确数字了。\n所以准确回答你的问题：用户看到准确优惠金额的时间 = 消息从发到被消费处理的延迟，正常 50ms 左右，积压时取决于积压深度和消费速度，可能几秒到几十秒不等。\n我们当时也考虑过用 WebSocket 推送​ 或者 前端轮询​ 来主动通知用户金额已更新，但排期没做，目前就是用户手动刷新看到最新状态。",
       "position": "后端开发",
       "depth": 0,
-      "judge_failures": 0,
+      "judge_failures": 4,
       "runs": [
         {
-          "score": 79,
-          "verdict": "partial",
+          "score": 87,
+          "verdict": "good",
           "coverage_ratio": 0.667,
           "capped_by": ""
         },
         {
-          "score": 79,
-          "verdict": "partial",
+          "score": 87,
+          "verdict": "good",
           "coverage_ratio": 0.667,
           "capped_by": ""
         }
       ],
-      "new_score": 79.0,
-      "new_verdict": "partial",
+      "new_score": 87.0,
+      "new_verdict": "good",
       "new_coverage": 0.667
     },
     {
@@ -1076,21 +1076,21 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 36,
+          "score": 37,
           "verdict": "partial",
-          "coverage_ratio": 0.333,
+          "coverage_ratio": 0.5,
           "capped_by": ""
         },
         {
-          "score": 36,
+          "score": 43,
           "verdict": "partial",
-          "coverage_ratio": 0.333,
+          "coverage_ratio": 0.5,
           "capped_by": ""
         }
       ],
-      "new_score": 36.0,
+      "new_score": 40.0,
       "new_verdict": "partial",
-      "new_coverage": 0.333
+      "new_coverage": 0.5
     },
     {
       "turn_id": 79,
@@ -1112,26 +1112,26 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 71,
-          "verdict": "partial",
-          "coverage_ratio": 0.667,
+          "score": 83,
+          "verdict": "good",
+          "coverage_ratio": 0.833,
           "capped_by": ""
         },
         {
-          "score": 71,
-          "verdict": "partial",
-          "coverage_ratio": 0.667,
+          "score": 89,
+          "verdict": "good",
+          "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 71.0,
-      "new_verdict": "partial",
-      "new_coverage": 0.667
+      "new_score": 86.0,
+      "new_verdict": "good",
+      "new_coverage": 0.833
     },
     {
       "turn_id": 80,
       "session_id": 29,
-      "human": "partial",
+      "human": "good",
       "old_score": 69,
       "old_verdict": "partial",
       "old_has_points": true,
@@ -1148,19 +1148,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 69,
+          "score": 78,
           "verdict": "good",
           "coverage_ratio": 0.833,
           "capped_by": ""
         },
         {
-          "score": 69,
+          "score": 78,
           "verdict": "good",
           "coverage_ratio": 0.833,
           "capped_by": ""
         }
       ],
-      "new_score": 69.0,
+      "new_score": 78.0,
       "new_verdict": "good",
       "new_coverage": 0.833
     },
@@ -1184,19 +1184,19 @@
       "judge_failures": 0,
       "runs": [
         {
-          "score": 79,
+          "score": 90,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         },
         {
-          "score": 79,
+          "score": 86,
           "verdict": "good",
           "coverage_ratio": 1.0,
           "capped_by": ""
         }
       ],
-      "new_score": 79.0,
+      "new_score": 88.0,
       "new_verdict": "good",
       "new_coverage": 1.0
     }
