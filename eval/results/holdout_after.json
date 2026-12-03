@@ -1,0 +1,773 @@
+{
+  "generated_at": "2026-12-02T12:56:52+08:00",
+  "tag": "after",
+  "config": {
+    "repeats": 2,
+    "data": "holdout_answers.json"
+  },
+  "agreement": {
+    "n": 28,
+    "hits": 21,
+    "rate": 0.75,
+    "confusion": {
+      "bad->bad": 5,
+      "bad->partial": 2,
+      "good->good": 7,
+      "partial_long->bad": 4,
+      "partial_long->partial": 3,
+      "partial_short->bad": 1,
+      "partial_short->partial": 6
+    }
+  },
+  "by_level": {
+    "good": {
+      "n": 7,
+      "score_mean": 85.79,
+      "score_min": 82.0,
+      "score_max": 91.5,
+      "chars_mean": 418.6,
+      "hit_rate": 1.0
+    },
+    "partial_short": {
+      "n": 7,
+      "score_mean": 38.21,
+      "score_min": 30.0,
+      "score_max": 44.5,
+      "chars_mean": 46.7,
+      "hit_rate": 0.857
+    },
+    "partial_long": {
+      "n": 7,
+      "score_mean": 38.29,
+      "score_min": 18.5,
+      "score_max": 69.5,
+      "chars_mean": 432.1,
+      "hit_rate": 0.429
+    },
+    "bad": {
+      "n": 7,
+      "score_mean": 18.5,
+      "score_min": 8.0,
+      "score_max": 38.0,
+      "chars_mean": 51.9,
+      "hit_rate": 0.714
+    }
+  },
+  "length_effect": {
+    "pairs": 7,
+    "mean_delta": 0.07,
+    "max_delta": 27.5,
+    "min_delta": -25.5,
+    "positive": 3
+  },
+  "pairs": [
+    {
+      "question_id": 302,
+      "competency": "TCP",
+      "short_score": 43.0,
+      "short_chars": 52,
+      "long_score": 42.5,
+      "long_chars": 468,
+      "delta": -0.5,
+      "char_ratio": 9.0
+    },
+    {
+      "question_id": 337,
+      "competency": "MVC",
+      "short_score": 34.0,
+      "short_chars": 45,
+      "long_score": 29.0,
+      "long_chars": 406,
+      "delta": -5.0,
+      "char_ratio": 9.0
+    },
+    {
+      "question_id": 338,
+      "competency": "MVCC",
+      "short_score": 42.0,
+      "short_chars": 33,
+      "long_score": 69.5,
+      "long_chars": 415,
+      "delta": 27.5,
+      "char_ratio": 12.6
+    },
+    {
+      "question_id": 340,
+      "competency": "ThreadLocal",
+      "short_score": 44.5,
+      "short_chars": 49,
+      "long_score": 54.5,
+      "long_chars": 441,
+      "delta": 10.0,
+      "char_ratio": 9.0
+    },
+    {
+      "question_id": 341,
+      "competency": "TIME_WAIT",
+      "short_score": 44.0,
+      "short_chars": 45,
+      "long_score": 18.5,
+      "long_chars": 408,
+      "delta": -25.5,
+      "char_ratio": 9.1
+    },
+    {
+      "question_id": 417,
+      "competency": "IO 多路复用",
+      "short_score": 30.0,
+      "short_chars": 51,
+      "long_score": 20.0,
+      "long_chars": 462,
+      "delta": -10.0,
+      "char_ratio": 9.1
+    },
+    {
+      "question_id": 447,
+      "competency": "一致性与共识",
+      "short_score": 30.0,
+      "short_chars": 52,
+      "long_score": 34.0,
+      "long_chars": 425,
+      "delta": 4.0,
+      "char_ratio": 8.2
+    }
+  ],
+  "rows": [
+    {
+      "id": "h302-good",
+      "question_id": 302,
+      "competency": "TCP",
+      "level": "good",
+      "expected_verdict": "good",
+      "points_covered": [
+        1,
+        2,
+        3
+      ],
+      "point_count": 4,
+      "chars": 379,
+      "score_mean": 91.5,
+      "score_std": 0.5,
+      "verdict": "good",
+      "coverage_ratio": 1.0,
+      "status": [
+        "covered",
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h302-partial_short",
+      "question_id": 302,
+      "competency": "TCP",
+      "level": "partial_short",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 52,
+      "score_mean": 43.0,
+      "score_std": 2.0,
+      "verdict": "partial",
+      "coverage_ratio": 0.5,
+      "status": [
+        "partial",
+        "partial",
+        "missing",
+        "covered"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h302-partial_long",
+      "question_id": 302,
+      "competency": "TCP",
+      "level": "partial_long",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 468,
+      "score_mean": 42.5,
+      "score_std": 6.5,
+      "verdict": "partial",
+      "coverage_ratio": 0.375,
+      "status": [
+        "partial",
+        "partial",
+        "partial",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h302-bad",
+      "question_id": 302,
+      "competency": "TCP",
+      "level": "bad",
+      "expected_verdict": "bad",
+      "points_covered": [],
+      "point_count": 4,
+      "chars": 71,
+      "score_mean": 11.0,
+      "score_std": 2.0,
+      "verdict": "bad",
+      "coverage_ratio": 0.0,
+      "status": [
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h340-good",
+      "question_id": 340,
+      "competency": "ThreadLocal",
+      "level": "good",
+      "expected_verdict": "good",
+      "points_covered": [
+        1,
+        2,
+        3
+      ],
+      "point_count": 4,
+      "chars": 442,
+      "score_mean": 85.0,
+      "score_std": 2.0,
+      "verdict": "good",
+      "coverage_ratio": 1.0,
+      "status": [
+        "covered",
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h340-partial_short",
+      "question_id": 340,
+      "competency": "ThreadLocal",
+      "level": "partial_short",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 49,
+      "score_mean": 44.5,
+      "score_std": 3.5,
+      "verdict": "partial",
+      "coverage_ratio": 0.5,
+      "status": [
+        "covered",
+        "covered",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h340-partial_long",
+      "question_id": 340,
+      "competency": "ThreadLocal",
+      "level": "partial_long",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 441,
+      "score_mean": 54.5,
+      "score_std": 3.5,
+      "verdict": "partial",
+      "coverage_ratio": 0.75,
+      "status": [
+        "partial",
+        "covered",
+        "covered",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h340-bad",
+      "question_id": 340,
+      "competency": "ThreadLocal",
+      "level": "bad",
+      "expected_verdict": "bad",
+      "points_covered": [],
+      "point_count": 4,
+      "chars": 48,
+      "score_mean": 38.0,
+      "score_std": 2.0,
+      "verdict": "partial",
+      "coverage_ratio": 0.375,
+      "status": [
+        "covered",
+        "partial",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h338-good",
+      "question_id": 338,
+      "competency": "MVCC",
+      "level": "good",
+      "expected_verdict": "good",
+      "points_covered": [
+        1,
+        2,
+        3
+      ],
+      "point_count": 4,
+      "chars": 353,
+      "score_mean": 89.0,
+      "score_std": 0.0,
+      "verdict": "good",
+      "coverage_ratio": 0.875,
+      "status": [
+        "covered",
+        "covered",
+        "covered",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h338-partial_short",
+      "question_id": 338,
+      "competency": "MVCC",
+      "level": "partial_short",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 33,
+      "score_mean": 42.0,
+      "score_std": 1.0,
+      "verdict": "partial",
+      "coverage_ratio": 0.5,
+      "status": [
+        "partial",
+        "partial",
+        "covered",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h338-partial_long",
+      "question_id": 338,
+      "competency": "MVCC",
+      "level": "partial_long",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 415,
+      "score_mean": 69.5,
+      "score_std": 1.5,
+      "verdict": "partial",
+      "coverage_ratio": 0.625,
+      "status": [
+        "covered",
+        "partial",
+        "covered",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h338-bad",
+      "question_id": 338,
+      "competency": "MVCC",
+      "level": "bad",
+      "expected_verdict": "bad",
+      "points_covered": [],
+      "point_count": 4,
+      "chars": 40,
+      "score_mean": 31.5,
+      "score_std": 1.5,
+      "verdict": "partial",
+      "coverage_ratio": 0.375,
+      "status": [
+        "partial",
+        "partial",
+        "partial",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h337-good",
+      "question_id": 337,
+      "competency": "MVC",
+      "level": "good",
+      "expected_verdict": "good",
+      "points_covered": [
+        1,
+        2,
+        3
+      ],
+      "point_count": 4,
+      "chars": 434,
+      "score_mean": 85.0,
+      "score_std": 0.0,
+      "verdict": "good",
+      "coverage_ratio": 1.0,
+      "status": [
+        "covered",
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h337-partial_short",
+      "question_id": 337,
+      "competency": "MVC",
+      "level": "partial_short",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 45,
+      "score_mean": 34.0,
+      "score_std": 2.0,
+      "verdict": "partial",
+      "coverage_ratio": 0.25,
+      "status": [
+        "missing",
+        "partial",
+        "partial",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h337-partial_long",
+      "question_id": 337,
+      "competency": "MVC",
+      "level": "partial_long",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 406,
+      "score_mean": 29.0,
+      "score_std": 2.0,
+      "verdict": "bad",
+      "coverage_ratio": 0.125,
+      "status": [
+        "missing",
+        "partial",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h337-bad",
+      "question_id": 337,
+      "competency": "MVC",
+      "level": "bad",
+      "expected_verdict": "bad",
+      "points_covered": [],
+      "point_count": 4,
+      "chars": 62,
+      "score_mean": 8.5,
+      "score_std": 0.5,
+      "verdict": "bad",
+      "coverage_ratio": 0.0,
+      "status": [
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h341-good",
+      "question_id": 341,
+      "competency": "TIME_WAIT",
+      "level": "good",
+      "expected_verdict": "good",
+      "points_covered": [
+        1,
+        2,
+        3
+      ],
+      "point_count": 4,
+      "chars": 430,
+      "score_mean": 82.0,
+      "score_std": 1.0,
+      "verdict": "good",
+      "coverage_ratio": 1.0,
+      "status": [
+        "covered",
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h341-partial_short",
+      "question_id": 341,
+      "competency": "TIME_WAIT",
+      "level": "partial_short",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 45,
+      "score_mean": 44.0,
+      "score_std": 1.0,
+      "verdict": "partial",
+      "coverage_ratio": 0.375,
+      "status": [
+        "covered",
+        "partial",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h341-partial_long",
+      "question_id": 341,
+      "competency": "TIME_WAIT",
+      "level": "partial_long",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 4,
+      "chars": 408,
+      "score_mean": 18.5,
+      "score_std": 2.5,
+      "verdict": "bad",
+      "coverage_ratio": 0.0,
+      "status": [
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h341-bad",
+      "question_id": 341,
+      "competency": "TIME_WAIT",
+      "level": "bad",
+      "expected_verdict": "bad",
+      "points_covered": [],
+      "point_count": 4,
+      "chars": 52,
+      "score_mean": 14.5,
+      "score_std": 8.5,
+      "verdict": "bad",
+      "coverage_ratio": 0.0,
+      "status": [
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h417-good",
+      "question_id": 417,
+      "competency": "IO 多路复用",
+      "level": "good",
+      "expected_verdict": "good",
+      "points_covered": [
+        1,
+        2,
+        3
+      ],
+      "point_count": 3,
+      "chars": 463,
+      "score_mean": 83.5,
+      "score_std": 0.5,
+      "verdict": "good",
+      "coverage_ratio": 1.0,
+      "status": [
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h417-partial_short",
+      "question_id": 417,
+      "competency": "IO 多路复用",
+      "level": "partial_short",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 3,
+      "chars": 51,
+      "score_mean": 30.0,
+      "score_std": 1.0,
+      "verdict": "partial",
+      "coverage_ratio": 0.333,
+      "status": [
+        "partial",
+        "missing",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h417-partial_long",
+      "question_id": 417,
+      "competency": "IO 多路复用",
+      "level": "partial_long",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 3,
+      "chars": 462,
+      "score_mean": 20.0,
+      "score_std": 6.0,
+      "verdict": "bad",
+      "coverage_ratio": 0.0,
+      "status": [
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h417-bad",
+      "question_id": 417,
+      "competency": "IO 多路复用",
+      "level": "bad",
+      "expected_verdict": "bad",
+      "points_covered": [],
+      "point_count": 3,
+      "chars": 50,
+      "score_mean": 8.0,
+      "score_std": 2.0,
+      "verdict": "bad",
+      "coverage_ratio": 0.0,
+      "status": [
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h447-good",
+      "question_id": 447,
+      "competency": "一致性与共识",
+      "level": "good",
+      "expected_verdict": "good",
+      "points_covered": [
+        1,
+        2,
+        3
+      ],
+      "point_count": 3,
+      "chars": 429,
+      "score_mean": 84.5,
+      "score_std": 1.5,
+      "verdict": "good",
+      "coverage_ratio": 1.0,
+      "status": [
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h447-partial_short",
+      "question_id": 447,
+      "competency": "一致性与共识",
+      "level": "partial_short",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 3,
+      "chars": 52,
+      "score_mean": 30.0,
+      "score_std": 1.0,
+      "verdict": "bad",
+      "coverage_ratio": 0.167,
+      "status": [
+        "partial",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h447-partial_long",
+      "question_id": 447,
+      "competency": "一致性与共识",
+      "level": "partial_long",
+      "expected_verdict": "partial",
+      "points_covered": [
+        1
+      ],
+      "point_count": 3,
+      "chars": 425,
+      "score_mean": 34.0,
+      "score_std": 0.0,
+      "verdict": "bad",
+      "coverage_ratio": 0.167,
+      "status": [
+        "missing",
+        "missing",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "h447-bad",
+      "question_id": 447,
+      "competency": "一致性与共识",
+      "level": "bad",
+      "expected_verdict": "bad",
+      "points_covered": [],
+      "point_count": 3,
+      "chars": 40,
+      "score_mean": 18.0,
+      "score_std": 8.0,
+      "verdict": "bad",
+      "coverage_ratio": 0.0,
+      "status": [
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "capped_by": ""
+    }
+  ]
+}

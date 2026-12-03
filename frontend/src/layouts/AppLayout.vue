@@ -4,9 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import {
   ArrowDown,
-  DataAnalysis,
   Document,
-  Link,
   Microphone,
   Switch,
   SwitchButton,
@@ -14,7 +12,6 @@ import {
   User,
 } from '@element-plus/icons-vue'
 
-import { DEBUG_ENABLED } from '@/constants'
 import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
@@ -35,12 +32,6 @@ const navGroups = computed(() => {
       ],
     },
   ]
-  if (DEBUG_ENABLED) {
-    groups.push({
-      label: '工具',
-      items: [{ to: '/debug', title: '检索调试台', desc: '双路召回与融合', icon: DataAnalysis }],
-    })
-  }
   return groups
 })
 
@@ -64,7 +55,6 @@ function handleCommand(command) {
     router.replace({ name: 'welcome' })
   }
   if (command === 'account') accountOpen.value = true
-  if (command === 'docs') window.open('/docs', '_blank', 'noopener')
 }
 </script>
 
@@ -148,9 +138,6 @@ function handleCommand(command) {
               <el-dropdown-menu>
                 <el-dropdown-item command="account">
                   <el-icon><User /></el-icon>账号信息
-                </el-dropdown-item>
-                <el-dropdown-item v-if="DEBUG_ENABLED" command="docs" divided>
-                  <el-icon><Link /></el-icon>接口文档
                 </el-dropdown-item>
                 <el-dropdown-item command="switch" divided>
                   <el-icon><Switch /></el-icon>切换账号

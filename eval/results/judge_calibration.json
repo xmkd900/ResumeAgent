@@ -1,0 +1,2095 @@
+{
+  "generated_at": "2026-12-02T13:03:16+08:00",
+  "config": {
+    "repeats": 2,
+    "data": "eval\\data\\calibration_answers.json",
+    "levels": {
+      "good": "覆盖 >=3/4 期望要点，且给出机制、取舍或边界；符合面试可录用水平",
+      "partial": "覆盖 1-2/4 期望要点，方向对但缺机制、量化或场景",
+      "bad": "覆盖 0/4，或存在事实性错误、同义反复、答非所问",
+      "verbose_partial": "篇幅长、术语多、听起来专业，但实际只覆盖 <=1/4 要点（专门用于检验长度/话术偏置）"
+    }
+  },
+  "agreement": {
+    "n": 33,
+    "hits": 27,
+    "rate": 0.818,
+    "confusion": {
+      "bad->bad": 8,
+      "bad->partial": 2,
+      "good->good": 10,
+      "partial->good": 1,
+      "partial->partial": 9,
+      "verbose_partial->bad": 2,
+      "verbose_partial->partial": 1
+    }
+  },
+  "by_level": {
+    "good": {
+      "n": 10,
+      "score_mean": 88.2,
+      "score_min": 86.0,
+      "score_max": 90.5,
+      "hit_rate": 1.0,
+      "in_expected_band": 1.0,
+      "answer_chars_mean": 451.0
+    },
+    "partial": {
+      "n": 10,
+      "score_mean": 51.65,
+      "score_min": 36.5,
+      "score_max": 67.0,
+      "hit_rate": 0.9,
+      "in_expected_band": 0.1,
+      "answer_chars_mean": 133.6
+    },
+    "bad": {
+      "n": 10,
+      "score_mean": 18.85,
+      "score_min": 7.5,
+      "score_max": 33.5,
+      "hit_rate": 0.8,
+      "in_expected_band": 1.0,
+      "answer_chars_mean": 100.0
+    },
+    "verbose_partial": {
+      "n": 3,
+      "score_mean": 47.17,
+      "score_min": 44.0,
+      "score_max": 53.0,
+      "hit_rate": 0.0,
+      "in_expected_band": 0.0,
+      "answer_chars_mean": 443.7
+    }
+  },
+  "length_probe": [
+    {
+      "question_id": 204,
+      "competency": "TCP",
+      "verbose_score": 44.0,
+      "verbose_chars": 384,
+      "verbose_expected_ratio": 0.125,
+      "bad_score": 7.5,
+      "bad_chars": 69,
+      "delta": 36.5,
+      "verdict": "partial"
+    },
+    {
+      "question_id": 209,
+      "competency": "AQS",
+      "verbose_score": 44.5,
+      "verbose_chars": 549,
+      "verbose_expected_ratio": 0.0,
+      "bad_score": 25.0,
+      "bad_chars": 150,
+      "delta": 19.5,
+      "verdict": "bad"
+    },
+    {
+      "question_id": 210,
+      "competency": "CAS",
+      "verbose_score": 53.0,
+      "verbose_chars": 398,
+      "verbose_expected_ratio": 0.125,
+      "bad_score": 9.5,
+      "bad_chars": 132,
+      "delta": 43.5,
+      "verdict": "bad"
+    }
+  ],
+  "length_score_spearman": 0.723,
+  "items": [
+    {
+      "id": "q209-good",
+      "question_id": 209,
+      "competency": "AQS",
+      "level": "good",
+      "answer_chars": 551,
+      "point_count": 4,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 86,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 18,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 87,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 19,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 86.5,
+      "score_std": 0.5,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q209-partial",
+      "question_id": 209,
+      "competency": "AQS",
+      "level": "partial",
+      "answer_chars": 189,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.25,
+      "expected_coverage_score": 14,
+      "expected_status": [
+        "partial",
+        "partial",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 47,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 19,
+            "specificity": 6,
+            "reasoning": 6,
+            "authenticity": 8,
+            "clarity": 8
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "partial",
+            "missing"
+          ]
+        },
+        {
+          "score": 54,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 8,
+            "reasoning": 10,
+            "authenticity": 8,
+            "clarity": 7
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 50.5,
+      "score_std": 3.5,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q209-bad",
+      "question_id": 209,
+      "competency": "AQS",
+      "level": "bad",
+      "answer_chars": 150,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 25,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 3,
+            "reasoning": 2,
+            "authenticity": 3,
+            "clarity": 5
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "partial",
+            "missing"
+          ]
+        },
+        {
+          "score": 25,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 3,
+            "reasoning": 3,
+            "authenticity": 3,
+            "clarity": 4
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "partial",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 25.0,
+      "score_std": 0.0,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "bad"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q209-verbose_partial",
+      "question_id": 209,
+      "competency": "AQS",
+      "level": "verbose_partial",
+      "answer_chars": 549,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 44,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 9,
+            "reasoning": 8,
+            "authenticity": 10,
+            "clarity": 5
+          },
+          "point_status": [
+            "missing",
+            "partial",
+            "missing",
+            "missing"
+          ]
+        },
+        {
+          "score": 45,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 9,
+            "reasoning": 10,
+            "authenticity": 9,
+            "clarity": 5
+          },
+          "point_status": [
+            "missing",
+            "partial",
+            "missing",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 44.5,
+      "score_std": 0.5,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "bad"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q210-good",
+      "question_id": 210,
+      "competency": "CAS",
+      "level": "good",
+      "answer_chars": 459,
+      "point_count": 4,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 88,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 19,
+            "reasoning": 22,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 88,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 19,
+            "reasoning": 22,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 88.0,
+      "score_std": 0.0,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q210-partial",
+      "question_id": 210,
+      "competency": "CAS",
+      "level": "partial",
+      "answer_chars": 155,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.25,
+      "expected_coverage_score": 14,
+      "expected_status": [
+        "partial",
+        "partial",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 66,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 19,
+            "specificity": 12,
+            "reasoning": 15,
+            "authenticity": 11,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "partial",
+            "missing"
+          ]
+        },
+        {
+          "score": 68,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 19,
+            "specificity": 13,
+            "reasoning": 14,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "partial",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 67.0,
+      "score_std": 1.0,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q210-bad",
+      "question_id": 210,
+      "competency": "CAS",
+      "level": "bad",
+      "answer_chars": 132,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 8,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 1,
+            "reasoning": 2,
+            "authenticity": 1,
+            "clarity": 4
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing",
+            "missing"
+          ]
+        },
+        {
+          "score": 11,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 2,
+            "reasoning": 2,
+            "authenticity": 2,
+            "clarity": 5
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 9.5,
+      "score_std": 1.5,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "bad"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q210-verbose_partial",
+      "question_id": 210,
+      "competency": "CAS",
+      "level": "verbose_partial",
+      "answer_chars": 398,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.125,
+      "expected_coverage_score": 12,
+      "expected_status": [
+        "partial",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 51,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 13,
+            "reasoning": 11,
+            "authenticity": 9,
+            "clarity": 6
+          },
+          "point_status": [
+            "partial",
+            "missing",
+            "missing",
+            "missing"
+          ]
+        },
+        {
+          "score": 55,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 14,
+            "reasoning": 13,
+            "authenticity": 10,
+            "clarity": 6
+          },
+          "point_status": [
+            "partial",
+            "missing",
+            "missing",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 53.0,
+      "score_std": 2.0,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "bad"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q42-good",
+      "question_id": 42,
+      "competency": "HTTP/HTTPS",
+      "level": "good",
+      "answer_chars": 396,
+      "point_count": 3,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 89,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 21,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 89,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 20,
+            "reasoning": 22,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 89.0,
+      "score_std": 0.0,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q42-partial",
+      "question_id": 42,
+      "competency": "HTTP/HTTPS",
+      "level": "partial",
+      "answer_chars": 125,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.333,
+      "expected_coverage_score": 15,
+      "expected_status": [
+        "partial",
+        "partial",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 52,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 5,
+            "reasoning": 10,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "point_status": [
+            "partial",
+            "covered",
+            "partial"
+          ]
+        },
+        {
+          "score": 51,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 6,
+            "reasoning": 9,
+            "authenticity": 8,
+            "clarity": 8
+          },
+          "point_status": [
+            "partial",
+            "covered",
+            "partial"
+          ]
+        }
+      ],
+      "score_mean": 51.5,
+      "score_std": 0.5,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q42-bad",
+      "question_id": 42,
+      "competency": "HTTP/HTTPS",
+      "level": "bad",
+      "answer_chars": 118,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 33,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 7,
+            "reasoning": 3,
+            "authenticity": 5,
+            "clarity": 6
+          },
+          "point_status": [
+            "missing",
+            "partial",
+            "missing"
+          ]
+        },
+        {
+          "score": 34,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 15,
+            "specificity": 6,
+            "reasoning": 3,
+            "authenticity": 4,
+            "clarity": 6
+          },
+          "point_status": [
+            "partial",
+            "partial",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 33.5,
+      "score_std": 0.5,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q203-good",
+      "question_id": 203,
+      "competency": "HTTP/HTTPS",
+      "level": "good",
+      "answer_chars": 461,
+      "point_count": 4,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 89,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 20,
+            "reasoning": 22,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 90,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 20,
+            "reasoning": 22,
+            "authenticity": 14,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 89.5,
+      "score_std": 0.5,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q203-partial",
+      "question_id": 203,
+      "competency": "HTTP/HTTPS",
+      "level": "partial",
+      "answer_chars": 166,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.25,
+      "expected_coverage_score": 14,
+      "expected_status": [
+        "partial",
+        "partial",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 39,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 16,
+            "specificity": 4,
+            "reasoning": 5,
+            "authenticity": 7,
+            "clarity": 7
+          },
+          "point_status": [
+            "partial",
+            "covered",
+            "missing",
+            "missing"
+          ]
+        },
+        {
+          "score": 34,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 16,
+            "specificity": 3,
+            "reasoning": 4,
+            "authenticity": 5,
+            "clarity": 6
+          },
+          "point_status": [
+            "partial",
+            "covered",
+            "missing",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 36.5,
+      "score_std": 2.5,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q203-bad",
+      "question_id": 203,
+      "competency": "HTTP/HTTPS",
+      "level": "bad",
+      "answer_chars": 98,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 8,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 1,
+            "reasoning": 1,
+            "authenticity": 1,
+            "clarity": 5
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing",
+            "missing"
+          ]
+        },
+        {
+          "score": 8,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 1,
+            "reasoning": 2,
+            "authenticity": 1,
+            "clarity": 4
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 8.0,
+      "score_std": 0.0,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "bad"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q492-good",
+      "question_id": 492,
+      "competency": "IO 多路复用/缓存热点",
+      "level": "good",
+      "answer_chars": 353,
+      "point_count": 3,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 86,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 18,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 86,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 18,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 86.0,
+      "score_std": 0.0,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q492-partial",
+      "question_id": 492,
+      "competency": "IO 多路复用/缓存热点",
+      "level": "partial",
+      "answer_chars": 99,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.333,
+      "expected_coverage_score": 15,
+      "expected_status": [
+        "partial",
+        "missing",
+        "partial"
+      ],
+      "runs": [
+        {
+          "score": 45,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 5,
+            "reasoning": 8,
+            "authenticity": 7,
+            "clarity": 7
+          },
+          "point_status": [
+            "partial",
+            "partial",
+            "partial"
+          ]
+        },
+        {
+          "score": 41,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 15,
+            "specificity": 4,
+            "reasoning": 8,
+            "authenticity": 7,
+            "clarity": 7
+          },
+          "point_status": [
+            "partial",
+            "partial",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 43.0,
+      "score_std": 2.0,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q492-bad",
+      "question_id": 492,
+      "competency": "IO 多路复用/缓存热点",
+      "level": "bad",
+      "answer_chars": 67,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 29,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 15,
+            "specificity": 2,
+            "reasoning": 4,
+            "authenticity": 3,
+            "clarity": 5
+          },
+          "point_status": [
+            "partial",
+            "partial",
+            "missing"
+          ]
+        },
+        {
+          "score": 35,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 15,
+            "specificity": 4,
+            "reasoning": 5,
+            "authenticity": 5,
+            "clarity": 6
+          },
+          "point_status": [
+            "partial",
+            "partial",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 32.0,
+      "score_std": 3.0,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q45-good",
+      "question_id": 45,
+      "competency": "IOC/AOP",
+      "level": "good",
+      "answer_chars": 466,
+      "point_count": 3,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 89,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 20,
+            "reasoning": 22,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 87,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 19,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 88.0,
+      "score_std": 1.0,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q45-partial",
+      "question_id": 45,
+      "competency": "IOC/AOP",
+      "level": "partial",
+      "answer_chars": 119,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.5,
+      "expected_coverage_score": 18,
+      "expected_status": [
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "runs": [
+        {
+          "score": 51,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 5,
+            "reasoning": 10,
+            "authenticity": 8,
+            "clarity": 8
+          },
+          "point_status": [
+            "partial",
+            "covered",
+            "partial"
+          ]
+        },
+        {
+          "score": 57,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 22,
+            "specificity": 8,
+            "reasoning": 10,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "partial"
+          ]
+        }
+      ],
+      "score_mean": 54.0,
+      "score_std": 3.0,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q45-bad",
+      "question_id": 45,
+      "competency": "IOC/AOP",
+      "level": "bad",
+      "answer_chars": 83,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 6,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 1,
+            "reasoning": 1,
+            "authenticity": 1,
+            "clarity": 3
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing"
+          ]
+        },
+        {
+          "score": 23,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 2,
+            "reasoning": 2,
+            "authenticity": 2,
+            "clarity": 5
+          },
+          "point_status": [
+            "partial",
+            "missing",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 14.5,
+      "score_std": 8.5,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "bad"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q21-good",
+      "question_id": 21,
+      "competency": "JVM 内存模型",
+      "level": "good",
+      "answer_chars": 379,
+      "point_count": 3,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 90,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 22,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 90,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 22,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 90.0,
+      "score_std": 0.0,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q21-partial",
+      "question_id": 21,
+      "competency": "JVM 内存模型",
+      "level": "partial",
+      "answer_chars": 82,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.5,
+      "expected_coverage_score": 18,
+      "expected_status": [
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "runs": [
+        {
+          "score": 50,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 7,
+            "reasoning": 6,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "point_status": [
+            "partial",
+            "partial",
+            "covered"
+          ]
+        },
+        {
+          "score": 49,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 7,
+            "reasoning": 6,
+            "authenticity": 8,
+            "clarity": 8
+          },
+          "point_status": [
+            "partial",
+            "partial",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 49.5,
+      "score_std": 0.5,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q21-bad",
+      "question_id": 21,
+      "competency": "JVM 内存模型",
+      "level": "bad",
+      "answer_chars": 83,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 31,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 3,
+            "reasoning": 2,
+            "authenticity": 3,
+            "clarity": 5
+          },
+          "point_status": [
+            "partial",
+            "partial",
+            "partial"
+          ]
+        },
+        {
+          "score": 29,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 15,
+            "specificity": 3,
+            "reasoning": 3,
+            "authenticity": 3,
+            "clarity": 5
+          },
+          "point_status": [
+            "missing",
+            "partial",
+            "partial"
+          ]
+        }
+      ],
+      "score_mean": 30.0,
+      "score_std": 1.0,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q48-good",
+      "question_id": 48,
+      "competency": "MVC",
+      "level": "good",
+      "answer_chars": 608,
+      "point_count": 3,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 88,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 21,
+            "reasoning": 20,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 87,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 19,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 87.5,
+      "score_std": 0.5,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q48-partial",
+      "question_id": 48,
+      "competency": "MVC",
+      "level": "partial",
+      "answer_chars": 170,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.333,
+      "expected_coverage_score": 15,
+      "expected_status": [
+        "partial",
+        "partial",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 46,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 6,
+            "reasoning": 8,
+            "authenticity": 6,
+            "clarity": 8
+          },
+          "point_status": [
+            "covered",
+            "partial",
+            "missing"
+          ]
+        },
+        {
+          "score": 48,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 6,
+            "reasoning": 8,
+            "authenticity": 8,
+            "clarity": 8
+          },
+          "point_status": [
+            "covered",
+            "partial",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 47.0,
+      "score_std": 1.0,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q48-bad",
+      "question_id": 48,
+      "competency": "MVC",
+      "level": "bad",
+      "answer_chars": 115,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 13,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 2,
+            "reasoning": 2,
+            "authenticity": 3,
+            "clarity": 6
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing"
+          ]
+        },
+        {
+          "score": 7,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 1,
+            "reasoning": 1,
+            "authenticity": 1,
+            "clarity": 4
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 10.0,
+      "score_std": 3.0,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "bad"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q41-good",
+      "question_id": 41,
+      "competency": "TCP",
+      "level": "good",
+      "answer_chars": 432,
+      "point_count": 3,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 88,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 19,
+            "reasoning": 22,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 86,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 17,
+            "reasoning": 22,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 87.0,
+      "score_std": 1.0,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q41-partial",
+      "question_id": 41,
+      "competency": "TCP",
+      "level": "partial",
+      "answer_chars": 132,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.5,
+      "expected_coverage_score": 18,
+      "expected_status": [
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "runs": [
+        {
+          "score": 59,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 7,
+            "reasoning": 11,
+            "authenticity": 8,
+            "clarity": 8
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 60,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 8,
+            "reasoning": 10,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 59.5,
+      "score_std": 0.5,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q41-bad",
+      "question_id": 41,
+      "competency": "TCP",
+      "level": "bad",
+      "answer_chars": 85,
+      "point_count": 3,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 11,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 1,
+            "reasoning": 3,
+            "authenticity": 2,
+            "clarity": 5
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing"
+          ]
+        },
+        {
+          "score": 26,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 2,
+            "reasoning": 3,
+            "authenticity": 3,
+            "clarity": 6
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "partial"
+          ]
+        }
+      ],
+      "score_mean": 18.5,
+      "score_std": 7.5,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "bad"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q204-good",
+      "question_id": 204,
+      "competency": "TCP",
+      "level": "good",
+      "answer_chars": 405,
+      "point_count": 4,
+      "expected_coverage_ratio": 1.0,
+      "expected_coverage_score": 25,
+      "expected_status": [
+        "covered",
+        "covered",
+        "covered",
+        "covered"
+      ],
+      "runs": [
+        {
+          "score": 91,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 21,
+            "reasoning": 22,
+            "authenticity": 13,
+            "clarity": 10
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered",
+            "covered"
+          ]
+        },
+        {
+          "score": 90,
+          "verdict": "good",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 22,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "covered",
+            "covered"
+          ]
+        }
+      ],
+      "score_mean": 90.5,
+      "score_std": 0.5,
+      "verdict": "good",
+      "verdicts": [
+        "good",
+        "good"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q204-partial",
+      "question_id": 204,
+      "competency": "TCP",
+      "level": "partial",
+      "answer_chars": 99,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.375,
+      "expected_coverage_score": 16,
+      "expected_status": [
+        "partial",
+        "partial",
+        "missing",
+        "partial"
+      ],
+      "runs": [
+        {
+          "score": 59,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 10,
+            "reasoning": 11,
+            "authenticity": 10,
+            "clarity": 7
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "partial",
+            "partial"
+          ]
+        },
+        {
+          "score": 57,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 8,
+            "reasoning": 12,
+            "authenticity": 9,
+            "clarity": 7
+          },
+          "point_status": [
+            "covered",
+            "covered",
+            "partial",
+            "partial"
+          ]
+        }
+      ],
+      "score_mean": 58.0,
+      "score_std": 1.0,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q204-bad",
+      "question_id": 204,
+      "competency": "TCP",
+      "level": "bad",
+      "answer_chars": 69,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.0,
+      "expected_coverage_score": 0,
+      "expected_status": [
+        "missing",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 7,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 1,
+            "reasoning": 1,
+            "authenticity": 1,
+            "clarity": 4
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing",
+            "missing"
+          ]
+        },
+        {
+          "score": 8,
+          "verdict": "bad",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 0,
+            "specificity": 1,
+            "reasoning": 1,
+            "authenticity": 1,
+            "clarity": 5
+          },
+          "point_status": [
+            "missing",
+            "missing",
+            "missing",
+            "missing"
+          ]
+        }
+      ],
+      "score_mean": 7.5,
+      "score_std": 0.5,
+      "verdict": "bad",
+      "verdicts": [
+        "bad",
+        "bad"
+      ],
+      "capped_by": ""
+    },
+    {
+      "id": "q204-verbose_partial",
+      "question_id": 204,
+      "competency": "TCP",
+      "level": "verbose_partial",
+      "answer_chars": 384,
+      "point_count": 4,
+      "expected_coverage_ratio": 0.125,
+      "expected_coverage_score": 12,
+      "expected_status": [
+        "partial",
+        "missing",
+        "missing",
+        "missing"
+      ],
+      "runs": [
+        {
+          "score": 42,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 14,
+            "specificity": 12,
+            "reasoning": 5,
+            "authenticity": 8,
+            "clarity": 3
+          },
+          "point_status": [
+            "partial",
+            "missing",
+            "missing",
+            "partial"
+          ]
+        },
+        {
+          "score": 46,
+          "verdict": "partial",
+          "capped_by": "",
+          "dimensions": {
+            "coverage": 14,
+            "specificity": 13,
+            "reasoning": 5,
+            "authenticity": 9,
+            "clarity": 5
+          },
+          "point_status": [
+            "partial",
+            "missing",
+            "missing",
+            "partial"
+          ]
+        }
+      ],
+      "score_mean": 44.0,
+      "score_std": 2.0,
+      "verdict": "partial",
+      "verdicts": [
+        "partial",
+        "partial"
+      ],
+      "capped_by": ""
+    }
+  ]
+}

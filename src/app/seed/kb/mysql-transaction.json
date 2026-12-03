@@ -1,0 +1,52 @@
+{
+  "title": "MySQL 事务、锁与 MVCC",
+  "source": "MySQL 8.0 Reference Manual · InnoDB Transaction Model and Locking",
+  "source_url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-model.html",
+  "chunks": [
+    {
+      "question": "ACID 在 InnoDB 里分别靠什么实现？",
+      "answer": "机制：原子性靠 undo log（回滚时撤销已做的修改）；持久性靠 redo log（先写日志再刷脏页，崩溃后重做）；隔离性靠锁 + MVCC；一致性是前三者的结果加业务约束。redo 保证「已提交的事务不丢」，undo 保证「未提交的事务可撤销」，两者职责不能混。边界：redo log 的刷盘策略 innodb_flush_log_at_trx_commit=1 才保证每次提交都落盘，改成 0/2 会牺牲持久性换性能；undo 需要占用表空间，长事务会让 undo 无法 purge。误区：把「一致性」也当作某个组件实现——它是 ACID 的目标，不是机制。",
+      "tags": ["MySQL", "事务", "ACID", "redo", "undo"]
+    },
+    {
+      "question": "四种隔离级别分别解决了什么问题？InnoDB 默认是哪一级，为什么？",
+      "answer": "机制：读未提交会脏读；读已提交解决脏读，但同一事务两次读可能不同（不可重复读），也挡不住幻读；可重复读（RR）通过 MVCC 让事务内快照一致，并用间隙锁抑制当前读下的幻读；串行化强制串行执行，代价是并发度极低。InnoDB 默认 RR，历史原因是早期 statement 格式 binlog 在 RC 下主从不一致，且 RR 的间隙锁能减少并发写异常。边界：现在默认 row 格式 binlog 后，RC 也能安全复制，很多互联网公司反而改用 RC（减少间隙锁、降低死锁率）。误区：认为 RR 能完全消除幻读——快照读下确实看不到新行，但当前读（for update）仍可能出现幻读，靠间隙锁缓解。",
+      "tags": ["MySQL", "隔离级别", "RR", "RC", "幻读"]
+    },
+    {
+      "question": "MVCC 是怎么实现的？Read View 在什么时候创建？",
+      "answer": "机制：每行有两个隐藏列——DB_TRX_ID（最后修改它的事务 ID）和 DB_ROLL_PTR（指向 undo 版本链）。读取时用 Read View 判断版本可见性：比当前活跃事务最小 ID 还小的可见，比最大 ID 大的不可见，处于中间的看是否在活跃列表里，不可见就沿 undo 链往前找。RC 下每次 select 都新建 Read View，所以能看到别人新提交的数据；RR 下事务内第一次快照读创建后一直复用，这就是「可重复读」的来源。边界：快照读才走 MVCC，当前读（for update、lock in share mode）读的是最新提交版本并加锁。误区：把 Read View 当成「数据库快照」——它只是一组事务 ID 的可见性判断条件，数据本身仍在 undo 链上。",
+      "tags": ["MySQL", "MVCC", "ReadView", "undo"]
+    },
+    {
+      "question": "快照读和当前读有什么区别？混用会出什么问题？",
+      "answer": "机制：快照读是普通 select，读 Read View 对应的历史版本，不加锁；当前读包括 select ... for update / lock in share mode、update、delete、insert，读最新提交版本并加锁。边界：同一事务内先快照读后当前读，会看到「自己快照里没有、但数据库里已存在」的数据，表现为「同一事务里两次查询结果不一致」。这是 RR 下最容易被面试官追问的点。误区：以为 RR 下事务内所有读都一致——只有快照读之间一致，当前读永远看最新已提交数据。写代码时应明确这一处是否需要当前读（比如扣库存），不要在同一段逻辑里混着用而不自知。",
+      "tags": ["MySQL", "MVCC", "快照读", "当前读"]
+    },
+    {
+      "question": "间隙锁是什么？它解决什么问题，又带来什么代价？",
+      "answer": "机制：间隙锁锁住索引记录之间的「空隙」，防止其他事务在范围内插入新行，从而抑制当前读下的幻读。例如 where id between 10 and 20 for update 会锁住这段区间，别人无法插入 id=15 的新行。边界：间隙锁只在 RR 及以上隔离级别生效，RC 下不加间隙锁（所以幻读可能发生，但并发更好）；间隙锁只在可索引的等值/范围条件上生效，条件没有走索引时会退化为锁全表所有间隙。代价：间隙锁之间不冲突，但与插入意向锁冲突，容易造成死锁和锁等待。误区：以为间隙锁能防所有幻读——它防的是「插入」，不防「同一事务内自己前后读到不同结果」。",
+      "tags": ["MySQL", "间隙锁", "幻读", "死锁"]
+    },
+    {
+      "question": "MySQL 死锁是怎么产生的？线上怎么排查和处理？",
+      "answer": "机制：两个事务以相反顺序持有并等待对方持有的锁，形成环路。InnoDB 有死锁检测（innodb_deadlock_detect），发现环路会立即回滚代价较小的事务，报 1213 Deadlock found。常见成因：不同顺序更新同一批行、间隙锁与插入意向锁交错、唯一索引冲突时的共享锁升级。边界：死锁检测本身消耗 CPU，高并发下可考虑关闭检测改用 innodb_lock_wait_timeout 超时回滚。排查：show engine innodb status 的 LATEST DETECTED DEADLOCK 段会打印两个事务的 SQL 与持有/等待的锁。处理原则：统一加锁顺序、缩小事务范围、必要时降级为 RC 减少间隙锁。误区：把死锁当成「必须彻底消除」——只要并发存在就不可能完全消除，工程目标是降低频率与快速恢复。",
+      "tags": ["MySQL", "死锁", "锁等待", "排查"]
+    },
+    {
+      "question": "长事务有什么危害？怎么定位和处理？",
+      "answer": "机制：长事务持有旧的 Read View 和 undo 版本，导致 undo 无法被 purge，history list 持续增长；同时长期占用行锁，阻塞其他事务；还会让主从延迟变大（大事务在从库重放耗时长）。定位：select * from information_schema.innodb_trx order by trx_started 找运行最久的事务；观察 history list length 是否持续上涨。处理：kill 掉异常长事务，把批量操作拆成小批提交，避免在事务里做远程调用或等待用户输入。边界：有些长事务是业务必需的（比如跨多表的强一致写入），此时应缩短「持锁时间」而不是盲目拆分——先把耗时操作移出事务边界。误区：只看 SQL 执行时间——事务从 begin 到 commit 的整个区间都算，中间的业务计算、RPC 都计入。",
+      "tags": ["MySQL", "长事务", "undo", "purge"]
+    },
+    {
+      "question": "binlog 有哪几种格式？为什么现在默认用 row？",
+      "answer": "机制：statement 记录原始 SQL，日志小但某些函数（now()、uuid()）在主从执行结果可能不同；row 记录每行数据的实际变更，绝对一致但日志量大（批量更新会膨胀）；mixed 让 MySQL 自动在两者间切换。现在默认 row，因为它是唯一能保证主从强一致的格式，也是 CDC（如 Canal/Debezium）解析变更的基础。边界：row 格式下 update 全表会写大量行镜像，可用 binlog_row_image=minimal 只记录变更列减小体积。误区：以为 row 格式不记录 SQL——它记录的是行变更前后镜像，排查问题时需要借助 mysqlbinlog -v 还原成可读语句，不如 statement 直观。",
+      "tags": ["MySQL", "binlog", "主从复制", "CDC"]
+    },
+    {
+      "question": "主从延迟是怎么产生的？读写分离下怎么避免读到旧数据？",
+      "answer": "机制：主库写完 binlog 后由 dump 线程发给从库，从库 SQL 线程重放。延迟来源：从库单线程重放（MySQL 5.7+ 支持并行复制但受限于组提交）、大事务、从库负载高、网络抖动。规避手段：强制走主库（写后立即读的场景）、半同步复制（至少一个从库确认收到 binlog 才算提交成功）、用 GTID 判断从库是否追平（等待 seconds_behind_master 归零）。边界：半同步降低的是「数据丢失」风险，不消除延迟——从库收到日志到应用完成仍有时间差。误区：把 seconds_behind_master 当绝对准确值——它在从库长时间空闲时可能显示 0 但实际有未应用的 relay log。",
+      "tags": ["MySQL", "主从延迟", "读写分离", "半同步"]
+    }
+  ]
+}

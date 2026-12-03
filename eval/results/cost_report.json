@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-11-29T18:42:29+08:00",
+  "window_days": 7,
+  "total": {
+    "calls": 171,
+    "attributed_calls": 0,
+    "cost_yuan": 0.475686,
+    "prompt_tokens": 259955,
+    "completion_tokens": 172845,
+    "cache_hit_rate": 0.0,
+    "error_rate": 0.0,
+    "latency_p95_ms": 8128
+  },
+  "scenes": [
+    {
+      "scene": "judge",
+      "calls": 171,
+      "ok": 171,
+      "cache_hit": 0,
+      "error": 0,
+      "cache_hit_rate": 0.0,
+      "error_rate": 0.0,
+      "prompt_tokens": 259955,
+      "completion_tokens": 172845,
+      "cost_yuan": 0.475686,
+      "latency_p50_ms": 5575,
+      "latency_p95_ms": 8128,
+      "latency_mean_ms": 5507.8,
+      "cached_cost_saved_yuan": 0
+    }
+  ],
+  "daily": [
+    {
+      "day": "2026-11-29",
+      "calls": 171,
+      "cost_yuan": 0.475686,
+      "cache_hit_rate": 0.0
+    }
+  ],
+  "sessions": []
+}

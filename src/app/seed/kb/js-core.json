@@ -1,0 +1,57 @@
+{
+  "title": "JavaScript 核心机制",
+  "source": "MDN Web Docs · JavaScript 参考 / ECMAScript 2024 语言规范",
+  "source_url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference",
+  "chunks": [
+    {
+      "question": "原型链是怎么工作的？instanceof 判断的依据是什么？",
+      "answer": "机制：每个对象有内部属性 [[Prototype]]（可通过 Object.getPrototypeOf 访问），指向其构造函数的 prototype。访问属性时先查自身，没有再沿原型链向上查找，直到 null。instanceof 判断的是「构造函数的 prototype 是否出现在对象的原型链上」，所以它依赖原型关系而不是类型标签。边界：Object.create(null) 创建的对象没有原型链，不能调用 hasOwnProperty 等方法；修改 prototype 会影响所有已创建的实例（因为查找是动态的）。误区：把 __proto__ 当成标准属性——它是历史遗留的访问器，标准写法是 Object.getPrototypeOf / Object.setPrototypeOf。",
+      "tags": ["JavaScript", "原型链", "instanceof"]
+    },
+    {
+      "question": "this 的绑定规则有哪几种？优先级是什么？",
+      "answer": "机制：四种绑定——默认绑定（独立调用指向 undefined 或全局）、隐式绑定（obj.fn() 指向 obj，但把方法赋给变量后再调用会丢失）、显式绑定（call/apply/bind）、new 绑定（指向新创建的对象）。优先级：new > 显式 > 隐式 > 默认。箭头函数不适用这套规则，它没有自己的 this，继承定义时所在作用域。边界：bind 返回新函数且不可再改 this；类的方法默认是严格模式，独立调用时 this 为 undefined 而不是 window，这是很多「this 是 undefined」报错的来源。误区：以为箭头函数「this 指向外层函数」——它捕获的是定义位置所在作用域的 this，与调用方式无关。",
+      "tags": ["JavaScript", "this", "绑定规则", "箭头函数"]
+    },
+    {
+      "question": "闭包在什么场景下会造成内存泄漏？怎么确认？",
+      "answer": "机制：闭包让内部函数持有外部变量的引用，只要闭包本身可达，外部变量就不会被回收。泄漏场景：事件监听未移除、定时器未清理、全局缓存无限增长、闭包引用大对象（如 DOM 节点）。确认方式：DevTools Memory 面板拍两次堆快照对比，看对象是否被闭包作用域持有；Performance 面板看内存曲线是否锯齿上升。边界：并不是所有闭包都泄漏——只有当闭包的生命周期长于预期（挂在 window、定时器、未解绑的监听）时才构成泄漏。误区：认为「用了闭包就必须手动释放」——大多数闭包随函数执行完就不可达，无需干预；真正要管的是长生命周期的引用。",
+      "tags": ["JavaScript", "闭包", "内存泄漏", "堆快照"]
+    },
+    {
+      "question": "事件循环里宏任务和微任务的执行顺序是怎样的？",
+      "answer": "机制：每轮循环执行一个宏任务，然后清空整个微任务队列（包括微任务里新产生的微任务），再进行渲染（浏览器环境），然后取下一个宏任务。常见分类：宏任务有 script 整体、setTimeout、setInterval、I/O、UI 事件；微任务有 Promise.then、queueMicrotask、MutationObserver。边界：requestAnimationFrame 在渲染前执行，不属于宏任务也不属于微任务；Node.js 的环境略有不同（有 process.nextTick 与 setImmediate 的优先级差异）。误区：以为「微任务先于宏任务」——准确说法是「同步代码执行完后立即清空微任务，然后再取下一个宏任务」，第一轮的「宏任务」就是整个 script。",
+      "tags": ["JavaScript", "事件循环", "宏任务", "微任务"]
+    },
+    {
+      "question": "Promise 和 async/await 的错误处理有什么区别？容易踩什么坑？",
+      "answer": "机制：Promise 的 reject 需要用 .catch 或第二个参数捕获；async 函数抛出的错误会变成 rejected Promise，需要用 try/catch 或外层 .catch 捕获。关键坑一：在 forEach 里用 async 回调，外层无法 await，错误也不会被捕获（要用 for...of 或 Promise.all）。坑二：忘了 return，导致 await 拿到 undefined。坑三：并发请求用 await 串行写，性能下降（应用 Promise.all）。边界：async 函数总是返回 Promise，即使内部 return 普通值；未捕获的 rejection 会触发 unhandledrejection。误区：以为 try/catch 能捕获所有异步错误——它只能捕获 await 链上的错误，回调里的错误仍然逃逸。",
+      "tags": ["JavaScript", "Promise", "async", "错误处理"]
+    },
+    {
+      "question": "深拷贝有哪些实现方式？各自有什么局限？",
+      "answer": "机制：JSON.parse(JSON.stringify(obj)) 最简单，但会丢失 undefined、函数、Symbol，把 Date 变成字符串，把 NaN/Infinity 变成 null，且无法处理循环引用。structuredClone 是现代浏览器/Node 17+ 的原生方案，支持循环引用、Date、Map、Set、ArrayBuffer，但不支持函数和 DOM 节点。递归实现要注意循环引用（用 WeakMap 记录已拷贝对象）和特殊类型（RegExp、Date 需要单独处理）。边界：对于只需要「数据层」拷贝的场景，JSON 方案够用且快；对于包含复杂类型的配置对象，structuredClone 更安全。误区：认为深拷贝是万能解法——不可变数据（immer、展开运算符）往往比深拷贝更高效，且能避免引用共享带来的隐式 bug。",
+      "tags": ["JavaScript", "深拷贝", "structuredClone", "循环引用"]
+    },
+    {
+      "question": "防抖和节流的区别是什么？分别适合什么场景？",
+      "answer": "机制：防抖是「停止触发一段时间后才执行」，期间每次触发都重置计时器；节流是「固定频率执行一次」，期间触发多少次都只按频率执行。搜索框输入用防抖（减少请求、等用户输入完），滚动加载、拖拽、窗口 resize 用节流（保持响应频率）。边界：防抖要处理 immediate（首次立即执行）与取消；节流有「时间戳」和「定时器」两种实现，前者首次立即执行、后者首次延迟，尾随调用行为不同。误区：把两者当同义词——防抖的最终执行次数是 1（如果一直触发可能永远不执行），节流的执行次数与持续时间成正比。",
+      "tags": ["JavaScript", "防抖", "节流", "性能"]
+    },
+    {
+      "question": "var、let、const 有什么区别？什么是暂时性死区？",
+      "answer": "机制：var 是函数作用域、会变量提升并初始化为 undefined、可重复声明；let/const 是块级作用域、也会提升但不会初始化（处于暂时性死区，访问即报错），const 声明时必须初始化且不能重新赋值（对象内容仍可修改）。TDZ 的意义是让「先使用后声明」从静默得到 undefined 变成显式报错，避免难以排查的 bug。边界：for 循环里的 let 每次迭代都会创建新的绑定，这就是「用 let 解决闭包共享变量」的原理；const 只限制绑定不可变，不限制对象内部可变。误区：认为「const 声明的对象不能改」——它可以改属性，只是不能重新赋值整个对象。",
+      "tags": ["JavaScript", "let", "const", "TDZ"]
+    },
+    {
+      "question": "ES Module 和 CommonJS 有什么本质区别？为什么 ESM 更容易做 Tree Shaking？",
+      "answer": "机制：ESM 是静态结构，import/export 在编译期就能确定依赖关系与导出绑定，支持顶层 await；CommonJS 是运行时求值，require 可以出现在任意位置、可以动态拼接路径，module.exports 是普通对象。Tree Shaking 依赖「静态可分析」，所以 ESM 才能可靠地删除未使用的导出。边界：ESM 的导出是「活的绑定」（值变了导入方也能看到），CommonJS 导出的是值的拷贝；ESM 在浏览器需要 type=module，在 Node 里需要 .mjs 或 package.json 声明 type。误区：认为「用了 ESM 就一定能摇树」——如果模块有副作用（修改全局、注册 polyfill），打包工具仍会保留整块代码，需要在 package.json 里正确声明 sideEffects。",
+      "tags": ["JavaScript", "ESM", "CommonJS", "TreeShaking"]
+    },
+    {
+      "question": "前端内存泄漏有哪些典型来源？怎么定位？",
+      "answer": "机制：五类典型来源——未移除的事件监听（尤其挂在 window/document 上）、未清理的定时器与动画帧、闭包持有大对象、全局缓存无限增长、脱离文档但被 JS 引用的 DOM（detached DOM）。定位方法：Performance 面板勾选 Memory 录制，看堆内存是否持续上升；Heap Snapshot 对比两次快照的「Delta」列，找增长最多的构造函数；用 Allocation instrumentation on timeline 看分配热点。边界：单页应用切路由后内存不下降未必是泄漏，可能是懒加载的资源或框架缓存；要多次往返同一路由确认是否单调增长。误区：只看「内存占用高」就判定泄漏——GC 是惰性的，占用高不等于泄漏，要看趋势与能否回收。",
+      "tags": ["JavaScript", "内存泄漏", "detachedDOM", "DevTools"]
+    }
+  ]
+}

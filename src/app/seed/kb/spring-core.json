@@ -1,0 +1,47 @@
+{
+  "title": "Spring 核心机制",
+  "source": "Spring Framework 官方文档 · Core Technologies / Spring Boot Reference",
+  "source_url": "https://docs.spring.io/spring-framework/reference/core.html",
+  "chunks": [
+    {
+      "question": "Spring Bean 的生命周期有哪些阶段？AOP 代理是在哪一步生成的？",
+      "answer": "机制：主流程是实例化（构造器/工厂方法）→ 属性填充（依赖注入）→ Aware 回调（BeanNameAware、ApplicationContextAware 等）→ BeanPostProcessor 前置处理 → 初始化（@PostConstruct → InitializingBean.afterPropertiesSet → init-method）→ BeanPostProcessor 后置处理 → 进入使用期 → 容器关闭时销毁回调（@PreDestroy → DisposableBean → destroy-method）。AOP 代理由 AbstractAutoProxyCreator 在「初始化之后的后置处理」阶段生成，这就是为什么 @PostConstruct 里的 this 还是原始对象、事务注解在构造函数里不生效。边界：理解这个顺序能解释很多怪现象——字段注入的字段在构造函数里是 null（还没到填充阶段）、@DependsOn 用于强制初始化顺序。误区：把 @PostConstruct 当作「一切就绪」的钩子在里面做重活，会直接拖慢应用启动，重初始化应该异步化或懒加载。",
+      "tags": ["Spring", "Bean生命周期", "AOP"]
+    },
+    {
+      "question": "三级缓存怎么解决循环依赖？为什么构造器注入解决不了？",
+      "answer": "机制：一级缓存 singletonObjects 存成品，二级缓存 earlySingletonObjects 存提前暴露的早期引用，三级缓存 singletonFactories 存 ObjectFactory。A 实例化后（还没填充属性）把工厂放进三级缓存；A 填充属性需要 B，触发 B 创建，B 填充属性需要 A 时从三级缓存的工厂拿到 A 的早期引用并升到二级缓存，B 完成创建，A 继续注入 B 完成闭环。第三级存在的意义：工厂里包装了 getEarlyBeanReference，能按需提前生成 AOP 代理并保证单例语义下代理只创建一次。边界：构造器注入失败是因为对象还没实例化、没有任何引用可以提前暴露；prototype 作用域不缓存、同样无法解；@Lazy 是把依赖变成代理延迟获取的通用绕法。误区：「三级缓存能解决一切循环依赖」不成立——它只救字段/setter 注入的单例，Spring Boot 2.6 起默认直接禁止循环依赖，官方态度是循环依赖本身就是设计问题，应该用拆分类或事件解耦。",
+      "tags": ["Spring", "循环依赖", "Bean生命周期"]
+    },
+    {
+      "question": "Spring 的事务传播行为有哪些？REQUIRED 和 REQUIRES_NEW 嵌套时回滚怎么传导？",
+      "answer": "机制：REQUIRED（默认）加入当前事务，没有就新建；REQUIRES_NEW 挂起当前事务、开一个物理上独立的新事务；NESTED 在当前事务里打 savepoint，内层回滚只回到保存点、外层仍可提交；SUPPORTS/MANDATORY/NOT_SUPPORTED/NEVER 处理「有/无事务」的各种约束组合。嵌套回滚的关键传导规则：REQUIRED 下内层方法抛异常，事务会被标记 rollback-only，即使外层 try-catch 吃掉了异常，提交时也会抛 UnexpectedRollbackException 整体回滚——这是最常见的「我 catch 了为什么还回滚」。REQUIRES_NEW 内层回滚不影响外层，但外层持有的数据库行锁内层访问同一行会互相等待，嵌套太深容易死锁。误区：「方法上加了 @Transactional 就是一个新事务」——只有 REQUIRES_NEW 才是物理新事务，默认 REQUIRED 只是逻辑层面的参与，回滚是整体传导的。",
+      "tags": ["Spring", "事务", "传播行为"]
+    },
+    {
+      "question": "@Transactional 常见的失效场景有哪些？各自的原因是什么？",
+      "answer": "机制：事务靠 AOP 代理实现，失效基本都是「没走到代理」。自调用：同类内部 this.method() 调用不经过代理对象，注解无效，解法是拆类、自注入（self-injection）或 AopContext.currentProxy()。方法非 public：CGLIB/JDK 代理都只拦截 public 方法（Spring 6 前的事实约束）。异常被吞：catch 后不上抛，事务管理器感知不到异常照常提交；受检异常默认不回滚，需要 rollbackFor=Exception.class。类没被 Spring 管理：自己 new 的对象没有代理。多线程：事务上下文绑定在 ThreadLocal，子线程里的数据库操作不在事务里。边界：catch 后再 throw 出 RuntimeException 会正常回滚；@Transactional(readOnly=true) 只对配置了只读优化的数据源有实际效果，不能靠它阻止写。误区：「catch 了就不影响回滚」——恰恰相反，REQUIRED 嵌套里内层异常已经把事务标记 rollback-only，吞掉异常只会把问题延迟到提交时变成 UnexpectedRollbackException。",
+      "tags": ["Spring", "事务失效", "AOP"]
+    },
+    {
+      "question": "Spring AOP 的动态代理原理是什么？哪些情况代理会失效？",
+      "answer": "机制：JDK 动态代理基于接口（Proxy + InvocationHandler，要求目标实现接口）；CGLIB 通过生成目标类的子类做代理（Spring Boot 默认全用 CGLIB）。代理对象持有目标实例，调用先经过切面链（拦截器链）再委托给目标。失效场景都源于「绕过了代理」：this 自调用走的是原始对象；final 方法/类无法被 CGLIB 覆写；static 方法不参与代理；私有方法不被拦截。边界：通过 ApplicationContext.getBean 拿到的是代理，this 拿到的是原始对象，两者的注解行为完全不同；循环依赖的三级缓存里提前暴露的工厂就是为了在代理场景下保持引用一致。误区：「切面没生效一定是切点写错了」——先排查是不是自调用或 final 方法，这两个是高频原因；另外 @Async/@Transactional 同时存在时代理顺序也可能造成一方失效。",
+      "tags": ["Spring", "AOP", "动态代理"]
+    },
+    {
+      "question": "Spring Boot 自动配置是怎么工作的？怎么排查一个自动配置没生效？",
+      "answer": "机制：@EnableAutoConfiguration 触发 AutoConfigurationImportSelector，从所有 jar 的 META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports 文件读取候选配置类，逐个评估条件注解（@ConditionalOnClass 检查 classpath、@ConditionalOnBean 检查容器、@ConditionalOnProperty 检查配置）后注册符合条件的 Bean。@ConditionalOnMissingBean 让「用户自己定义的 Bean 优先于默认装配」，这也是 starter 的定制点。边界：条件评估有顺序，@ConditionalOnBean 依赖前面已有 Bean，顺序不对会静默失效——这是自动配置类不写 @ComponentScan、只用显式 @Bean 的原因。排查：启动加 --debug 参数或用 actuator 的 conditions 端点，ConditionEvaluationReport 会列出每个自动配置类「匹配/不匹配以及哪个条件不满足」。误区：「配置了属性就一定生效」——属性绑定失败（拼写错误、类型不匹配）是静默的，配合 spring-boot-configuration-processor 和启动校验才能及早发现。",
+      "tags": ["Spring", "Spring Boot", "自动配置"]
+    },
+    {
+      "question": "Spring Boot 启动慢怎么排查和优化？全量 @Lazy 是好办法吗？",
+      "answer": "机制：先用数据定位再动手——spring.context.duration 或 ApplicationStartup（FlightRecorder）按 Bean 记录初始化耗时，ConditionEvaluationReport 看装配了多少用不到的自动配置。常见手段：收窄 @ComponentScan 范围去掉无用扫描、排除不用的自动配置类、@Lazy 加在确实重且非启动必需的 Bean 上、@PostConstruct 里的同步外部调用（拉配置、建索引）异步化。数据库连接池、Flyway 迁移这类启动期 IO 是常见大头，要单独评估。边界：全量 @Lazy 是反模式——只是把启动成本后移到首个请求（首请求超时、问题在高峰期才暴露），还可能掩盖 Bean 之间的隐藏依赖导致的初始化错误延迟出现；懒加载应该按 Bean 评估而不是全局开关。误区：「启动慢就并行化各种 init」——先分清是 Bean 装配慢、类加载慢还是启动期 IO 慢，不同根因的解法完全不同，盲目并行反而引入初始化顺序 bug。",
+      "tags": ["Spring", "Spring Boot", "性能优化"]
+    },
+    {
+      "question": "Spring 事件机制的适用边界是什么？监听器默认是异步的吗？",
+      "answer": "机制：ApplicationEventPublisher.publishEvent 发布事件，@EventListener 监听；默认是同步调用——发布线程直接依次执行所有监听器，等全部执行完 publishEvent 才返回。要异步需要监听器加 @Async 并配置线程池。事务边界是关键：监听器在发布点立即执行，若发布发生在事务提交前，监听器读不到本次事务的改动；用 @TransactionalEventListener(phase=AFTER_COMMIT) 把监听推迟到提交后，这是「订单创建成功后发通知」的标准解法。边界：同步监听器的异常会直接抛回发布方，可能中断主流程，需要监听器内部自己 try-catch 或明确希望参与事务；AFTER_COMMIT 阶段再开新事务写库要用 REQUIRES_NEW，因为原事务已结束。误区：「事件就是解耦的异步消息」——同步事件本质是方法调用的间接形式，不丢消息但也传不了太远（同 JVM），跨进程要用 MQ；把重活放同步监听器里等于把耗时塞进了主事务。",
+      "tags": ["Spring", "事件机制", "事务"]
+    }
+  ]
+}

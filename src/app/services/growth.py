@@ -1087,6 +1087,10 @@ def _resolve_review_question(
     以前 build_gap_card 和 submit_review 各自调一次选题函数，改写题每次
     模型输出都不同 —— 页面显示的是一道题、判卷用的是另一道题。现在两边
     都走这里，题面只在第一次确定时生成一次。
+
+    复查通过时会清空锁定（避免下次到期还问同一道），因此这里额外提供一个
+    兜底：**已修复但尚未到期**的条目，如果用户主动点「再练一次」，
+    就优先回到他刚做过的那道题（从练习记录里取），而不是重新随机挑一道。
     """
     if question_id is not None:
         candidate = _pick_review_question(db, weak_point, question_id)
@@ -1098,11 +1102,43 @@ def _resolve_review_question(
         cached = _candidate_from_pending(db, weak_point)
         if cached is not None:
             return cached
+        # 复查通过后锁定被清空；用户在“已排期”里主动再练时，
+        # 优先回到他刚做过的那道题，而不是重新随机挑一道（否则每次点开都不一样）
+        last = _last_reviewed_candidate(db, weak_point)
+        if last is not None:
+            _pin_review_question(weak_point, last)
+            return last
 
     candidate = _pick_review_question(db, weak_point)
     if candidate is not None:
         _pin_review_question(weak_point, candidate)
     return candidate
+
+
+def _last_reviewed_candidate(
+    db: Session, weak_point: WeakPoint
+) -> ReviewCandidate | None:
+    """取这条薄弱点最近一次复查用过的那道题。
+
+    只认题库题（有 question_id）；改写题没有 id，无法可靠还原，直接返回 None
+    让调用方重新挑，避免和数据库里已下线/改版的题目混在一起。
+    """
+    row = db.scalar(
+        select(WeakPointPractice)
+        .where(
+            WeakPointPractice.weak_point_id == weak_point.id,
+            WeakPointPractice.kind == "review",
+            WeakPointPractice.question_id.is_not(None),
+        )
+        .order_by(WeakPointPractice.id.desc())
+        .limit(1)
+    )
+    if row is None or row.question_id is None:
+        return None
+    question = db.get(InterviewQuestion, row.question_id)
+    if question is None or question.status != "published":
+        return None
+    return _candidate_of(question)
 
 
 SUGGESTION_SYSTEM_PROMPT = """你是技术面试辅导老师。候选人上一次回答漏掉了某条关键要点，
@@ -1268,33 +1304,37 @@ def _log_action(
 
 
 def build_queue(db: Session, *, user_id: int) -> WeakPointQueueOut:
-    """今日队列：待修复（open）+ 今日到期复查（fixed & next_review_at <= now）。"""
+    """成长页数据：待修复（open）+ 今日到期复查（fixed 已到期）+ 已排期未到期。
+
+    为什么要有 `scheduled` 这一组：
+    复查通过后 `next_review_at` 被推到数天后，这条就离开了"今日队列"。
+    之前它同时从前端所有列表里消失，用户刚复查完想再练一遍变体题时没有任何入口，
+    会以为功能坏了。现在把"已修复未到期"单独列出来：**不算今日待办，但可主动再练**。
+    """
     now = datetime.now()
     points = list_weak_points(db, user_id=user_id, include_resolved=True)
 
     fix = [item for item in points if item.status == STATUS_OPEN and not item.resolved]
-    review = [
+    fixed = [
         item
         for item in points
-        if item.status == STATUS_FIXED
-        and item.next_review_at is not None
-        and item.next_review_at <= now
+        if item.status == STATUS_FIXED and not item.resolved and item.next_review_at is not None
     ]
-    future = [
-        item.next_review_at
-        for item in points
-        if item.status == STATUS_FIXED
-        and item.next_review_at is not None
-        and item.next_review_at > now
-    ]
+    review = [item for item in fixed if item.next_review_at <= now]
+    scheduled = [item for item in fixed if item.next_review_at > now]
+    scheduled.sort(key=lambda item: item.next_review_at)
+
+    future = [item.next_review_at for item in scheduled]
     return WeakPointQueueOut(
         stats=QueueStatsOut(
             open=len(fix),
             due=len(review),
             resolved=len([item for item in points if item.resolved]),
+            scheduled=len(scheduled),
         ),
         fix=[to_out(item) for item in fix],
         review=[to_out(item) for item in review],
+        scheduled=[to_out(item) for item in scheduled],
         next_review_at=min(future) if future else None,
     )
 

@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import { getToken } from '@/api/client'
-import { DEBUG_ENABLED } from '@/constants'
 import { useAuthStore } from '@/stores/auth'
 import { pinia } from '@/stores'
 import { safeRedirect } from '@/utils/redirect'
@@ -64,12 +63,6 @@ const routes = [
         component: () => import('@/views/growth/GrowthView.vue'),
         meta: { title: '成长闭环', group: '工作台', requiresAuth: true },
       },
-      {
-        path: 'debug',
-        name: 'debug',
-        component: () => import('@/views/debug/DebugView.vue'),
-        meta: { title: '检索调试台', group: '工具', requiresAuth: true, requiresDev: true },
-      },
     ],
   },
   {
@@ -92,8 +85,6 @@ router.beforeEach(async (to) => {
 
   // 首次进入先做一次鉴权自检（有 token → /auth/me）
   if (!auth.bootstrapped) await auth.bootstrap()
-
-  if (to.meta.requiresDev && !DEBUG_ENABLED) return { name: 'not-found' }
 
   if (to.meta.guestOnly && auth.isAuthed) {
     return safeRedirect(to.query.redirect) || { name: 'diagnosis' }

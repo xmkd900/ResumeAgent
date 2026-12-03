@@ -1,0 +1,52 @@
+{
+  "title": "Java 并发编程",
+  "source": "Java SE 21 API · java.util.concurrent / Java 语言规范第 17 章（线程与内存一致性）",
+  "source_url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
+  "chunks": [
+    {
+      "question": "线程池的核心参数有哪些？任务提交后的处理顺序是什么？",
+      "answer": "机制：七个参数——corePoolSize、maximumPoolSize、keepAliveTime、workQueue、threadFactory、handler、unit。提交顺序：核心线程未满就新建线程；核心满了进队列；队列满了才扩到 maximum；再满就执行拒绝策略。关键点是「先入队、后扩容」，这就是为什么队列设成 1000 时线程数永远停在 corePoolSize。边界：SynchronousQueue 不存储任务，相当于「来一个就扩容」，适合短任务高并发；LinkedBlockingQueue 默认无界，可能堆积到 OOM，应显式设容量。误区：以为 maximumPoolSize 是「线程数上限所以任务多就会扩」——队列没满就不会扩。",
+      "tags": ["Java", "线程池", "核心参数", "拒绝策略"]
+    },
+    {
+      "question": "线程池大小怎么估算？IO 密集和 CPU 密集有什么不同？",
+      "answer": "机制：CPU 密集任务的理论值是 CPU 核数（+1 缓解偶发缺页），线程再多只会增加上下文切换；IO 密集任务因为线程大部分时间在等待，可以用「核数 × (1 + 等待时间/计算时间)」估算，等待占比越高线程数越多。边界：这只是起点，真实值要通过压测看吞吐与 RT 的拐点；线程数增加会让内存（每线程约 1MB 栈）和 GC 压力上升。误区：把公式当答案——多数事故不是线程数少了，而是任务里有阻塞调用（同步 RPC、数据库慢查询）把线程占满，应该先解决阻塞，而不是盲目加线程。",
+      "tags": ["Java", "线程池", "容量估算", "IO密集"]
+    },
+    {
+      "question": "synchronized 和 ReentrantLock 有什么区别？各自适合什么场景？",
+      "answer": "机制：synchronized 是 JVM 内置锁，自动释放，JDK 6 后有偏向锁、轻量级锁、锁消除等优化，简单场景性能已足够；ReentrantLock 是 API 层实现（基于 AQS），支持可中断获取、超时获取、公平锁、多条件队列（Condition）。边界：公平锁会降低吞吐；tryLock 超时是避免死锁的实用手段；synchronized 无法中断、无法超时，只能等待。选择标准：只需要互斥时用 synchronized（代码更简洁、不会忘记释放）；需要超时、中断、公平或多条件时用 ReentrantLock。误区：认为 ReentrantLock 一定更快——无竞争时 synchronized 经过锁消除和偏向优化后往往更快，竞争激烈时才看具体场景。",
+      "tags": ["Java", "锁", "synchronized", "ReentrantLock"]
+    },
+    {
+      "question": "AQS 的核心结构是什么？ReentrantLock 是怎么基于它实现的？",
+      "answer": "机制：AQS 维护一个 volatile int state（含义由子类定义）和一个 CLH 变体的双向等待队列。acquire 时先 CAS 抢 state，失败就包装成节点入队并 park；release 时释放 state 并 unpark 后继节点。ReentrantLock 用 state 表示重入次数：每次 lock 加 1，unlock 减 1，减到 0 才算真正释放。边界：AQS 提供独占（tryAcquire/tryRelease）和共享（tryAcquireShared）两套模板；Condition 通过单独的条件队列实现，await 会把节点从等待队列移到条件队列。误区：以为 AQS 是「一个锁」——它是同步器框架，Semaphore、CountDownLatch、ReentrantReadWriteLock 都基于它，state 的含义各不相同。",
+      "tags": ["Java", "AQS", "ReentrantLock", "state"]
+    },
+    {
+      "question": "CAS 的原理是什么？ABA 问题怎么解决？高并发下有什么问题？",
+      "answer": "机制：CAS 是比较并交换，由 CPU 的 cmpxchg 指令保证原子性：只有内存值等于预期值时才写入新值，否则失败重试。ABA 是值从 A 改成 B 又改回 A，CAS 检查不出中间变化，解决方式是加版本号（AtomicStampedReference）或用引用比较（AtomicMarkableReference）。高并发问题：竞争激烈时大量线程自旋失败，CPU 空转，可以用 LongAdder 分段累加降低争用。边界：CAS 只能保证单个变量的原子性，多变量需要用锁或把多个变量封装成一个对象做 CAS。误区：以为 CAS 一定比锁快——低竞争时确实快，高竞争时自旋开销可能超过锁的阻塞开销。",
+      "tags": ["Java", "CAS", "ABA", "原子类"]
+    },
+    {
+      "question": "volatile 保证了什么？它为什么不能保证原子性？",
+      "answer": "机制：volatile 保证可见性（写立即刷主存、读强制从主存读）和有序性（插入内存屏障禁止指令重排），但不保证复合操作的原子性。i++ 是「读—改—写」三步，volatile 只能保证每一步读到最新值，两个线程仍可能同时读到 1 再都写 2。边界：volatile 适合「一写多读」的状态标记（如 volatile boolean running），或用双重检查锁定的单例（防止指令重排导致拿到半初始化对象）。要原子性必须用 AtomicInteger 或加锁。误区：把 volatile 当成「轻量级 synchronized」——它没有互斥语义，不能替代锁。",
+      "tags": ["Java", "volatile", "内存屏障", "原子性"]
+    },
+    {
+      "question": "ThreadLocal 为什么会内存泄漏？线程池下怎么正确使用？",
+      "answer": "机制：ThreadLocalMap 的 key 是 ThreadLocal 的弱引用，value 是强引用。ThreadLocal 对象被回收后 key 变 null，但 value 仍被 Entry 强引用，线程不结束就无法回收。线程池的线程长期存活，泄漏会累积。正确用法：用完必须 remove()，尤其是线程池场景；可以用 try/finally 保证清理。边界：弱引用设计本身是为了「ThreadLocal 不用了能自动清理 key」，但 value 的清理依赖下一次访问时的探测式清理，不保证及时。误区：以为用了 ThreadLocal 就会泄漏，或以为弱引用能自动解决——根因是 value 的强引用与线程生命周期绑定。",
+      "tags": ["Java", "ThreadLocal", "内存泄漏", "线程池"]
+    },
+    {
+      "question": "死锁的四个必要条件是什么？线上怎么发现和预防？",
+      "answer": "机制：互斥、持有并等待、不可剥夺、循环等待。破坏任一条件即可避免：最常见的做法是「统一加锁顺序」破坏循环等待；用 tryLock 带超时破坏不可剥夺。发现手段：jstack 会自动检测并打印 Found one Java-level deadlock，显示线程持有与等待的锁；也可以用 JConsole/VisualVM 的线程面板。边界：数据库死锁和 JVM 死锁是两回事，要分别用 show engine innodb status 和 jstack 排查。误区：以为死锁只发生在显式加锁——嵌套的 synchronized、线程池里任务互相等待结果（提交任务后又在任务里等另一个任务）都可能死锁。",
+      "tags": ["Java", "死锁", "jstack", "加锁顺序"]
+    },
+    {
+      "question": "ConcurrentHashMap 在 JDK 8 里是怎么保证线程安全的？",
+      "answer": "机制：JDK 7 用分段锁（Segment），JDK 8 改成「CAS + synchronized 锁单个桶头节点」：桶为空时用 CAS 插入，桶非空时对头节点加 synchronized，锁粒度从段降到单个桶，并发度更高。扩容时支持多线程协助迁移（ForwardingNode 标记已迁移的桶）。边界：get 不加锁（靠 volatile 读 + Node 的 val 是 final/volatile），size 是估算值（用 CounterCell 分段计数，不保证强一致）。误区：以为 ConcurrentHashMap 完全线程安全——单个操作原子，但「先 get 再 put」这种复合操作仍需额外同步（用 computeIfAbsent 等原子方法）。",
+      "tags": ["Java", "ConcurrentHashMap", "分段锁", "CAS"]
+    }
+  ]
+}

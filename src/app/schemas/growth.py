@@ -112,14 +112,19 @@ class QueueStatsOut(BaseModel):
     open: int = 0
     due: int = 0
     resolved: int = 0
+    # 已修复、还没到复查日的条数。它们不在「今日队列」里（设计上不打扰），
+    # 但用户复查完往往想立刻再练一遍，必须有入口，否则会以为功能坏了。
+    scheduled: int = 0
 
 
 class WeakPointQueueOut(BaseModel):
-    """今日队列：待修复 + 今日到期复查。"""
+    """成长页数据：待修复 + 今日到期复查 + 已排期未到期。"""
 
     stats: QueueStatsOut = Field(default_factory=QueueStatsOut)
     fix: list[WeakPointOut] = Field(default_factory=list)
     review: list[WeakPointOut] = Field(default_factory=list)
+    # 已修复但未到期：只提供"再练一次变体题"的入口，不算今日待办
+    scheduled: list[WeakPointOut] = Field(default_factory=list)
     next_review_at: datetime | None = None
 
 

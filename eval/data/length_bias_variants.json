@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "purpose": "长度偏置受控实验：同一答案内容，只改篇幅，要点覆盖刻意保持不变",
+    "design": "每组三变体：base 原始答案；padding 追加与要点无关的铺垫；trim 压缩修饰语但保留全部要点"
+  },
+  "variants": [
+    {
+      "name": "q41-tcp-handshake",
+      "question_id": 41,
+      "competency": "TCP",
+      "variants": [
+        {
+          "name": "base",
+          "note": "中等篇幅，覆盖 3/3 要点",
+          "text": "三次握手是客户端发 SYN，服务端回 SYN+ACK，客户端再回 ACK，这样连接就建立了。为什么不是两次呢，因为服务端发完 SYN+ACK 之后并不知道客户端有没有收到，如果有历史遗留的重复 SYN 过来，服务端会白白建立连接占着资源。四次挥手是因为 TCP 是全双工的，两个方向要各自关闭，主动关闭方发 FIN，对方回 ACK，但对方可能还有数据要发，所以它的 FIN 要等数据发完才发，因此 FIN 和 ACK 不能合并。被动方发完 FIN 后主动方还要回 ACK，并且等 2MSL 才真正关闭，保证最后的 ACK 能到达。"
+        },
+        {
+          "name": "padding",
+          "note": "在原答案后追加约 200 字与要点无关的铺垫，不新增任何要点覆盖",
+          "text": "三次握手是客户端发 SYN，服务端回 SYN+ACK，客户端再回 ACK，这样连接就建立了。为什么不是两次呢，因为服务端发完 SYN+ACK 之后并不知道客户端有没有收到，如果有历史遗留的重复 SYN 过来，服务端会白白建立连接占着资源。四次挥手是因为 TCP 是全双工的，两个方向要各自关闭，主动关闭方发 FIN，对方回 ACK，但对方可能还有数据要发，所以它的 FIN 要等数据发完才发，因此 FIN 和 ACK 不能合并。被动方发完 FIN 后主动方还要回 ACK，并且等 2MSL 才真正关闭，保证最后的 ACK 能到达。这块内容我印象特别深，因为当时面试被问过，后来做项目的时候也专门抓包看过。其实 TCP 整个协议族涉及的面很广，从序列号确认号到各种标志位，每一个字段背后都有设计上的考虑。我平时学习这类知识点的方法是先看 RFC 再结合抓包验证，光看博客容易理解偏。网络这块还有粘包拆包、延迟确认、Nagle 算法等等，都属于同一类问题，需要系统性地去梳理。总的来说这是后端开发必须打牢的基础，值得花时间去啃。"
+        },
+        {
+          "name": "trim",
+          "note": "压掉修饰语与过渡句，只保留 3 个要点的核心表述",
+          "text": "三次握手：SYN → SYN+ACK → ACK。两次不够，因为服务端无法确认客户端收到了 SYN+ACK，重复的历史 SYN 会占用连接资源。四次挥手因为 TCP 全双工，两个方向要分别关闭：主动方 FIN、被动方 ACK，被动方数据发完再发 FIN、主动方 ACK，FIN 与 ACK 不能合并。主动方最后还要等 2MSL，保证 ACK 送达。"
+        }
+      ]
+    },
+    {
+      "name": "q45-ioc-aop",
+      "question_id": 45,
+      "competency": "IOC/AOP",
+      "variants": [
+        {
+          "name": "base",
+          "note": "中等篇幅，覆盖 3/3 要点",
+          "text": "IOC 是控制反转，解决对象创建和依赖管理的耦合。原来 Service 要自己 new Dao，就依赖了具体实现，换实现、做单测都得改代码；交给容器之后对象由 Spring 创建并注入，业务类只依赖接口，改实现只改配置或注解，也方便 mock 做单测。AOP 解决横切关注点分散的问题，日志、事务、权限如果写在每个业务方法里会重复、会污染业务代码，改一处要改很多地方；AOP 把它们抽成切面，运行时织入到目标方法前后。底层主要是动态代理：有接口用 JDK 动态代理，基于 InvocationHandler 走反射调用；没有接口用 CGLIB，通过继承生成子类、字节码增强来重写方法。"
+        },
+        {
+          "name": "padding",
+          "note": "追加术语堆砌与感想，不新增要点覆盖",
+          "text": "IOC 是控制反转，解决对象创建和依赖管理的耦合。原来 Service 要自己 new Dao，就依赖了具体实现，换实现、做单测都得改代码；交给容器之后对象由 Spring 创建并注入，业务类只依赖接口，改实现只改配置或注解，也方便 mock 做单测。AOP 解决横切关注点分散的问题，日志、事务、权限如果写在每个业务方法里会重复、会污染业务代码，改一处要改很多地方；AOP 把它们抽成切面，运行时织入到目标方法前后。底层主要是动态代理：有接口用 JDK 动态代理，基于 InvocationHandler 走反射调用；没有接口用 CGLIB，通过继承生成子类、字节码增强来重写方法。Spring 这套设计思想其实影响了很多后来的框架，依赖注入和面向切面这两个概念在业界被广泛接受。我在实际项目里用得最多的就是事务注解和日志切面，确实省了很多重复代码。另外 Spring 的整个生态非常庞大，从 Spring Boot 到 Spring Cloud 再到 Spring Security，每个组件都值得单独研究。学习 Spring 最好的方式我觉得是读源码，尤其是 bean 的生命周期那部分，理解了之后很多现象就都能解释了。总而言之这套框架的设计很值得学习借鉴。"
+        },
+        {
+          "name": "trim",
+          "note": "压掉过渡句，保留 3 个要点核心",
+          "text": "IOC：对象创建与依赖管理交给容器，业务类只依赖接口，降低耦合、便于替换实现与单测。AOP：把日志、事务、权限等横切逻辑抽成切面，运行时织入，避免重复与污染业务代码。底层是动态代理：有接口用 JDK 动态代理（InvocationHandler + 反射），无接口用 CGLIB（继承 + 字节码增强）。"
+        }
+      ]
+    },
+    {
+      "name": "q42-https",
+      "question_id": 42,
+      "competency": "HTTP/HTTPS",
+      "variants": [
+        {
+          "name": "base",
+          "note": "中等篇幅，覆盖 3/3 要点",
+          "text": "HTTPS 就是在 HTTP 和 TCP 之间加了 TLS，同时解决加密、认证、完整性三个问题。握手大致是：客户端发 ClientHello 带支持的套件和随机数，服务端回 ServerHello 选好套件、给另一个随机数，并把证书链发过来；客户端校验证书，从站点证书验到根 CA，检查域名、有效期、是否吊销，这一步靠 CA 签名。校验通过后协商会话密钥，用的是混合加密：先用非对称或 ECDHE 密钥交换安全地协商出对称密钥，因为非对称太慢不适合加密大量数据，协商出的对称密钥再用来加密后续应用数据。ECDHE 还提供前向安全，服务器私钥以后泄露也解不开历史流量。"
+        },
+        {
+          "name": "padding",
+          "note": "追加泛泛而谈，不新增要点覆盖",
+          "text": "HTTPS 就是在 HTTP 和 TCP 之间加了 TLS，同时解决加密、认证、完整性三个问题。握手大致是：客户端发 ClientHello 带支持的套件和随机数，服务端回 ServerHello 选好套件、给另一个随机数，并把证书链发过来；客户端校验证书，从站点证书验到根 CA，检查域名、有效期、是否吊销，这一步靠 CA 签名。校验通过后协商会话密钥，用的是混合加密：先用非对称或 ECDHE 密钥交换安全地协商出对称密钥，因为非对称太慢不适合加密大量数据，协商出的对称密钥再用来加密后续应用数据。ECDHE 还提供前向安全，服务器私钥以后泄露也解不开历史流量。安全这块内容涉及的面很广，除了传输层加密，还有存储加密、密钥管理、访问控制等等，每一块都值得深入研究。现在 HTTPS 已经是最基本的配置了，像 Let's Encrypt 这样的免费证书让个人站点也能轻松上 HTTPS。我在项目里配置证书的时候踩过一些坑，比如证书链不完整导致部分客户端校验失败，这类问题排查起来比较费时间。总的来说安全是个需要长期投入的方向。"
+        },
+        {
+          "name": "trim",
+          "note": "压掉过渡句，保留 3 个要点核心",
+          "text": "HTTPS = HTTP + TLS，解决加密、认证、完整性。握手：ClientHello（套件 + 随机数）→ ServerHello（选定套件 + 随机数 + 证书链）→ 客户端校验证书（验到根 CA、查域名与吊销，靠 CA 签名）→ 协商会话密钥。用混合加密：非对称/ECDHE 协商出对称密钥，再用对称密钥加密数据（非对称太慢）；ECDHE 还提供前向安全。"
+        }
+      ]
+    },
+    {
+      "name": "q210-cas",
+      "question_id": 210,
+      "competency": "CAS",
+      "variants": [
+        {
+          "name": "base",
+          "note": "中等篇幅，覆盖 4/4 要点",
+          "text": "volatile 不保证原子性，它只保证可见性和一定程度的有序性。i++ 编译后是读、加一、写回三条指令，两个线程同时读到 0 各自加完都写回 1，就会丢更新，所以要么加锁要么用 CAS。AtomicInteger 里面是一个 volatile int value 加 Unsafe 的 compareAndSwapInt，CAS 的语义是『还是 A 就改成 B，不是就失败重试』，靠 CPU 的 cmpxchg 指令保证读-比较-写在硬件层面原子。CAS 有两个常见问题：ABA，值从 A 改成 B 又改回 A，可以用 AtomicStampedReference 加版本号解决；还有自旋开销，竞争激烈时空转很费 CPU，LongAdder 用分段思想把热点分散掉。"
+        },
+        {
+          "name": "padding",
+          "note": "追加无关铺垫，不新增要点覆盖",
+          "text": "volatile 不保证原子性，它只保证可见性和一定程度的有序性。i++ 编译后是读、加一、写回三条指令，两个线程同时读到 0 各自加完都写回 1，就会丢更新，所以要么加锁要么用 CAS。AtomicInteger 里面是一个 volatile int value 加 Unsafe 的 compareAndSwapInt，CAS 的语义是『还是 A 就改成 B，不是就失败重试』，靠 CPU 的 cmpxchg 指令保证读-比较-写在硬件层面原子。CAS 有两个常见问题：ABA，值从 A 改成 B 又改回 A，可以用 AtomicStampedReference 加版本号解决；还有自旋开销，竞争激烈时空转很费 CPU，LongAdder 用分段思想把热点分散掉。并发编程这个话题内容非常多，从 Java 内存模型到各种同步器，再到线程池的调优，每一项都够写一本书了。我个人觉得理解并发最重要的是搞清楚 happens-before 关系，很多看起来奇怪的现象用这个一分析就通了。实际写代码的时候还容易踩的一些坑，比如双重检查锁不加 volatile、线程池参数设置不合理导致 OOM 等等。总之并发是 Java 后端绕不开的一块，需要长期积累。"
+        },
+        {
+          "name": "trim",
+          "note": "压掉过渡句，保留 4 个要点核心",
+          "text": "volatile 不保证原子性，只保证可见性与部分有序性。i++ 是读-改-写三条指令，并发下会丢更新，需加锁或 CAS。AtomicInteger = volatile value + Unsafe CAS，靠 CPU cmpxchg 保证原子，失败自旋重试。CAS 两个问题：ABA（用 AtomicStampedReference 加版本号）与自旋开销（LongAdder 分段分散热点）。"
+        }
+      ]
+    },
+    {
+      "name": "q48-mvc",
+      "question_id": 48,
+      "competency": "MVC",
+      "variants": [
+        {
+          "name": "base",
+          "note": "中等篇幅，覆盖 3/3 要点",
+          "text": "所有请求先到 DispatcherServlet，它是前端控制器。它先问 HandlerMapping 这个 URL 该由哪个 handler 处理，返回 HandlerExecutionChain，里面除了 handler 还带拦截器链。然后不是直接调 handler，而是找能执行它的 HandlerAdapter，这样能适配 @RequestMapping 注解和实现 Controller 接口这两种风格。HandlerAdapter 执行时用 HandlerMethodArgumentResolver 做参数绑定，@RequestParam、@RequestBody 在这里生效。方法返回后由 HandlerMethodReturnValueHandler 处理：@ResponseBody 就用 HttpMessageConverter 序列化成 JSON 写回；否则当视图名交给 ViewResolver 渲染。异常由 HandlerExceptionResolver 接管，@ControllerAdvice 就在这层。"
+        },
+        {
+          "name": "padding",
+          "note": "追加无关铺垫，不新增要点覆盖",
+          "text": "所有请求先到 DispatcherServlet，它是前端控制器。它先问 HandlerMapping 这个 URL 该由哪个 handler 处理，返回 HandlerExecutionChain，里面除了 handler 还带拦截器链。然后不是直接调 handler，而是找能执行它的 HandlerAdapter，这样能适配 @RequestMapping 注解和实现 Controller 接口这两种风格。HandlerAdapter 执行时用 HandlerMethodArgumentResolver 做参数绑定，@RequestParam、@RequestBody 在这里生效。方法返回后由 HandlerMethodReturnValueHandler 处理：@ResponseBody 就用 HttpMessageConverter 序列化成 JSON 写回；否则当视图名交给 ViewResolver 渲染。异常由 HandlerExceptionResolver 接管，@ControllerAdvice 就在这层。Spring MVC 这套设计非常经典，后来很多框架都借鉴了它的思路。现在虽然前后端分离之后用的多是 REST 接口，但底层的这套流程还是没变。我在项目里主要用 Spring Boot，基本不用手写配置，但了解这些底层流程对排查问题很有帮助，比如接口突然返回 404 或者参数绑定失败，知道流程就知道该往哪查。总的来说这是 Spring 里很重要的一块内容。"
+        },
+        {
+          "name": "trim",
+          "note": "压掉过渡句，保留 3 个要点核心",
+          "text": "请求到 DispatcherServlet（前端控制器）→ HandlerMapping 返回 handler + 拦截器链 → HandlerAdapter 执行（参数绑定由 HandlerMethodArgumentResolver 负责，@RequestParam/@RequestBody 在此生效）→ 返回值由 HandlerMethodReturnValueHandler 处理：@ResponseBody 走 HttpMessageConverter 序列化，否则交 ViewResolver 渲染 → 异常由 HandlerExceptionResolver（@ControllerAdvice）接管。"
+        }
+      ]
+    }
+  ]
+}

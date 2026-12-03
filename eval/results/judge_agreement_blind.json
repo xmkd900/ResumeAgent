@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-01T22:50:21+08:00",
+  "data": "eval\\data\\judge_labels_blind.csv",
+  "truth_source": "blind + MySQL",
+  "labeled": 30,
+  "skipped": 0,
+  "has_judge_columns": true,
+  "accuracy": 0.733,
+  "accuracy_ci95": [
+    0.556,
+    0.858
+  ],
+  "kappa": 0.559,
+  "kappa_ci95": [
+    0.271,
+    0.826
+  ],
+  "majority_baseline": 0.567,
+  "reversed_good_bad": 0,
+  "per_label": {
+    "good": {
+      "n": 10,
+      "recall": 0.9
+    },
+    "partial": {
+      "n": 17,
+      "recall": 0.588
+    },
+    "bad": {
+      "n": 3,
+      "recall": 1.0
+    }
+  },
+  "distribution": {
+    "score_min": 34.0,
+    "score_max": 95.0,
+    "score_median": 88.0,
+    "hard_n": 15,
+    "hard_ratio": 0.5,
+    "bands": {
+      "good(>=80)": 16,
+      "partial(60-79)": 11,
+      "bad(<60)": 3
+    }
+  },
+  "confusion": {
+    "bad->bad": 3,
+    "good->good": 9,
+    "good->partial": 1,
+    "partial->good": 7,
+    "partial->partial": 10
+  }
+}

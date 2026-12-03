@@ -1,0 +1,52 @@
+{
+  "title": "Vue 与 React 框架原理",
+  "source": "Vue 3 官方文档 · 深入响应式系统 / React 官方文档 · Render and Commit",
+  "source_url": "https://cn.vuejs.org/guide/extras/reactivity-in-depth.html",
+  "chunks": [
+    {
+      "question": "Vue3 的响应式是怎么实现的？和 Vue2 有什么本质区别？",
+      "answer": "机制：Vue3 用 Proxy 代理整个对象，在 get 时调用 track 收集依赖、在 set 时调用 trigger 触发更新；Vue2 用 Object.defineProperty 递归遍历每个属性，为每个属性定义 getter/setter。本质区别有三点：Proxy 能拦截新增属性与数组索引赋值（Vue2 需要 $set）、Proxy 是惰性的（访问到才代理嵌套对象，Vue2 初始化时就要递归）、Proxy 的拦截范围包括 deleteProperty、has 等操作。边界：Proxy 不支持 IE 且无法 polyfill；ref 对基本类型用对象包装（{ value }）实现响应式，reactive 只对对象有效。误区：以为「Vue3 一定比 Vue2 快」——初始化大数据对象时 Proxy 的惰性确实更快，但极深的嵌套首次访问仍有开销。",
+      "tags": ["Vue", "响应式", "Proxy", "defineProperty"]
+    },
+    {
+      "question": "Vue 的依赖收集发生在什么时候？为什么模板没访问的属性不会触发更新？",
+      "answer": "机制：组件渲染时会执行 render 函数，render 里访问到的响应式属性才会触发 track，把「当前渲染 effect」记录到该属性的依赖集合里。所以只有被访问过的属性才建立依赖关系，没访问的属性变更不会通知这个组件。这也解释了为什么「给响应式对象新增属性后视图不更新」——如果模板没有访问过它（因为它一开始不存在），就不会有依赖。边界：watch 和 computed 也会建立自己的 effect，所以它们能追踪到模板没用到的属性；watchEffect 会自动收集回调里用到的所有依赖。误区：以为「响应式系统的核心是拦截 set」——核心其实是「谁依赖了我」，没有依赖收集，触发更新就无从谈起。",
+      "tags": ["Vue", "依赖收集", "effect", "track"]
+    },
+    {
+      "question": "v-for 的 key 有什么用？为什么用索引当 key 会出问题？",
+      "answer": "机制：key 是虚拟 DOM diff 时判断「新旧节点是否同一个」的身份标识。有了正确的 key，diff 能在列表顺序变化时复用对应节点；用索引当 key 时，删除第一项后后续所有节点的索引都变了，diff 会认为「内容变了但节点还是原来的」，于是复用节点并更新内容，导致组件内部状态（输入框内容、动画状态）错位。边界：key 不应该用随机数——每次渲染都变会导致节点全部销毁重建，性能更差且丢失状态。误区：以为「key 只是为了消除警告」——它是 diff 正确性的前提，尤其在列表项包含表单或组件状态时，错误的 key 会产生肉眼可见的 bug。",
+      "tags": ["Vue", "diff", "key", "虚拟DOM"]
+    },
+    {
+      "question": "Vue3 的生命周期在什么时机执行？onMounted 里能拿到子组件实例吗？",
+      "answer": "机制：setup 在组件创建时执行（早于挂载，此时拿不到 DOM）；onBeforeMount → 子组件挂载 → onMounted（子先于父）。所以父组件的 onMounted 执行时子组件已挂载完成，可以访问子组件暴露的方法。边界：SSR 环境下没有 onMounted（服务端不执行挂载），数据请求应放在 setup 或 async setup 里，或用 onServerPrefetch；keep-alive 缓存的组件不会重复触发 onMounted，需要 onActivated。误区：以为「onMounted 里一定能拿到 ref」——如果元素被 v-if 控制且初始为 false，ref 为 null，需要 watch 或在条件变化后再取。",
+      "tags": ["Vue", "生命周期", "onMounted", "SSR"]
+    },
+    {
+      "question": "computed 和 watch 有什么区别？各自适合什么场景？",
+      "answer": "机制：computed 是「派生值」，有缓存，只有依赖变化才重新计算，适合「根据现有状态计算新值」（如过滤后的列表、总价）；watch 是「副作用」，依赖变化时执行回调，适合「状态变化后做某事」（发请求、操作 DOM、写 localStorage）。边界：computed 不应有副作用（不要在里面对外赋值）；watch 默认是惰性的，需要 immediate 才立即执行；watch 的 deep 对大型对象有性能代价，能用具体路径就用 getter。误区：用 watch 维护一份「可以计算出来」的状态——这会导致两个数据源需要同步，容易出现不一致；能用 computed 表达的派生值不要用 watch。",
+      "tags": ["Vue", "computed", "watch", "副作用"]
+    },
+    {
+      "question": "React 的 Fiber 架构解决了什么问题？",
+      "answer": "机制：React 16 之前是递归渲染，一旦开始就无法中断，长列表或复杂组件树会阻塞主线程导致掉帧。Fiber 把渲染拆成可中断的工作单元（fiber 节点构成链表），配合调度器按优先级分配时间片，高优先级更新（用户输入）可以打断低优先级渲染。这意味着 render 阶段可能被重复执行，所以 render 阶段必须纯（不能有副作用），副作用统一放到 commit 阶段。边界：可中断只发生在 render 阶段，commit 阶段仍是同步的；并发特性需要显式使用（useTransition、useDeferredValue）才会生效。误区：以为「用了 React 18 就自动并发」——默认仍是同步渲染，并发是可选能力。",
+      "tags": ["React", "Fiber", "并发", "调度"]
+    },
+    {
+      "question": "为什么 Hooks 不能在条件或循环里调用？",
+      "answer": "机制：React 用链表按调用顺序存储每个组件的 Hook 状态（memoizedState），每次渲染按顺序读取。如果某个 Hook 被条件跳过，后续 Hook 就会读到前一个 Hook 的状态，导致状态错位。这就是「Hooks 规则」的底层原因。边界：自定义 Hook 也遵守同样规则，因为最终都展开到调用方的 Hook 链表里；提前 return 也会破坏顺序，必须在所有 Hook 调用之后再 return。误区：以为「条件里调用只是 lint 警告」——运行时会静默产生错误状态，表现为状态错乱、effect 不执行等难以定位的 bug。",
+      "tags": ["React", "Hooks", "调用顺序", "链表"]
+    },
+    {
+      "question": "useEffect 的依赖数组有哪些常见坑？怎么处理闭包陷阱？",
+      "answer": "机制：依赖数组决定 effect 何时重新执行——空数组只在挂载后执行一次，不写则每次渲染都执行。闭包陷阱：effect 内部读到的是「创建该 effect 那次渲染」的 props/state，如果依赖没写全，就会一直读到旧值。解决方式：把用到的变量都写进依赖；或用 useRef 保存最新值（ref 变化不触发重渲染）；或用函数式更新 setState(prev => ...)。边界：依赖写全会导致 effect 频繁重跑，需要配合 useCallback/useMemo 稳定引用，但不要为了「少跑几次」而故意漏依赖。误区：用 eslint-disable 关闭 exhaustive-deps——大多数情况下这是 bug 的起点。",
+      "tags": ["React", "useEffect", "依赖数组", "闭包陷阱"]
+    },
+    {
+      "question": "Vue 的 Pinia 和 React 的 Redux 分别适合什么规模的项目？",
+      "answer": "机制：Pinia 是 Vue 官方推荐的状态管理，基于响应式系统，写法接近普通 store（state/getters/actions），无需样板代码；Redux（配合 Redux Toolkit）强调单一数据源、不可变更新与中间件，调试工具与时间旅行成熟。选择标准：中小型项目、团队以 Vue 为主时 Pinia 足够；大型项目、多人协作、需要严格的状态变更追踪与中间件（日志、持久化、undo）时 Redux 更合适。边界：不是所有状态都该进全局 store——只有跨页面/跨组件共享的才放，页面内状态留在组件里，否则 store 会变成垃圾场。误区：为了「架构统一」把所有状态塞进全局 store，导致每次微小改动都触发大范围重渲染。",
+      "tags": ["Vue", "React", "状态管理", "Pinia", "Redux"]
+    }
+  ]
+}

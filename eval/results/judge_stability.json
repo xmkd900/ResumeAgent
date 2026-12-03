@@ -1,0 +1,1534 @@
+{
+  "generated_at": "2026-11-29T18:35:30+08:00",
+  "config": {
+    "repeats": 3,
+    "sample": 24
+  },
+  "overall": {
+    "items": 24,
+    "repeats": 3,
+    "mean_score_std": 1.71,
+    "median_score_std": 1.25,
+    "max_score_range": 11,
+    "share_range_le_5": 0.708,
+    "verdict_flip_rate": 0.167,
+    "verdict_boundary": {
+      "thresholds": [
+        60,
+        80
+      ],
+      "near_n": 13,
+      "near_flip_rate": 0.308,
+      "far_n": 11,
+      "far_flip_rate": 0.0,
+      "max_flip_distance": 1.67
+    },
+    "dimension_mean_std": {
+      "authenticity": 0.55,
+      "clarity": 0.16,
+      "coverage": 0.63,
+      "reasoning": 0.8,
+      "specificity": 0.79
+    },
+    "score_range_min_max": [
+      48.0,
+      88.67
+    ],
+    "score_mean": 70.03,
+    "anchor_groups": {
+      "strong": {
+        "n": 9,
+        "mean": 78.15,
+        "scores": [
+          76.7,
+          82.0,
+          69.3,
+          73.3,
+          82.7,
+          88.7,
+          87.0,
+          85.0,
+          58.7
+        ]
+      },
+      "weak": {
+        "n": 6,
+        "mean": 66.56,
+        "scores": [
+          70.7,
+          61.7,
+          58.3,
+          72.0,
+          71.0,
+          65.7
+        ]
+      }
+    },
+    "auc_strong_vs_weak": 0.852,
+    "length_score_spearman": 0.76,
+    "drift_vs_stored": {
+      "n": 24,
+      "mean_abs_diff": 14.26
+    },
+    "verdict_counter": [
+      [
+        "partial",
+        35
+      ],
+      [
+        "bad",
+        19
+      ],
+      [
+        "good",
+        18
+      ]
+    ]
+  },
+  "items": [
+    {
+      "session_id": 10,
+      "turn_index": 1,
+      "group": "strong",
+      "competency": "项目深度",
+      "question": "你好！看了你的简历，你在 Agent 开发和开源社区方面非常有经验。能请你结合简历中那个 3.2k Star 的开源 Multi-Agent 框架项目，谈谈你在设计多智能体协同机制时遇到的最大挑战是什么吗？",
+      "answer_chars": 409,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 76,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 16,
+            "reasoning": 19,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 77,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 17,
+            "reasoning": 19,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 77,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 17,
+            "reasoning": 20,
+            "authenticity": 12,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 76.67,
+      "score_std": 0.47,
+      "score_range": 1,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 0.47,
+        "reasoning": 0.47,
+        "authenticity": 0.0,
+        "clarity": 0.47
+      }
+    },
+    {
+      "session_id": 10,
+      "turn_index": 2,
+      "group": "strong",
+      "competency": "多智能体系统",
+      "question": "针对你提到的任务ID消息堆积问题，你后来是如何设计机制来确保 Agent 崩溃或任务异常终止时，相关状态和消息能够被正确清理的？",
+      "answer_chars": 459,
+      "stored_score": 90,
+      "runs": [
+        {
+          "score": 82,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 21,
+            "reasoning": 19,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 82,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 23,
+            "specificity": 19,
+            "reasoning": 19,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 82,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 23,
+            "specificity": 21,
+            "reasoning": 17,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 82.0,
+      "score_std": 0.0,
+      "score_range": 0,
+      "verdict_set": [
+        "good"
+      ],
+      "dimension_std": {
+        "coverage": 0.94,
+        "specificity": 0.94,
+        "reasoning": 0.94,
+        "authenticity": 0.0,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 10,
+      "turn_index": 3,
+      "group": "strong",
+      "competency": "多智能体系统",
+      "question": "在触发 cleanup 流程时，如果此时 Agent 刚好恢复并尝试提交任务结果，你是如何处理这种并发状态下的数据冲突的？",
+      "answer_chars": 427,
+      "stored_score": 75,
+      "runs": [
+        {
+          "score": 70,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 19,
+            "reasoning": 14,
+            "authenticity": 11,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 71,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 16,
+            "specificity": 20,
+            "reasoning": 14,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 67,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 18,
+            "reasoning": 13,
+            "authenticity": 10,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 69.33,
+      "score_std": 1.7,
+      "score_range": 4,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.94,
+        "specificity": 0.82,
+        "reasoning": 0.47,
+        "authenticity": 0.82,
+        "clarity": 0.47
+      }
+    },
+    {
+      "session_id": 10,
+      "turn_index": 4,
+      "group": "strong",
+      "competency": "多智能体系统",
+      "question": "如果 Agent 收到锁冲突后直接放弃提交，但在极端的网络抖动下，Agent 实际上已经完成了计算，你如何确保这种『任务已终止』的状态不会导致后续重试时出现数据不一致或重复执行的问题？",
+      "answer_chars": 672,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 75,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 16,
+            "specificity": 19,
+            "reasoning": 18,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 76,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 20,
+            "reasoning": 18,
+            "authenticity": 12,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 69,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 16,
+            "specificity": 18,
+            "reasoning": 15,
+            "authenticity": 12,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 73.33,
+      "score_std": 3.09,
+      "score_range": 7,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.94,
+        "specificity": 0.82,
+        "reasoning": 1.41,
+        "authenticity": 0.47,
+        "clarity": 0.47
+      }
+    },
+    {
+      "session_id": 10,
+      "turn_index": 5,
+      "group": "strong",
+      "competency": "RAG与向量检索",
+      "question": "在处理复杂查询时，你通常会采用哪些策略来评估和优化 RAG 系统中检索到的上下文质量，以减少模型产生幻觉的概率？",
+      "answer_chars": 826,
+      "stored_score": 95,
+      "runs": [
+        {
+          "score": 83,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 21,
+            "reasoning": 21,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 83,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 21,
+            "reasoning": 20,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 82,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 20,
+            "reasoning": 20,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 82.67,
+      "score_std": 0.47,
+      "score_range": 1,
+      "verdict_set": [
+        "good"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 0.47,
+        "reasoning": 0.47,
+        "authenticity": 0.47,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 10,
+      "turn_index": 6,
+      "group": "strong",
+      "competency": "RAG与向量检索",
+      "question": "你提到了使用 RRF 进行多路融合，在落地过程中，你是通过什么指标或评估集来验证这种混合检索策略相比于单一向量检索确实提升了召回质量的？",
+      "answer_chars": 723,
+      "stored_score": 95,
+      "runs": [
+        {
+          "score": 89,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 23,
+            "reasoning": 22,
+            "authenticity": 14,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 90,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 24,
+            "reasoning": 22,
+            "authenticity": 14,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 87,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 23,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 88.67,
+      "score_std": 1.25,
+      "score_range": 3,
+      "verdict_set": [
+        "good"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 0.47,
+        "reasoning": 0.47,
+        "authenticity": 0.47,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 10,
+      "turn_index": 7,
+      "group": "strong",
+      "competency": "RAG与向量检索",
+      "question": "你刚才提到通过人工标注集来评估检索效果，在实际业务迭代中，人工标注的成本很高，你是否尝试过引入 LLM-as-a-Judge 来自动化评估检索到的上下文与回答的相关性，如果有，你是如何设计 Prompt 保证评估结果的稳定性的？",
+      "answer_chars": 1291,
+      "stored_score": 92,
+      "runs": [
+        {
+          "score": 86,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 22,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 88,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 23,
+            "reasoning": 21,
+            "authenticity": 14,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 87,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 23,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 87.0,
+      "score_std": 0.82,
+      "score_range": 2,
+      "verdict_set": [
+        "good"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 0.47,
+        "reasoning": 0.0,
+        "authenticity": 0.47,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 10,
+      "turn_index": 8,
+      "group": "strong",
+      "competency": "LLM Judge",
+      "question": "在使用 LLM 作为裁判时，你是否遇到过模型倾向于给排在前面的文档更高评分，或者对长回答产生偏好的情况，你是如何通过 Prompt 或评估策略来消除这种位置和长度偏见的？",
+      "answer_chars": 892,
+      "stored_score": 95,
+      "runs": [
+        {
+          "score": 84,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 23,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 86,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 19,
+            "specificity": 22,
+            "reasoning": 23,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 85,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 19,
+            "specificity": 23,
+            "reasoning": 22,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 85.0,
+      "score_std": 0.82,
+      "score_range": 2,
+      "verdict_set": [
+        "good"
+      ],
+      "dimension_std": {
+        "coverage": 0.47,
+        "specificity": 0.47,
+        "reasoning": 0.82,
+        "authenticity": 0.47,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 10,
+      "turn_index": 9,
+      "group": "strong",
+      "competency": "LLM Judge",
+      "question": "你刚才提到了位置偏见的缓解，那么对于 LLM 倾向于给『篇幅更长』的回答打更高分的长度偏见，你在 Prompt 设计或评估逻辑上是如何进行归一化处理的？",
+      "answer_chars": 414,
+      "stored_score": 65,
+      "runs": [
+        {
+          "score": 63,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 19,
+            "specificity": 16,
+            "reasoning": 11,
+            "authenticity": 10,
+            "clarity": 7
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 56,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 14,
+            "specificity": 14,
+            "reasoning": 11,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 57,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 19,
+            "specificity": 14,
+            "reasoning": 9,
+            "authenticity": 8,
+            "clarity": 7
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 58.67,
+      "score_std": 3.09,
+      "score_range": 7,
+      "verdict_set": [
+        "bad",
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 2.36,
+        "specificity": 0.94,
+        "reasoning": 0.94,
+        "authenticity": 0.82,
+        "clarity": 0.47
+      }
+    },
+    {
+      "session_id": 21,
+      "turn_index": 1,
+      "group": "weak",
+      "competency": "自我介绍与项目深度",
+      "question": "你好，请先简单介绍一下你自己，并重点讲讲你在“智慧实验室系统”项目中负责的核心模块以及遇到的最大技术挑战是什么？",
+      "answer_chars": 547,
+      "stored_score": 90,
+      "runs": [
+        {
+          "score": 72,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 15,
+            "reasoning": 14,
+            "authenticity": 10,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 69,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 22,
+            "specificity": 14,
+            "reasoning": 13,
+            "authenticity": 11,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 71,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 14,
+            "reasoning": 14,
+            "authenticity": 10,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 70.67,
+      "score_std": 1.25,
+      "score_range": 3,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 1.41,
+        "specificity": 0.47,
+        "reasoning": 0.47,
+        "authenticity": 0.47,
+        "clarity": 0.47
+      }
+    },
+    {
+      "session_id": 21,
+      "turn_index": 2,
+      "group": "weak",
+      "competency": "分布式事务",
+      "question": "你提到在项目中引入了Seata来解决分布式事务问题，能具体说说Seata的AT模式在执行过程中是如何保证数据一致性的吗？",
+      "answer_chars": 329,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 58,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 8,
+            "reasoning": 13,
+            "authenticity": 9,
+            "clarity": 7
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 65,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 12,
+            "reasoning": 15,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 62,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 19,
+            "specificity": 12,
+            "reasoning": 14,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 61.67,
+      "score_std": 2.87,
+      "score_range": 7,
+      "verdict_set": [
+        "bad",
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.94,
+        "specificity": 1.89,
+        "reasoning": 0.82,
+        "authenticity": 0.0,
+        "clarity": 0.47
+      }
+    },
+    {
+      "session_id": 21,
+      "turn_index": 3,
+      "group": "weak",
+      "competency": "MySQL",
+      "question": "你在智慧实验室系统中提到了使用 MyCat 进行分库分表，当时是基于什么样的业务指标或瓶颈决定进行拆分的？",
+      "answer_chars": 263,
+      "stored_score": 70,
+      "runs": [
+        {
+          "score": 59,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 11,
+            "reasoning": 11,
+            "authenticity": 8,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 57,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 10,
+            "reasoning": 11,
+            "authenticity": 8,
+            "clarity": 7
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 59,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 13,
+            "reasoning": 10,
+            "authenticity": 8,
+            "clarity": 7
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 58.33,
+      "score_std": 0.94,
+      "score_range": 2,
+      "verdict_set": [
+        "bad"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 1.25,
+        "reasoning": 0.47,
+        "authenticity": 0.0,
+        "clarity": 0.47
+      }
+    },
+    {
+      "session_id": 21,
+      "turn_index": 4,
+      "group": "weak",
+      "competency": "消息队列",
+      "question": "你在实习期间负责过消息队列的维护，在你的项目中，有没有遇到过消息积压或者消费失败的情况，你是怎么处理的？",
+      "answer_chars": 373,
+      "stored_score": 90,
+      "runs": [
+        {
+          "score": 69,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 14,
+            "reasoning": 12,
+            "authenticity": 10,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 76,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 18,
+            "reasoning": 14,
+            "authenticity": 11,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 71,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 14,
+            "reasoning": 13,
+            "authenticity": 11,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 72.0,
+      "score_std": 2.94,
+      "score_range": 7,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 1.89,
+        "reasoning": 0.82,
+        "authenticity": 0.47,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 21,
+      "turn_index": 5,
+      "group": "weak",
+      "competency": "消息队列",
+      "question": "针对你提到的消费失败导致重试阻塞队列的情况，你后来是如何优化代码逻辑或配置，来避免这种错误消息反复重试影响正常消费的？",
+      "answer_chars": 354,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 71,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 14,
+            "reasoning": 17,
+            "authenticity": 11,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 73,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 16,
+            "reasoning": 17,
+            "authenticity": 11,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 69,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 21,
+            "specificity": 14,
+            "reasoning": 16,
+            "authenticity": 10,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 71.0,
+      "score_std": 1.63,
+      "score_range": 4,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 0.94,
+        "reasoning": 0.47,
+        "authenticity": 0.47,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 21,
+      "turn_index": 6,
+      "group": "weak",
+      "competency": "中间件",
+      "question": "你提到在校园视频平台中引入了Redis来存储视频播放次数等高频数据，请问你是如何保证Redis中的播放次数与MySQL数据库中数据的一致性的？",
+      "answer_chars": 374,
+      "stored_score": 70,
+      "runs": [
+        {
+          "score": 71,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 22,
+            "specificity": 15,
+            "reasoning": 15,
+            "authenticity": 11,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 66,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 15,
+            "reasoning": 13,
+            "authenticity": 10,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 60,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 14,
+            "reasoning": 9,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 65.67,
+      "score_std": 4.5,
+      "score_range": 11,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.94,
+        "specificity": 0.47,
+        "reasoning": 2.49,
+        "authenticity": 0.82,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 4,
+      "turn_index": 1,
+      "group": "unlabeled",
+      "competency": "分布式事务",
+      "question": "跨服务下单扣库存，如何保证最终一致？TCC、消息、Saga 怎么选？",
+      "answer_chars": 421,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 76,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 14,
+            "reasoning": 18,
+            "authenticity": 10,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 78,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 15,
+            "reasoning": 18,
+            "authenticity": 11,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 78,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 15,
+            "reasoning": 17,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 77.33,
+      "score_std": 0.94,
+      "score_range": 2,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 0.47,
+        "reasoning": 0.47,
+        "authenticity": 0.82,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 4,
+      "turn_index": 2,
+      "group": "unlabeled",
+      "competency": "IOC/AOP",
+      "question": "Spring IOC 和 AOP 分别解决了什么问题？AOP 的底层实现有哪些？",
+      "answer_chars": 307,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 76,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 15,
+            "reasoning": 16,
+            "authenticity": 11,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 74,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 14,
+            "reasoning": 15,
+            "authenticity": 12,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 71,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 25,
+            "specificity": 13,
+            "reasoning": 14,
+            "authenticity": 10,
+            "clarity": 9
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 73.67,
+      "score_std": 2.05,
+      "score_range": 5,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 0.82,
+        "reasoning": 0.82,
+        "authenticity": 0.82,
+        "clarity": 0.47
+      }
+    },
+    {
+      "session_id": 4,
+      "turn_index": 3,
+      "group": "unlabeled",
+      "competency": "类加载",
+      "question": "类加载的双亲委派模型解决了什么问题？有哪些打破双亲委派的场景？",
+      "answer_chars": 153,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 61,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 22,
+            "specificity": 9,
+            "reasoning": 12,
+            "authenticity": 10,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 62,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 22,
+            "specificity": 9,
+            "reasoning": 13,
+            "authenticity": 10,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 63,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 22,
+            "specificity": 10,
+            "reasoning": 14,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 62.0,
+      "score_std": 0.82,
+      "score_range": 2,
+      "verdict_set": [
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 0.47,
+        "reasoning": 0.82,
+        "authenticity": 0.47,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 4,
+      "turn_index": 4,
+      "group": "unlabeled",
+      "competency": "自我介绍",
+      "question": "请用两分钟做一个自我介绍，重点讲和这个岗位相关的经历。",
+      "answer_chars": 428,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 54,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 15,
+            "specificity": 13,
+            "reasoning": 10,
+            "authenticity": 9,
+            "clarity": 7
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 54,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 13,
+            "reasoning": 6,
+            "authenticity": 10,
+            "clarity": 7
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 57,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 13,
+            "reasoning": 8,
+            "authenticity": 9,
+            "clarity": 7
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 55.0,
+      "score_std": 1.41,
+      "score_range": 3,
+      "verdict_set": [
+        "bad"
+      ],
+      "dimension_std": {
+        "coverage": 2.05,
+        "specificity": 0.0,
+        "reasoning": 1.63,
+        "authenticity": 0.47,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 4,
+      "turn_index": 5,
+      "group": "unlabeled",
+      "competency": "幂等",
+      "question": "支付回调可能重复到达，你会如何设计幂等？",
+      "answer_chars": 97,
+      "stored_score": 72,
+      "runs": [
+        {
+          "score": 58,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 15,
+            "specificity": 12,
+            "reasoning": 12,
+            "authenticity": 11,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 60,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 13,
+            "reasoning": 12,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 58,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 12,
+            "reasoning": 11,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 58.67,
+      "score_std": 0.94,
+      "score_range": 2,
+      "verdict_set": [
+        "bad",
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 1.41,
+        "specificity": 0.47,
+        "reasoning": 0.47,
+        "authenticity": 0.94,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 4,
+      "turn_index": 6,
+      "group": "unlabeled",
+      "competency": "幂等",
+      "question": "去重表如何清理？",
+      "answer_chars": 96,
+      "stored_score": 72,
+      "runs": [
+        {
+          "score": 57,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 15,
+            "specificity": 13,
+            "reasoning": 12,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 55,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 14,
+            "reasoning": 12,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 58,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 12,
+            "specificity": 15,
+            "reasoning": 13,
+            "authenticity": 10,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 56.67,
+      "score_std": 1.25,
+      "score_range": 3,
+      "verdict_set": [
+        "bad"
+      ],
+      "dimension_std": {
+        "coverage": 1.41,
+        "specificity": 0.82,
+        "reasoning": 0.47,
+        "authenticity": 0.47,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 4,
+      "turn_index": 7,
+      "group": "unlabeled",
+      "competency": "幂等",
+      "question": "消息重复和接口重复如何统一处理？",
+      "answer_chars": 114,
+      "stored_score": 72,
+      "runs": [
+        {
+          "score": 51,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 8,
+            "reasoning": 9,
+            "authenticity": 8,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 45,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 15,
+            "specificity": 8,
+            "reasoning": 8,
+            "authenticity": 6,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 48,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 18,
+            "specificity": 6,
+            "reasoning": 9,
+            "authenticity": 7,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 48.0,
+      "score_std": 2.45,
+      "score_range": 6,
+      "verdict_set": [
+        "bad"
+      ],
+      "dimension_std": {
+        "coverage": 1.41,
+        "specificity": 0.94,
+        "reasoning": 0.47,
+        "authenticity": 0.82,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 4,
+      "turn_index": 8,
+      "group": "unlabeled",
+      "competency": "高并发读",
+      "question": "一个读多写少的商品详情页，如何设计缓存与降级？",
+      "answer_chars": 155,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 55,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 11,
+            "reasoning": 9,
+            "authenticity": 7,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 65,
+          "verdict": "partial",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 15,
+            "reasoning": 13,
+            "authenticity": 9,
+            "clarity": 8
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 58,
+          "verdict": "bad",
+          "dimensions": {
+            "coverage": 20,
+            "specificity": 10,
+            "reasoning": 12,
+            "authenticity": 8,
+            "clarity": 8
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 59.33,
+      "score_std": 4.19,
+      "score_range": 10,
+      "verdict_set": [
+        "bad",
+        "partial"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 2.16,
+        "reasoning": 1.7,
+        "authenticity": 0.82,
+        "clarity": 0.0
+      }
+    },
+    {
+      "session_id": 4,
+      "turn_index": 9,
+      "group": "unlabeled",
+      "competency": "项目架构",
+      "question": "挑一个你最有代表性的后端项目，讲讲整体架构和你负责的部分。",
+      "answer_chars": 1526,
+      "stored_score": 88,
+      "runs": [
+        {
+          "score": 86,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 22,
+            "specificity": 21,
+            "reasoning": 21,
+            "authenticity": 13,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 87,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 22,
+            "specificity": 21,
+            "reasoning": 23,
+            "authenticity": 12,
+            "clarity": 9
+          },
+          "capped_by": ""
+        },
+        {
+          "score": 89,
+          "verdict": "good",
+          "dimensions": {
+            "coverage": 22,
+            "specificity": 21,
+            "reasoning": 22,
+            "authenticity": 15,
+            "clarity": 9
+          },
+          "capped_by": ""
+        }
+      ],
+      "score_mean": 87.33,
+      "score_std": 1.25,
+      "score_range": 3,
+      "verdict_set": [
+        "good"
+      ],
+      "dimension_std": {
+        "coverage": 0.0,
+        "specificity": 0.0,
+        "reasoning": 0.82,
+        "authenticity": 1.25,
+        "clarity": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "JVM 内存、GC 与类加载",
+  "source": "Java Virtual Machine Specification SE 21 · Java SE 21 GC Tuning Guide",
+  "source_url": "https://docs.oracle.com/en/java/javase/21/gctuning/",
+  "chunks": [
+    {
+      "question": "JVM 运行时数据区有哪些？哪些线程共享、哪些私有？",
+      "answer": "机制：线程私有——程序计数器、虚拟机栈、本地方法栈；线程共享——堆、方法区（JDK 8 起由元空间实现，使用本地内存）。堆又分年轻代（Eden + 两个 Survivor）和老年代。边界：字符串常量池在 JDK 7 之后移到了堆里；直接内存（NIO 的 DirectByteBuffer）不在堆内，不受 -Xmx 限制，只受 -XX:MaxDirectMemorySize 和物理内存限制。误区：把「方法区」等同于「永久代」——永久代是 JDK 8 之前的实现，已被元空间取代，元空间 OOM 与堆 OOM 是两种不同的错误。",
+      "tags": ["JVM", "内存区域", "元空间", "直接内存"]
+    },
+    {
+      "question": "对象在堆上是如何分配的？为什么会有 TLAB？",
+      "answer": "机制：新对象优先在 Eden 分配；如果对象过大（超过 -XX:PretenureSizeThreshold）直接进老年代；每个线程有一块 TLAB（线程本地分配缓冲），在 TLAB 内指针碰撞分配无需同步，TLAB 用完才需要 CAS 申请新的。这解决了多线程并发分配时的竞争问题。边界：逃逸分析（-XX:+DoEscapeAnalysis）可能把对象优化到栈上分配或标量替换，但这是 JIT 优化的结果，不是语言保证。误区：以为「小对象一定在 Eden」——大对象、长期存活对象、TLAB 分配失败走慢路径的对象都可能直接进老年代。",
+      "tags": ["JVM", "对象分配", "TLAB", "逃逸分析"]
+    },
+    {
+      "question": "怎么判断一个对象可以被回收？GC Roots 有哪些？",
+      "answer": "机制：用可达性分析——从 GC Roots 出发标记所有可达对象，不可达的可回收。引用计数无法处理循环引用，所以不用。GC Roots 包括：虚拟机栈中局部变量表引用的对象、方法区静态属性引用的对象、常量引用的对象、本地方法栈 JNI 引用的对象、活跃线程、同步锁持有的对象。边界：不可达对象还有一次「缓刑」——如果重写了 finalize()，会被放进 F-Queue 等待执行，但仍可能被回收（finalize 已被标记废弃，不要依赖）。误区：以为「没有引用就是垃圾」——还要经过可达性分析，且大对象跨代引用需要借助卡表（Card Table）记录，避免扫描整个老年代。",
+      "tags": ["JVM", "GC", "可达性分析", "GCRoots"]
+    },
+    {
+      "question": "对象什么时候晋升到老年代？为什么会有「过早晋升」？",
+      "answer": "机制：三条路径——年龄达到 -XX:MaxTenuringThreshold（默认 15，在 Survivor 每熬过一次 Minor GC 加 1）；大对象直接进入；动态年龄判定：Survivor 中同年龄对象总和超过一半，则大于等于该年龄的对象直接晋升。过早晋升的原因通常是 Survivor 太小或 Eden/Survivor 比例不合理，导致对象来不及在年轻代被回收就进了老年代。后果：老年代增长快、Full GC 频繁。边界：动态年龄判定是 HotSpot 的实现细节，不同版本行为略有差异。误区：以为「晋升阈值调大就能减少晋升」——如果 Survivor 装不下存活对象，动态年龄判定会让它们提前晋升，调阈值无效。",
+      "tags": ["JVM", "GC", "对象晋升", "Survivor"]
+    },
+    {
+      "question": "G1 收集器的 Region 是怎么划分的？它如何做到可预测停顿？",
+      "answer": "机制：G1 把堆划分为大小相等的 Region（1-32MB），每个 Region 动态扮演 Eden/Survivor/Old/Humongous（大对象）。回收时不是回收整个年轻代或老年代，而是根据「回收收益」排序，优先回收垃圾最多的 Region（Garbage First）。-XX:MaxGCPauseMillis 是软目标，G1 通过预测模型选择本次回收哪些 Region，把停顿控制在目标附近。边界：它是「可预测」不是「保证」，实际停顿仍受存活对象数量、Region 大小影响；Humongous 对象（超过 Region 一半）分配在连续 Region 上，容易造成碎片与提前触发 GC。误区：以为 G1 不需要调优——Region 大小、停顿目标、IHOP（并发标记启动阈值）都需要按业务调整。",
+      "tags": ["JVM", "G1", "Region", "停顿目标"]
+    },
+    {
+      "question": "ZGC 和 G1 的核心差异是什么？什么场景选 ZGC？",
+      "answer": "机制：G1 是分代 + Region + 增量回收，停顿在几十到几百毫秒；ZGC 用染色指针（Colored Pointer）与读屏障实现并发标记与并发整理，停顿基本恒定在亚毫秒级，且与堆大小基本无关。代价：ZGC 需要额外的内存与 CPU 余量（并发阶段与应用线程抢 CPU），且早期版本不支持指针压缩。边界：大堆（几十 GB 以上）、对停顿极其敏感的服务（交易、实时风控）适合 ZGC；小堆或吞吐优先的批处理任务，G1 甚至 Parallel GC 更划算。误区：以为「停顿越低越好」——停顿降低往往以吞吐下降为代价，要先确认瓶颈是 GC 停顿而不是业务逻辑。",
+      "tags": ["JVM", "ZGC", "G1", "低延迟"]
+    },
+    {
+      "question": "类加载的过程分几步？双亲委派解决了什么问题？",
+      "answer": "机制：加载 → 验证 → 准备（静态变量分配内存并设零值）→ 解析（符号引用转直接引用）→ 初始化（执行静态代码块与赋值）。双亲委派是「先让父加载器尝试加载，父加载器加载不了才自己加载」，保证核心类（java.lang.*）不会被自定义类冒充，也避免同一个类被重复加载。边界：打破双亲委派的场景有 Tomcat（每个 webapp 独立类加载器实现隔离）、SPI（线程上下文类加载器让父加载器能加载子加载器的实现类）、OSGi（热部署）。误区：把「准备阶段」当成「赋初值」——准备阶段只设零值，真正的赋值在初始化阶段。",
+      "tags": ["JVM", "类加载", "双亲委派", "SPI"]
+    },
+    {
+      "question": "线上出现 OOM，你会怎么定位是哪种 OOM？",
+      "answer": "机制：先看错误信息区分类型——Java heap space（堆不够）、Metaspace（类元数据过多，常见于动态生成类、热部署）、GC overhead limit exceeded（GC 花太多时间却回收不了多少）、unable to create new native thread（线程数超限）、Direct buffer memory（直接内存泄漏）。定位手段：-XX:+HeapDumpOnOutOfMemoryError 自动 dump，用 MAT 分析支配树找最大对象；jmap -histo:live 看类实例数；jcmd VM.native_memory 看堆外。边界：容器里要确认 -Xmx 是否与容器 limit 匹配，否则会被 OOMKilled 而不是抛 OOM 异常。误区：只调大 -Xmx——如果存在内存泄漏，扩容只是延后崩溃时间；先确认是「泄漏」还是「容量不足」。",
+      "tags": ["JVM", "OOM", "heapdump", "排查"]
+    }
+  ]
+}

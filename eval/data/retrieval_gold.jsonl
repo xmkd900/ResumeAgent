@@ -1,0 +1,37 @@
+{"kind": "gold", "domain": "backend", "query": "Redis 缓存穿透怎么处理", "gold_competencies": ["缓存异常"]}
+{"kind": "gold", "domain": "backend", "query": "MySQL 联合索引最左前缀", "gold_competencies": ["联合索引"]}
+{"kind": "gold", "domain": "backend", "query": "Spring 事务失效场景", "gold_competencies": ["事务"]}
+{"kind": "gold", "domain": "backend", "query": "消息队列消息丢失和重复消费", "gold_competencies": ["幂等", "消息队列"]}
+{"kind": "gold", "domain": "backend", "query": "分布式锁误删", "gold_competencies": ["分布式锁"]}
+{"kind": "gold", "domain": "backend", "query": "线程池任务堆积", "gold_competencies": ["线程池"]}
+{"kind": "gold", "domain": "backend", "query": "JVM Full GC 频繁", "gold_competencies": ["性能诊断", "垃圾回收", "垃圾收集器"]}
+{"kind": "gold", "domain": "backend", "query": "分库分表 深分页", "gold_competencies": ["慢查询优化"]}
+{"kind": "gold", "domain": "backend", "query": "接口限流算法", "gold_competencies": ["限流"]}
+{"kind": "gold", "domain": "backend", "query": "线上事故应急", "gold_competencies": ["线上事故"]}
+{"kind": "gold", "domain": "frontend", "query": "Vue3 响应式原理 Proxy", "gold_competencies": ["响应式原理"]}
+{"kind": "gold", "domain": "frontend", "query": "首屏加载优化", "gold_competencies": ["Core Web Vitals", "性能优化", "懒加载"]}
+{"kind": "gold", "domain": "frontend", "query": "React Hooks 依赖", "gold_competencies": ["副作用", "Hooks 规则"]}
+{"kind": "gold", "domain": "frontend", "query": "前端内存泄漏", "gold_competencies": ["副作用", "闭包", "监控"]}
+{"kind": "gold", "domain": "frontend", "query": "跨域 Cookie", "gold_competencies": ["跨域", "XSS/CSRF"]}
+{"kind": "gold", "domain": "agent", "query": "RAG 召回不准", "gold_competencies": ["混合检索", "向量召回", "切分"]}
+{"kind": "gold", "domain": "agent", "query": "Agent 工具调用失败", "gold_competencies": ["工具可靠性", "Function Calling"]}
+{"kind": "gold", "domain": "agent", "query": "LLM 评估打分偏高", "gold_competencies": ["LLM Judge"]}
+{"kind": "gold", "domain": "agent", "query": "上下文超长裁剪", "gold_competencies": ["上下文管理"]}
+{"kind": "gold", "domain": "common", "query": "和同事意见不一致", "gold_competencies": ["冲突处理"]}
+{"kind": "colloquial", "domain": "backend", "query": "数据库查得特别慢怎么排查", "gold_competencies": ["性能诊断", "慢查询优化"]}
+{"kind": "colloquial", "domain": "backend", "query": "两个人同时改一条数据会不会出问题", "gold_competencies": ["分布式锁", "锁"]}
+{"kind": "colloquial", "domain": "backend", "query": "用户手抖点了两次下单按钮", "gold_competencies": ["幂等"]}
+{"kind": "colloquial", "domain": "backend", "query": "缓存和数据库对不上怎么办", "gold_competencies": ["缓存一致性"]}
+{"kind": "colloquial", "domain": "backend", "query": "服务突然变慢了怎么看", "gold_competencies": ["性能诊断", "问题排查"]}
+{"kind": "colloquial", "domain": "backend", "query": "消息发出去对方没收到怎么办", "gold_competencies": ["消息队列"]}
+{"kind": "colloquial", "domain": "backend", "query": "怎么防止接口被刷", "gold_competencies": ["限流"]}
+{"kind": "colloquial", "domain": "frontend", "query": "页面打开一片空白怎么查", "gold_competencies": ["监控"]}
+{"kind": "colloquial", "domain": "frontend", "query": "列表数据太多滚动很卡", "gold_competencies": ["列表渲染", "渲染性能"]}
+{"kind": "colloquial", "domain": "frontend", "query": "改了数据页面没变化", "gold_competencies": ["响应式原理"]}
+{"kind": "colloquial", "domain": "agent", "query": "模型老是编造不存在的内容", "gold_competencies": ["幻觉"]}
+{"kind": "colloquial", "domain": "agent", "query": "检索出来的资料跟问题不相关", "gold_competencies": ["混合检索", "向量召回"]}
+{"kind": "noise", "domain": "backend", "query": "kubernetes helm chart", "gold_competencies": []}
+{"kind": "noise", "domain": "backend", "query": "如何做红烧肉", "gold_competencies": []}
+{"kind": "noise", "domain": "backend", "query": "区块链共识算法", "gold_competencies": []}
+{"kind": "noise", "domain": "frontend", "query": "swiftui 动画", "gold_competencies": []}
+{"kind": "noise", "domain": "agent", "query": "rust 所有权", "gold_competencies": []}

@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-12-01T20:17:28+08:00",
+  "data": "eval\\data\\judge_labels.csv",
+  "labeled": 30,
+  "skipped": 0,
+  "has_judge_columns": true,
+  "accuracy": 1.0,
+  "accuracy_ci95": [
+    0.859,
+    0.998
+  ],
+  "kappa": 1.0,
+  "kappa_ci95": [
+    1.0,
+    1.0
+  ],
+  "majority_baseline": 0.633,
+  "reversed_good_bad": 0,
+  "per_label": {
+    "good": {
+      "n": 19,
+      "recall": 1.0
+    },
+    "partial": {
+      "n": 8,
+      "recall": 1.0
+    },
+    "bad": {
+      "n": 3,
+      "recall": 1.0
+    }
+  },
+  "distribution": {
+    "score_min": 12.0,
+    "score_max": 95.0,
+    "score_median": 88.0,
+    "hard_n": 16,
+    "hard_ratio": 0.533,
+    "bands": {
+      "good(>=80)": 19,
+      "partial(60-79)": 8,
+      "bad(<60)": 3
+    }
+  },
+  "confusion": {
+    "bad->bad": 3,
+    "good->good": 19,
+    "partial->partial": 8
+  }
+}

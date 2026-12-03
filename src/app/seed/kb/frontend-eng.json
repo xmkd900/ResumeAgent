@@ -1,0 +1,42 @@
+{
+  "title": "前端工程化与安全",
+  "source": "MDN · Web Security / Vite 官方文档 / webpack 官方文档",
+  "source_url": "https://developer.mozilla.org/zh-CN/docs/Web/Security",
+  "chunks": [
+    {
+      "question": "Tree Shaking 生效需要哪些条件？为什么 CommonJS 很难摇？",
+      "answer": "机制：三个条件——使用 ES Module（静态结构，编译期可分析）；模块被标记为无副作用（package.json 的 sideEffects 或 /*#__PURE__*/ 注解）；打包器支持（webpack 4+、Rollup、esbuild 都支持）。CommonJS 的 require 是运行时求值，可以出现在条件语句里、可以拼接路径，打包器无法静态判断「这个导出到底用没用」，只能整块保留。边界：即使满足条件，带副作用的代码（修改全局、注册 polyfill、引入 CSS）仍会保留；CSS 也需要单独配置 sideEffects 才能按需加载。误区：以为「引入了 ESM 库就会自动摇树」——如果库自己声明了 sideEffects: true 或没有声明，打包器会保守地全量保留。",
+      "tags": ["工程化", "TreeShaking", "ESM", "sideEffects"]
+    },
+    {
+      "question": "Vite 为什么开发启动快？生产构建为什么还用 Rollup？",
+      "answer": "机制：开发阶段 Vite 不打包，直接利用浏览器原生 ESM 按需加载，启动时只编译当前页面用到的模块；依赖用 esbuild 预构建（把 CommonJS 转 ESM、把大量小文件合并），所以冷启动在秒级。Webpack 需要先把整个依赖图 bundle 出来，项目越大越慢。生产构建 Vite 用 Rollup，因为它的 tree-shaking、chunk 拆分、产物压缩能力比 esbuild 成熟（esbuild 的代码分割还在完善）。边界：Vite 开发时首屏请求数会变多（模块级请求），HTTP/1.1 下不明显快；依赖预构建在依赖变化时才重新执行。误区：以为「Vite 用 esbuild 所以生产也快」——生产构建时间取决于 Rollup，大项目并不比 webpack 快很多，优势主要在开发体验。",
+      "tags": ["工程化", "Vite", "Webpack", "esbuild"]
+    },
+    {
+      "question": "XSS 有哪几种类型？前端能做哪些防护？",
+      "answer": "机制：存储型（恶意脚本存进数据库，所有访问者中招，危害最大）、反射型（脚本在 URL 参数里，诱导点击触发）、DOM 型（前端把不可信数据直接写入 innerHTML）。防护：输出转义（框架默认会转义，但 v-html/dangerouslySetInnerHTML 会绕过，必须用 DOMPurify 白名单清洗）、URL 协议校验（禁止 javascript:）、CSP 限制脚本来源与内联脚本、Cookie 设 HttpOnly 防止被脚本读取。边界：CSP 是纵深防御，不能替代输入校验；服务端也必须做校验与编码，不能只靠前端。误区：以为「用了 Vue/React 就不会 XSS」——框架只保护模板插值，任何手动操作 innerHTML 的地方都是缺口。",
+      "tags": ["安全", "XSS", "DOMPurify", "CSP"]
+    },
+    {
+      "question": "CSRF 的原理是什么？SameSite Cookie 能完全防住吗？",
+      "answer": "机制：攻击者诱导已登录用户访问恶意页面，该页面自动向目标站点发请求，浏览器会自动带上目标站点的 Cookie，服务端无法区分这是用户本意还是伪造。防护：CSRF Token（服务端下发随机 token，请求必须带上且与 session 绑定）、校验 Origin/Referer、SameSite Cookie（Lax 阻止跨站 POST 携带 Cookie）。SameSite=Lax 能挡住大部分场景，但不完全：同站子域（a.example.com 攻击 b.example.com）仍会带 Cookie，GET 型敏感操作（如果服务端用 GET 做写操作）也可能被利用。边界：Token 要存好（放在内存或 HttpOnly Cookie 的 double-submit 模式），不要放在可被 JS 读取的地方。误区：以为「用了 JWT 就不需要 CSRF 防护」——如果 JWT 存在 Cookie 里自动发送，同样有 CSRF 风险；存在 localStorage 里则变成 XSS 风险。",
+      "tags": ["安全", "CSRF", "SameSite", "Token"]
+    },
+    {
+      "question": "CORS 预检请求什么时候触发？带 Cookie 的跨域要注意什么？",
+      "answer": "机制：非简单请求会先发 OPTIONS 预检——方法不是 GET/HEAD/POST，或 Content-Type 不是 application/x-www-form-urlencoded、multipart/form-data、text/plain，或带了自定义请求头（如 Authorization）。服务端要返回 Access-Control-Allow-Origin/Methods/Headers，并用 Access-Control-Max-Age 缓存预检结果。带 Cookie 时：前端要设 credentials: 'include'（或 withCredentials），服务端 Access-Control-Allow-Origin 不能是 *（必须是具体源），且要返回 Access-Control-Allow-Credentials: true。边界：预检失败会直接报 CORS 错误，控制台看起来像「请求没发出去」，实际是 OPTIONS 被拒。误区：以为「后端加了 allow-origin 就万事大吉」——带 Cookie 时通配符无效，这是最常见的跨域配置错误。",
+      "tags": ["安全", "CORS", "预检", "Cookie"]
+    },
+    {
+      "question": "Cookie、localStorage、sessionStorage、IndexedDB 分别适合存什么？",
+      "answer": "机制：Cookie 容量约 4KB，每次同源请求自动携带（影响性能），适合会话标识；localStorage 约 5-10MB，同源共享、持久保存、同步 API（大读写会阻塞主线程），适合非敏感配置与草稿；sessionStorage 生命周期限于当前标签页，适合单次流程的临时状态；IndexedDB 容量大（受配额限制）、支持索引与事务、异步 API，适合离线数据与大量结构化缓存。边界：token 不要放 localStorage（XSS 可直接读取），更安全的是 HttpOnly Cookie + CSRF 防护；IndexedDB 需要处理版本升级与配额超限。误区：把 localStorage 当数据库用——它没有索引和查询能力，数据量大时序列化开销明显。",
+      "tags": ["浏览器", "存储", "localStorage", "IndexedDB"]
+    },
+    {
+      "question": "前端监控要采集哪些数据？上报量太大怎么降噪？",
+      "answer": "机制：四类数据——JS 错误（window.onerror、unhandledrejection）、资源加载失败（error 事件捕获阶段）、接口成功率与耗时（拦截 fetch/XHR）、性能指标（LCP/CLS/INP）与用户行为。降噪手段：按错误指纹聚合（message + 归一化 stack）去重、采样上报（关键错误全量、普通错误按比例）、过滤第三方脚本与浏览器插件噪音、设置阈值只在异常突增时告警。边界：sourcemap 要上传到监控平台并在服务端还原，不能暴露到公网；采样会导致「出问题时看不到样本」，需要支持动态调采样率。误区：只采集不聚合——原始错误量可能每天几十万条，没有聚类就没法定位主要问题。",
+      "tags": ["监控", "错误上报", "降噪", "sourcemap"]
+    }
+  ]
+}

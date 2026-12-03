@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { ArrowRight, Check, Clock, EditPen } from '@element-plus/icons-vue'
+import { ArrowRight, Calendar, Check, Clock, EditPen } from '@element-plus/icons-vue'
 
 import PageHeader from '@/components/PageHeader.vue'
 import SectionCard from '@/components/SectionCard.vue'
@@ -12,9 +12,10 @@ import { SEVERITY_META, VERDICT_META, WEAK_STATUS_META } from '@/constants'
 const router = useRouter()
 
 const queue = ref({
-  stats: { open: 0, due: 0, resolved: 0 },
+  stats: { open: 0, due: 0, resolved: 0, scheduled: 0 },
   fix: [],
   review: [],
+  scheduled: [],
   next_review_at: null,
 })
 const loading = ref(true)
@@ -37,8 +38,39 @@ const exercises = ref([])
 const exercisesLoading = ref(false)
 const activeQuestion = ref(null)
 const resultEl = ref(null)
+// 候选题默认收起：先让用户看到自己在答什么，再决定要不要换
+const pickerOpen = ref(false)
 
 const queueItems = computed(() => [...queue.value.fix, ...queue.value.review])
+// 已排期（已修复未到期）单独一组：不算今日待办，但必须能主动再练，
+// 否则复查通过后这条会从所有列表消失，用户会以为入口没了
+const scheduledOpen = ref(false)
+
+/** 掌握进度：直接用队列里的分组计数，不额外请求接口。
+ *  四个阶段是一条单向的路：待修复 → 已排期 → 已掌握。
+ *  注意 due（今日复查）也要计入分母，它虽然叫"复查"，但本质是还没掌握完的。 */
+const progress = computed(() => {
+  const open = queue.value.stats.open || 0
+  const due = queue.value.stats.due || 0
+  const scheduled = queue.value.stats.scheduled || 0
+  const resolved = queue.value.stats.resolved || 0
+  const total = open + due + scheduled + resolved
+  const pct = (value) => (total ? Math.round((value / total) * 100) : 0)
+  // "待办"= 待修复 + 今日到期，两者都是还没掌握的
+  const pending = open + due
+  return {
+    total,
+    open,
+    due,
+    scheduled,
+    resolved,
+    pending,
+    pendingPct: pct(pending),
+    scheduledPct: pct(scheduled),
+    resolvedPct: pct(resolved),
+    resolvedShare: total ? resolved / total : 0,
+  }
+})
 
 async function loadAll(showLoading = true) {
   if (showLoading) loading.value = true
@@ -54,10 +86,11 @@ async function loadAll(showLoading = true) {
     )
 
     // 保留当前选中：提交后这条可能已离开队列（修好→待复查），
-    // 若回退到第一条，抽屉里的题面会在用户眼前变成另一条缺口
-    const inQueue =
-      selected.value && queueItems.value.find((item) => item.id === selected.value.id)
-    const keep = selected.value ? inQueue || selected.value : queueItems.value[0] || null
+    // 若回退到第一条，抽屉里的题面会在用户眼前变成另一条缺口。
+    // 已排期的条目也要认，否则复查完再练时会跳回别的题。
+    const allItems = [...queueItems.value, ...(queue.value.scheduled || [])]
+    const inQueue = selected.value && allItems.find((item) => item.id === selected.value.id)
+    const keep = selected.value ? inQueue || selected.value : allItems[0] || null
     selected.value = keep || null
     if (keep) await loadCard(keep.id)
     else card.value = null
@@ -98,6 +131,8 @@ function selectQuestion(item) {
   activeQuestion.value = activeQuestion.value?.question_id === item.question_id ? null : item
   result.value = null
   answer.value = ''
+  // 选完就把候选收起来，把题目和输入框让出来
+  pickerOpen.value = false
 }
 
 function selectItem(item) {
@@ -113,6 +148,7 @@ async function openAction(item, kind) {
   result.value = null
   activeQuestion.value = null
   exercises.value = []
+  pickerOpen.value = false
   drawerOpen.value = true
   // 卡片必须是当前这条的：否则抽屉会显示上一条的题，提交却打到新条目
   if (!card.value || card.value.weak_point.id !== item.id) {
@@ -262,16 +298,27 @@ onMounted(() => loadAll())
       <div class="stat">
         <span class="stat__label">待修复</span>
         <span class="stat__value num">{{ queue.stats.open }}<small>条</small></span>
-        <span class="stat__hint">只补缺的那一句，30 秒</span>
+        <span class="stat__hint">
+          {{ queue.stats.open ? '只补缺的那一句，30 秒' : '没有待补的缺口' }}
+        </span>
       </div>
       <div class="stat">
         <span class="stat__label">今日复查</span>
         <span class="stat__value num">{{ queue.stats.due }}<small>条</small></span>
+        <!-- 这里只说「今天」的事，日期归到「已排期」那一栏，
+             否则用户看到日期却在今日队列里找不到入口 -->
+        <span class="stat__hint">
+          {{ queue.stats.due ? '到期了，用变体题确认没忘' : '今天没有到期的' }}
+        </span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">已排期</span>
+        <span class="stat__value num">{{ queue.stats.scheduled || 0 }}<small>条</small></span>
         <span class="stat__hint">
           {{
-            queue.stats.due
-              ? '到期了，用变体题确认没忘'
-              : `下次复查 ${formatDate(queue.next_review_at)}`
+            queue.stats.scheduled
+              ? `下次 ${formatDate(queue.next_review_at)}，可随时再练`
+              : '修好一条后会排到这里'
           }}
         </span>
       </div>
@@ -282,12 +329,133 @@ onMounted(() => loadAll())
       </div>
     </div>
 
+    <!-- 掌握进度：一条单向的路。只在有数据时出现，避免空库时占地方 -->
+    <div v-if="progress.total" class="progress">
+      <div class="progress__head">
+        <p class="progress__title">掌握进度</p>
+        <p class="progress__meta">
+          共 {{ progress.total }} 条 · 已掌握
+          <strong>{{ progress.resolvedPct }}%</strong>
+        </p>
+      </div>
+      <div class="progress__bar" role="img" :aria-label="`掌握进度 ${progress.resolvedPct}%`">
+        <span
+          v-if="progress.pending"
+          class="progress__seg progress__seg--open"
+          :style="{ width: `${progress.pendingPct}%` }"
+          :title="`未掌握 ${progress.pending} 条（待修复 ${progress.open} + 今日复查 ${progress.due}）`"
+        />
+        <span
+          v-if="progress.scheduled"
+          class="progress__seg progress__seg--scheduled"
+          :style="{ width: `${progress.scheduledPct}%` }"
+          :title="`已排期 ${progress.scheduled} 条`"
+        />
+        <span
+          v-if="progress.resolved"
+          class="progress__seg progress__seg--resolved"
+          :style="{ width: `${progress.resolvedPct}%` }"
+          :title="`已掌握 ${progress.resolved} 条`"
+        />
+      </div>
+      <div class="progress__legend">
+        <span><i class="dot dot--warn" />未掌握 {{ progress.pending }}</span>
+        <span><i class="dot dot--accent" />已排期 {{ progress.scheduled }}</span>
+        <span><i class="dot dot--ok" />已掌握 {{ progress.resolved }}</span>
+      </div>
+    </div>
+
     <div class="grid">
-      <SectionCard class="span-7" title="今日队列" subtitle="先修复，再复查；没有到期项就不打扰你">
+      <!-- 主栏：缺口卡。用户真正要做的事是"看懂这条缺什么、怎么补"，
+           队列只是选择器，所以放在右侧窄栏 -->
+      <SectionCard
+        class="span-7"
+        title="缺口卡"
+        :subtitle="
+          selected ? '原题、你当时的原话，以及缺的那一条' : '从右侧队列里选一条开始'
+        "
+      >
+        <p v-if="!selected" class="state">右侧还没有待办；面试后会自动生成缺口卡。</p>
+        <p v-else-if="cardLoading" class="state">正在回放原题…</p>
+        <p v-else-if="!card" class="state state--error">缺口卡加载失败</p>
+
+        <div v-else class="gapcard">
+          <div class="gapcard__top">
+            <h3>{{ card.weak_point.topic }}</h3>
+            <span class="pill" :class="`pill--status-${statusMeta(card.weak_point).tone}`">
+              {{ statusMeta(card.weak_point).label }}
+            </span>
+          </div>
+
+          <div class="block">
+            <p class="block__label">原题</p>
+            <p class="block__text">{{ card.source.question || '（这条缺口没有关联原题）' }}</p>
+          </div>
+
+          <div v-if="card.source.quote || card.source.answer" class="block block--quote">
+            <p class="block__label">你当时的原话</p>
+            <p class="block__text">
+              {{ shortText(card.source.quote || card.source.answer, 160) }}
+            </p>
+          </div>
+
+          <div class="block block--gap">
+            <p class="block__label">缺的那一条</p>
+            <p class="block__text">{{ card.weak_point.gap_point || '未记录具体缺口' }}</p>
+          </div>
+
+          <div class="block">
+            <p class="block__label">怎么补</p>
+            <p class="block__text">{{ card.suggestion }}</p>
+          </div>
+
+          <div v-if="card.review_question" class="block">
+            <p class="block__label">复查会换一道题</p>
+            <p class="block__text">{{ card.review_question.title }}</p>
+            <p class="block__meta">
+              {{ card.review_question.type }} · {{ card.review_question.difficulty }}
+            </p>
+          </div>
+
+          <div class="gapcard__foot">
+            <span class="gapcard__hint">
+              <el-icon><Clock /></el-icon>
+              {{
+                card.weak_point.next_review_at
+                  ? `下次复查 ${formatDate(card.weak_point.next_review_at)}`
+                  : statusMeta(card.weak_point).hint
+              }}
+            </span>
+            <el-button
+              v-if="card.weak_point.status === 'open'"
+              type="primary"
+              :icon="EditPen"
+              @click="openAction(card.weak_point, 'fix')"
+            >
+              补这一句
+            </el-button>
+            <el-button
+              v-else-if="card.weak_point.status === 'fixed'"
+              type="primary"
+              plain
+              @click="openAction(card.weak_point, 'review')"
+            >
+              去复查
+            </el-button>
+            <span v-else class="pill pill--accent">已掌握</span>
+          </div>
+        </div>
+      </SectionCard>
+
+      <!-- 队列：选择器，放右栏窄一点 -->
+      <SectionCard
+        class="span-5"
+        title="队列"
+        subtitle="先修复，再复查；没到期的不会催你"
+      >
         <p v-if="loading" class="state">正在整理今天的队列…</p>
         <p v-else-if="loadError" class="state state--error">{{ loadError }}</p>
-
-        <div v-else-if="!queueItems.length" class="empty">
+        <div v-else-if="!queueItems.length && !(queue.scheduled?.length)" class="empty">
           <p class="empty__title">今天没有待办</p>
           <p class="empty__desc">
             完成一场模拟面试后，得分低于 60 的题目会变成「缺口卡」出现在这里；复查到期时也会回到队列。
@@ -376,6 +544,45 @@ onMounted(() => loadAll())
           </section>
         </template>
 
+        <!-- 已排期：已修复、还没到复查日。不算今日待办，但可以主动再练一遍 -->
+        <div v-if="queue.scheduled?.length" class="scheduled">
+          <button
+            type="button"
+            class="resolved__toggle"
+            @click="scheduledOpen = !scheduledOpen"
+          >
+            <el-icon><Calendar /></el-icon>
+            已排期 {{ queue.scheduled.length }} 条
+            <span>{{ scheduledOpen ? '收起' : '展开' }}</span>
+          </button>
+          <ul v-if="scheduledOpen" class="rows rows--scheduled">
+            <li
+              v-for="item in queue.scheduled"
+              :key="item.id"
+              class="row"
+              :class="{ 'is-active': selected?.id === item.id }"
+              @click="selectItem(item)"
+            >
+              <div class="row__body">
+                <div class="row__top">
+                  <p class="row__topic">{{ item.topic }}</p>
+                  <span class="pill">已修复</span>
+                </div>
+                <p class="row__gap">
+                  复查重点：{{ shortText(item.gap_point || item.last_evidence) }}
+                </p>
+                <p class="row__meta">
+                  {{ item.next_review_at ? `下次复查 ${formatDate(item.next_review_at)}` : '未排期' }}
+                  · 第 {{ item.review_stage }} 阶段 · 已复查 {{ item.review_count }} 次
+                </p>
+              </div>
+              <el-button size="small" plain @click.stop="openAction(item, 'review')">
+                再练一次
+              </el-button>
+            </li>
+          </ul>
+        </div>
+
         <div v-if="resolvedItems.length" class="resolved">
           <button type="button" class="resolved__toggle" @click="resolvedOpen = !resolvedOpen">
             <el-icon><Check /></el-icon>
@@ -390,83 +597,6 @@ onMounted(() => loadAll())
               </span>
             </li>
           </ul>
-        </div>
-      </SectionCard>
-
-      <SectionCard
-        class="span-5"
-        title="缺口卡"
-        :subtitle="selected ? '原题、原话与缺的那一条' : '选择左侧一项查看'"
-      >
-        <p v-if="!selected" class="state">左侧还没有待办；面试后会自动生成缺口卡。</p>
-        <p v-else-if="cardLoading" class="state">正在回放原题…</p>
-        <p v-else-if="!card" class="state state--error">缺口卡加载失败</p>
-
-        <div v-else class="gapcard">
-          <div class="gapcard__top">
-            <h3>{{ card.weak_point.topic }}</h3>
-            <span class="pill" :class="`pill--status-${statusMeta(card.weak_point).tone}`">
-              {{ statusMeta(card.weak_point).label }}
-            </span>
-          </div>
-
-          <div class="block">
-            <p class="block__label">原题</p>
-            <p class="block__text">{{ card.source.question || '（这条缺口没有关联原题）' }}</p>
-          </div>
-
-          <div v-if="card.source.quote || card.source.answer" class="block block--quote">
-            <p class="block__label">你当时的原话</p>
-            <p class="block__text">
-              {{ shortText(card.source.quote || card.source.answer, 160) }}
-            </p>
-          </div>
-
-          <div class="block block--gap">
-            <p class="block__label">缺的那一条</p>
-            <p class="block__text">{{ card.weak_point.gap_point || '未记录具体缺口' }}</p>
-          </div>
-
-          <div class="block">
-            <p class="block__label">怎么补</p>
-            <p class="block__text">{{ card.suggestion }}</p>
-          </div>
-
-          <div v-if="card.review_question" class="block">
-            <p class="block__label">复查会换一道题</p>
-            <p class="block__text">{{ card.review_question.title }}</p>
-            <p class="block__meta">
-              {{ card.review_question.type }} · {{ card.review_question.difficulty }}
-            </p>
-          </div>
-
-          <div class="gapcard__foot">
-            <span class="gapcard__hint">
-              <el-icon><Clock /></el-icon>
-              {{
-                card.weak_point.next_review_at
-                  ? `下次复查 ${formatDate(card.weak_point.next_review_at)}`
-                  : statusMeta(card.weak_point).hint
-              }}
-            </span>
-            <el-button
-              v-if="card.weak_point.status === 'open'"
-              type="primary"
-              :icon="EditPen"
-              @click="openAction(card.weak_point, 'fix')"
-            >
-              补这一句
-            </el-button>
-            <el-button
-              v-else-if="card.weak_point.status === 'fixed'"
-              type="primary"
-              plain
-              @click="openAction(card.weak_point, 'review')"
-            >
-              去复查
-            </el-button>
-            <span v-else class="pill pill--accent">已掌握</span>
-          </div>
         </div>
       </SectionCard>
     </div>
@@ -505,45 +635,37 @@ onMounted(() => loadAll())
         <div class="practice__body">
           <p v-if="cardLoading" class="practice__loading">正在取题…</p>
 
-          <div v-if="exercises.length" class="picker">
-            <div class="picker__head">
-              <p class="block__label">这个考点的候选题</p>
-              <span class="picker__count">{{ exercises.length }} 道 · 点一道开始答</span>
-            </div>
-            <div class="picker__list">
-              <button
-                v-for="ex in exercises"
-                :key="ex.question_id || ex.title"
-                type="button"
-                class="picker__item"
-                :class="{ 'picker__item--active': activeQuestion?.question_id === ex.question_id }"
-                @click="selectQuestion(ex)"
-              >
-                <span class="picker__title">{{ ex.title }}</span>
-                <span class="picker__meta">{{ ex.type }} · {{ ex.difficulty }}</span>
-              </button>
-            </div>
-          </div>
+          <!-- 先说要答什么，再说可以换哪道题。
+               之前候选题选择器排在最上面，用户要滑过一屏才看到自己在答什么。 -->
 
-          <div v-if="activeQuestion" class="block">
+          <!-- 自由练习：用户已从候选题里挑了一道 -->
+          <div v-if="activeQuestion" class="block block--target">
             <p class="block__label">当前作答</p>
             <p class="block__text">{{ activeQuestion.title }}</p>
+            <button type="button" class="block__reset" @click="selectQuestion(activeQuestion)">
+              改回默认题
+            </button>
           </div>
 
-          <div v-else-if="mode === 'fix'" class="block block--gap">
+          <!-- 补一句：只判这一条缺口 -->
+          <div v-else-if="mode === 'fix'" class="block block--gap block--target">
             <p class="block__label">要补的那一点（判卷只看这段）</p>
             <p class="block__text">
               {{ card?.fix_prompt || selected.gap_point || '未记录具体缺口' }}
             </p>
           </div>
 
-          <div v-else class="block">
+          <!-- 变体复查 -->
+          <div v-else class="block block--target">
             <p class="block__label">
               复查题
               <span v-if="card?.review_question?.origin === 'rewritten'" class="tag">改写题</span>
             </p>
             <p class="block__text">
               {{ card?.review_question?.title || '题面加载中…' }}
+            </p>
+            <p v-if="card?.review_question?.reason" class="block__meta">
+              {{ card.review_question.reason }}
             </p>
           </div>
 
@@ -626,6 +748,33 @@ onMounted(() => loadAll())
               换一道题继续练
             </el-button>
           </div>
+
+          <!-- 候选题：放到输入框之后。默认收起，想换题时才展开，
+               避免一开始就用一屏候选把"要答什么"挤到视口外 -->
+          <div v-if="!result && exercises.length" class="picker">
+            <button
+              type="button"
+              class="picker__toggle"
+              @click="pickerOpen = !pickerOpen"
+            >
+              <el-icon><ArrowRight /></el-icon>
+              想换一道？这里有 {{ exercises.length }} 道同考点的题
+              <span>{{ pickerOpen ? '收起' : '展开' }}</span>
+            </button>
+            <div v-if="pickerOpen" class="picker__list">
+              <button
+                v-for="ex in exercises"
+                :key="ex.question_id || ex.title"
+                type="button"
+                class="picker__item"
+                :class="{ 'picker__item--active': activeQuestion?.question_id === ex.question_id }"
+                @click="selectQuestion(ex)"
+              >
+                <span class="picker__title">{{ ex.title }}</span>
+                <span class="picker__meta">{{ ex.type }} · {{ ex.difficulty }}</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <footer class="practice__foot">
@@ -668,8 +817,15 @@ onMounted(() => loadAll())
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* 四个指标：待修复 / 今日复查 / 已掌握 / 已排期 */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .stat {
@@ -805,6 +961,102 @@ onMounted(() => loadAll())
   background: var(--accent);
 }
 
+.dot--ok {
+  background: #2f9e6e;
+}
+
+/* 掌握进度：一条横向堆叠条，四段颜色对应三个阶段 */
+.progress {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.progress__title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.progress__meta {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.progress__meta strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress__bar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.progress__seg {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.progress__seg--open {
+  background: #d8a12c;
+}
+
+.progress__seg--scheduled {
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.progress__seg--resolved {
+  background: #2f9e6e;
+}
+
+.progress__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.progress__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 抽屉里"要答什么"的高亮块：放在最上面，视觉上比周边更重 */
+.block--target {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+}
+
+.block__reset {
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 11px;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 .rows {
   display: flex;
   flex-direction: column;
@@ -893,11 +1145,25 @@ onMounted(() => loadAll())
   color: #0b7269;
 }
 
-.resolved {
+/* 已排期：已修复未到期。视觉上比今日队列弱一档，避免和待办抢注意力 */
+.scheduled {
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px dashed var(--line);
 }
+
+.rows--scheduled {
+  margin-top: 10px;
+}
+
+.scheduled .row {
+  opacity: 0.88;
+}
+
+.resolved {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);}
 
 .resolved__toggle {
   display: flex;
@@ -994,6 +1260,33 @@ onMounted(() => loadAll())
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+/* 折叠入口：不像主操作，但要让人一眼看到"能换题" */
+.picker__toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  text-align: left;
+  cursor: pointer;
+}
+
+.picker__toggle:hover {
+  color: var(--accent);
+}
+
+.picker__toggle span {
+  margin-left: auto;
+  color: var(--accent);
 }
 
 .picker__head {
