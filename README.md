@@ -58,7 +58,7 @@ finish → END
 
 ### 4. 题库是工具，不是脚本
 
-题库（522 道，含 rubric 与追问链）是主数据，Qdrant 只是可丢弃的派生索引。
+题库（577 道，含 rubric 与追问链）是主数据，Qdrant 只是可丢弃的派生索引。
 面试官可以完全不查题库（按简历现场提问），也可以主动检索。检索只在模型决定调用时发生，
 所以不会出现"按题库顺序念题"。
 
@@ -126,7 +126,7 @@ docker compose up -d mysql redis qdrant
 # 2) 后端
 uv sync
 uv run alembic upgrade head
-uv run python scripts/seed_interview_questions.py   # 导入 522 道题（幂等）
+uv run python scripts/seed_interview_questions.py   # 导入 577 道题（幂等）
 uv run python scripts/index_questions.py --rebuild  # 建向量索引（可选）
 uv run uvicorn app.main:app --app-dir src --host 127.0.0.1 --port 8000
 
@@ -181,7 +181,7 @@ uv run python -m eval.run_length_bias        # 长度受控对照
 
 | 项目 | 数字 |
 |---|---|
-| 检索（522 题 / 93 条金标） | BM25F Recall@5 **0.683**；纯向量 0.561（配对检验 **p=0.001**）；等权 RRF 0.652，与 BM25F **分不出高下**（p=0.256，31 条打平）→ 保留更简单的纯 BM25F |
+| 检索（577 题 / 93 条金标） | BM25F Recall@5 **0.676**；纯向量 0.572（配对检验 **p=0.005**）；等权 RRF 0.646，与 BM25F **分不出高下**（p=0.304，34 条打平）→ 保留更简单的纯 BM25F |
 | 判卷一致性 | 合并 58 条标注：**相邻档 100%、判反 0 条**；严格三分类 69.0%（§2.7 上限分析：口径矛盾所致，不再调参） |
 | 判卷稳定性 | 同题重复判 3 次组内标准差 **1.71** 分；温度 0 重判自一致 93.3% |
 | 诊断消融 | 24 份注入简历：类型检出率 **95.8%**；注入 40.5 分 vs 对照 85.8 分，**区间完全不重叠**（9–62 vs 83–88） |

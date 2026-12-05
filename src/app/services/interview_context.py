@@ -431,7 +431,7 @@ def _filter_relevance(
 def _vector_fallback(
     pool: list[InterviewQuestion], query: str, *, domain: str, limit: int
 ) -> list[InterviewQuestion]:
-    """BM25 完全无结果时的语义兜底。
+    """语义兜底：返回向量检索命中的候选（可能为空）。
 
     只在 `ENABLE_VECTOR_SEARCH=true` 且索引可用时生效；任何异常都返回空，
     不让向量层的问题影响主链路。
@@ -452,6 +452,49 @@ def _vector_fallback(
         return []
     by_id = {question.id: question for question in pool}
     return [by_id[qid] for qid, _ in hits if qid in by_id]
+
+
+def _supplement_tail(
+    kept: list[InterviewQuestion],
+    pool: list[InterviewQuestion],
+    query: str,
+    *,
+    domain: str,
+    limit: int,
+) -> list[InterviewQuestion]:
+    """用向量补足候选名单的末位，**绝不替换或重排已有的 BM25 结果**。
+
+    为什么需要它（2026-12-05，基于 93 条金标 + 84 条查询的实测）：
+
+    原先只在 BM25 **完全无结果**时才走向量。但真实情况是 BM25 经常返回
+    "不相关但非空"的结果，于是向量一次都没机会介入——84 条查询里只触发 5 次。
+
+    为什么是"补末位"而不是"替换/融合"（这是关键取舍）：
+
+    - **替换**（触发时整批换成向量结果）：金标 Recall 0.683 → 0.629，**倒退**；
+      口语 0.156 → 0.309。牺牲技术题换口语题，不是纯赚。
+    - **oracle 逐条取优**：金标 0.734、口语 0.334——但生产环境无法知道哪条更好，
+      这个上界不可实现，不能拿来当目标。
+    - **补末位**：BM25 的既有排序完全保留，只把向量命中的**新**题目追加到后面。
+      已有的正确结果不会被挤掉，所以金标不会倒退；候选池变大后口语查询能多召回。
+
+    只在 BM25 结果不足 `limit` 条时才补，且只补到 `limit` 为止。
+    """
+    if len(kept) >= limit:
+        return kept
+    extras = _vector_fallback(pool, query, domain=domain, limit=limit)
+    if not extras:
+        return kept
+    seen = {question.id for question in kept}
+    merged = list(kept)
+    for question in extras:
+        if len(merged) >= limit:
+            break
+        if question.id in seen:
+            continue
+        merged.append(question)
+        seen.add(question.id)
+    return merged
 
 
 def search_bank_outcome(
@@ -542,7 +585,7 @@ def search_bank_outcome(
         vector_fallback = _vector_fallback(pool, query, domain=domain, limit=limit)
         if vector_fallback:
             return SearchOutcome(
-                vector_fallback,
+                vector_fallback[:limit],
                 degraded=True,
                 competency_missed=competency_missed,
                 difficulty_missed=difficulty_missed,
@@ -572,14 +615,24 @@ def search_bank_outcome(
             top_score=top_score,
             filtered_out=len(pool),
         )
+
+    # BM25 有结果但不足 limit 条：用向量补齐末位（不重排、不替换）
+    before = len(kept)
+    merged = _supplement_tail(kept, pool, query, domain=domain, limit=limit)
+    used_supplement = len(merged) > before
+    if used_supplement:
+        reasons = reasons + [
+            f"BM25 仅命中 {before} 道，已用向量补足至 {len(merged)} 道"
+        ]
     return SearchOutcome(
-        kept[:limit],
+        merged[:limit],
         degraded=degraded,
         competency_missed=competency_missed,
         difficulty_missed=difficulty_missed,
         reasons=reasons,
         top_score=top_score,
         filtered_out=dropped,
+        vector_used=used_supplement,
     )
 
 

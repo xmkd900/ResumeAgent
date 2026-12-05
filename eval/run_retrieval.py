@@ -10,8 +10,11 @@
 
 from __future__ import annotations
 
+import json
+import os
 import statistics
 import sys
+import time
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
@@ -81,6 +84,8 @@ _STATS: dict[str, int] = {
     "embed_calls": 0,
     "embed_ok": 0,
     "embed_failures": 0,
+    "embed_cache_hits": 0,
+    "embed_disk_hits": 0,
     "vector_searches": 0,
     "vector_hits": 0,
 }
@@ -103,22 +108,81 @@ def _snapshot_stats() -> dict[str, Any]:
 
 
 def _install_probes() -> None:
-    """给向量链路装计数器（不改业务逻辑，只统计调用与失败）。"""
+    """给向量链路装计数器（不改业务逻辑，只统计调用与失败）。
 
-    def embed_query(text: str) -> list[float]:
-        _STATS["embed_calls"] += 1
+    三个保护（2026-12-05 加，都是踩过坑才加的）：
+
+    1. **同查询缓存**：`vector` / `rrf` / `prod_vector` 三个配置会对同一批
+       93 条查询各 embed 一次，共 279 次。进程内缓存后降到 93 次。
+    2. **磁盘持久化**：云端 embedding 按 RPM 计费，实测 0.12s 与 0.6s 间隔
+       都会触发 429（配额与其它使用者共享）。缓存到 `eval/results/embedding_cache.json`
+       后，每个查询只真正 embed 一次，重跑时直接读本地。
+       该文件是可再生的派生数据，已加入 `.gitignore`。
+    3. **节流**：即使有缓存，首次填充仍要限速；内置重试只有 3 次，
+       打满配额会让整轮评估中断。
+    """
+    cache: dict[tuple[str, str], list[float]] = {}
+    # 云端 embedding 按 RPM 计费配额，且内置重试只有 3 次。
+    # 实测 0.12s（≈500 RPM）与 0.6s（≈100 RPM）都会触发 429，
+    # 说明配额比预期紧、且与其它使用者共享。因此改为**磁盘持久化缓存**：
+    # 每个查询只真正 embed 一次，之后无论重跑多少次都直接读本地。
+    # 这既解决了限流，也让评估可复现（同一条查询的向量永远一致）。
+    min_interval = float(os.getenv("EVAL_EMBED_MIN_INTERVAL", "0.6"))
+    last_call = [0.0]
+    disk_cache_path = RESULTS_DIR / "embedding_cache.json"
+    disk: dict[str, list[float]] = {}
+    if disk_cache_path.exists():
         try:
-            vector = _ORIG_EMBED_QUERY(text)
+            disk = json.loads(disk_cache_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            disk = {}
+    dirty = [False]
+
+    def _flush() -> None:
+        if dirty[0]:
+            disk_cache_path.write_text(
+                json.dumps(disk, ensure_ascii=False), encoding="utf-8"
+            )
+            dirty[0] = False
+
+    def embed_query(text: str, **kwargs: Any) -> list[float]:
+        key = (text, str(kwargs.get("model") or ""))
+        if key in cache:
+            _STATS["embed_cache_hits"] += 1
+            return cache[key]
+        if text in disk:
+            _STATS["embed_disk_hits"] += 1
+            cache[key] = disk[text]
+            return disk[text]
+
+        _STATS["embed_calls"] += 1
+        wait = min_interval - (time.monotonic() - last_call[0])
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            vector = _ORIG_EMBED_QUERY(text, **kwargs)
         except Exception as exc:
             _STATS["embed_failures"] += 1
             _EMBED_ERRORS.append(f"{type(exc).__name__}: {exc}")
+            _flush()
             raise
+        finally:
+            last_call[0] = time.monotonic()
         _STATS["embed_ok"] += 1
+        cache[key] = vector
+        disk[text] = vector
+        dirty[0] = True
+        # 每 10 条落一次盘，中途失败也不用从头再来
+        if _STATS["embed_ok"] % 10 == 0:
+            _flush()
         return vector
 
     def search_question_ids(query: str, **kwargs: Any) -> list[tuple[int, float]]:
         _STATS["vector_searches"] += 1
-        hits = _ORIG_SEARCH_IDS(query, **kwargs)
+        try:
+            hits = _ORIG_SEARCH_IDS(query, **kwargs)
+        finally:
+            _flush()
         _STATS["vector_hits"] += len(hits)
         return hits
 

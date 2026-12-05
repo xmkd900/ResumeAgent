@@ -28,6 +28,9 @@ pytest-cache-files-*/
 .ruff_cache/
 .pytest-tmp-run/
 
+# 评估用的 embedding 缓存：可再生的派生数据，体积 2MB+，不入库
+eval/results/embedding_cache.json
+
 # 教学/交接文档：属于本地开发笔记，不是项目产物，不进仓库。
 # 项目对外文档只有根目录的 README.md 与 EVAL.md。
 docs/

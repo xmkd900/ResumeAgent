@@ -34,11 +34,11 @@ BASELINE = {
         "rrf_recall": 0.776,
         "prod_vector_colloquial": 0.208,
     },
-    "retrieval_extended": {  # 93 条金标（69 gold）基线，2026-12-03 扩样后
-        "bm25_recall": 0.683,
-        "vector_recall": 0.561,
-        "rrf_recall": 0.652,
-        "prod_vector_colloquial": 0.206,
+    "retrieval_extended": {  # 93 条金标 + 577 题库基线（2026-12-05 补题后）
+        "bm25_recall": 0.676,
+        "vector_recall": 0.572,
+        "rrf_recall": 0.646,
+        "prod_vector_colloquial": 0.281,
     },
     "interview_metrics": {
         "sessions": 22,

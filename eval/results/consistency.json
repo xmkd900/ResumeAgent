@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-12-03T19:21:38+08:00",
+  "generated_at": "2026-12-05T22:07:43+08:00",
   "rows": [
     {
       "metric": "检索 BM25F Recall@5",
-      "baseline": 0.683,
-      "current": 0.6831,
+      "baseline": 0.676,
+      "current": 0.6765,
       "verdict": "一致",
       "note": ""
     },
     {
       "metric": "检索 纯向量 Recall@5",
-      "baseline": 0.561,
-      "current": 0.5645,
+      "baseline": 0.572,
+      "current": 0.5716,
       "verdict": "一致",
       "note": ""
     },
     {
       "metric": "检索 RRF Recall@5",
-      "baseline": 0.652,
-      "current": 0.652,
+      "baseline": 0.646,
+      "current": 0.6461,
       "verdict": "一致",
       "note": ""
     },
     {
       "metric": "生产路径 口语 Recall",
-      "baseline": 0.206,
-      "current": 0.2062,
+      "baseline": 0.281,
+      "current": 0.2812,
       "verdict": "一致",
       "note": ""
     },

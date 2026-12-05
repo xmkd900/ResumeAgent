@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:07:37+08:00",
+  "generated_at": "2026-12-05T22:03:51+08:00",
   "metrics": [
     {
       "name": "判卷一致率（真实回答重判）",
@@ -42,28 +42,28 @@
     {
       "comparison": "BM25F vs RRF",
       "n": 68,
-      "win": 21,
-      "lose": 16,
-      "tie": 31,
-      "p": 0.256,
+      "win": 19,
+      "lose": 15,
+      "tie": 34,
+      "p": 0.304,
       "significant": false,
-      "mde_wins": 24,
-      "mde_rate": 0.649,
-      "mde_gap": 3,
-      "delta": 0.031
+      "mde_wins": 23,
+      "mde_rate": 0.676,
+      "mde_gap": 4,
+      "delta": 0.03
     },
     {
       "comparison": "BM25F vs 纯向量",
       "n": 68,
       "win": 31,
-      "lose": 11,
-      "tie": 26,
-      "p": 0.001,
+      "lose": 13,
+      "tie": 24,
+      "p": 0.005,
       "significant": true,
-      "mde_wins": 27,
-      "mde_rate": 0.643,
+      "mde_wins": 28,
+      "mde_rate": 0.636,
       "mde_gap": 0,
-      "delta": 0.119
+      "delta": 0.105
     }
   ],
   "sample_targets": [
