@@ -1,27 +1,28 @@
 {
-  "generated_at": "2026-12-02T13:09:54+08:00",
+  "generated_at": "2026-12-05T21:10:41+08:00",
   "user": "eval_bot",
-  "session_id": 128,
+  "session_id": 129,
   "error": null,
-  "create_seconds": 3.9,
-  "turns": 4,
-  "asked_count": 4,
+  "create_seconds": 5.61,
+  "turns": 5,
+  "asked_count": 5,
   "status": "finished",
   "finished": true,
-  "overall_score": 28,
+  "overall_score": 36,
   "latency": {
-    "per_turn_p50_s": 17.04,
-    "per_turn_p95_s": 24.89,
-    "per_turn_max_s": 24.89,
-    "mean_s": 14.65
+    "per_turn_p50_s": 8.11,
+    "per_turn_p95_s": 11.12,
+    "per_turn_max_s": 11.12,
+    "mean_s": 7.65
   },
   "cost": {
-    "llm_calls": 12,
+    "llm_calls": 17,
     "cache_hits": 0,
     "errors": 0,
-    "tokens": 29443,
-    "cost_yuan": 0.027087,
+    "tokens": 37376,
+    "cost_yuan": 0.025439,
     "scenes": [
+      "bank_choose",
       "briefing",
       "director",
       "evaluate",
@@ -29,15 +30,17 @@
     ]
   },
   "behavior": {
-    "avg_score": 34.2,
+    "avg_score": 29.4,
     "duplicate_question_rate": 0.0,
-    "covered_competencies": [],
+    "covered_competencies": [
+      "慢查询优化"
+    ],
     "required_competencies": [
       "MySQL",
       "Redis",
       "消息队列",
-      "故障排查",
-      "RAG"
+      "RAG检索",
+      "故障排查"
     ],
     "matched_competencies": [],
     "coverage": 0.0,
@@ -46,40 +49,49 @@
   "turns_detail": [
     {
       "turn": 1,
-      "latency_s": 8.02,
-      "score": 54,
-      "verdict": "partial",
+      "latency_s": 3.93,
+      "score": 74,
+      "verdict": "good",
       "degraded": false,
-      "next_question": "你说把散在三个服务里的下单逻辑收敛成一套、接了 6 条业务线——收敛之后一次下单要跨哪几个服务，中间的一致性是怎么保证的？",
+      "next_question": "收敛下单逻辑时，你们是通过什么架构设计来隔离这 6 条业务线各自的定制化需求的？",
       "finished": false
     },
     {
       "turn": 2,
-      "latency_s": 24.89,
-      "score": 51,
-      "verdict": "partial",
+      "latency_s": 11.12,
+      "score": 35,
+      "verdict": "bad",
       "degraded": false,
-      "next_question": "两个一模一样的支付回调几乎同时打进来，唯一键冲突的那个直接返回成功——可这时候另一笔可能还没把状态改完，这种情况你怎么保证订单状态不被漏掉？",
+      "next_question": "你刚刚讲了状态机和幂等，但面对 6 条业务线不同的定制需求，你们是通过什么设计把公共链路和业务差异解耦的？",
       "finished": false
     },
     {
       "turn": 3,
-      "latency_s": 17.04,
-      "score": 16,
+      "latency_s": 8.11,
+      "score": 22,
       "verdict": "bad",
       "degraded": false,
-      "next_question": "你说瓶颈是流水表的联合索引少了最左列导致回表——具体是哪个查询、索引建的是哪几列，当时 explain 出来的结果是什么样？",
+      "next_question": "我看你刚才提到流水表有一处因为少了最左列导致回表，那如果遇到 explain 显示 type=ALL 且 rows 很大、但加上索引后优化器还是不用的情况，你会怎么排查？",
       "finished": false
     },
     {
       "turn": 4,
-      "latency_s": 8.65,
-      "score": 16,
+      "latency_s": 9.55,
+      "score": 14,
+      "verdict": "bad",
+      "degraded": false,
+      "next_question": "我们刚刚在讨论 MySQL 优化器在 explain 的时候为什么不走索引，你提到了 Redis 缓存，能先帮我把前面 MySQL 优化器放弃索引的排查方法讲完吗？",
+      "finished": false
+    },
+    {
+      "turn": 5,
+      "latency_s": 5.55,
+      "score": 2,
       "verdict": "bad",
       "degraded": false,
       "next_question": null,
       "finished": true
     }
   ],
-  "first_question": "先简单做个自我介绍吧，重点讲讲你过去最能体现后端能力、和这个岗位最相关的一段经历。"
+  "first_question": "你好！先简单做个自我介绍，然后挑一个你最近做过的、最有挑战性的后端项目，重点讲讲你在里面负责了哪些核心模块吧。"
 }
