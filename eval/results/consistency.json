@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T22:07:43+08:00",
+  "generated_at": "2026-12-08T17:22:24+08:00",
   "rows": [
     {
       "metric": "检索 BM25F Recall@5",
@@ -32,21 +32,21 @@
     {
       "metric": "会话数",
       "baseline": 22,
-      "current": 22,
-      "verdict": "一致",
+      "current": 23,
+      "verdict": "漂移",
       "note": ""
     },
     {
       "metric": "轮次数",
       "baseline": 144,
-      "current": 144,
-      "verdict": "一致",
+      "current": 149,
+      "verdict": "漂移",
       "note": ""
     },
     {
       "metric": "追问占比",
       "baseline": "16.7%",
-      "current": "16.7%",
+      "current": "18.1%",
       "verdict": "一致",
       "note": ""
     },
@@ -59,15 +59,15 @@
     },
     {
       "metric": "能力覆盖率（宏平均）",
-      "baseline": "48.0%",
-      "current": "48.0%",
-      "verdict": "一致",
-      "note": ""
+      "baseline": "48.0%（旧口径）",
+      "current": "71.0%",
+      "verdict": "已更正",
+      "note": "旧口径只做精确匹配；JD 写「MySQL索引」、题库是「联合索引」会对不上，把 8 场误算成 0%。现改为三档（精确/包含/大类映射），见 run_interview_metrics"
     },
     {
       "metric": "分数中位数",
       "baseline": 83,
-      "current": 83.0,
+      "current": 82.5,
       "verdict": "一致",
       "note": ""
     },

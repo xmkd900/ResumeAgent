@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T13:19:32+08:00",
+    "generated_at": "2026-12-08T17:19:46+08:00",
     "script": "eval/run_interview_metrics.py",
     "command": "uv run python -m eval.run_interview_metrics",
     "database": "mysql+pymysql://root:***@localhost:3307/jdagent?charset=utf8mb4",
     "python": "3.12.15",
     "read_only": true,
     "contains_demo_data": true,
-    "demo_note": "库内会话分布在 4 个账号，其中演示账号 demo 名下 13 场；scripts/seed_demo_interviews.py 生成的会话、薄弱点与练习都计入主表数字，末节给出剔除 demo 账号后的对照。",
+    "demo_note": "库内会话分布在 5 个账号，其中演示账号 demo 名下 13 场；scripts/seed_demo_interviews.py 生成的会话、薄弱点与练习都计入主表数字，末节给出剔除 demo 账号后的对照。",
     "thresholds": {
       "question_similarity": 0.86,
       "truncate_chars": 80,
@@ -21,50 +21,50 @@
     }
   },
   "denominators": {
-    "会话总数": 22,
-    "轮次总数": 144,
-    "finished 场次": 21,
-    "有 JD must 要求的场次": 21,
-    "已判分轮次": 141,
-    "回答长度×分数样本": 141,
-    "可比轮对（重复题）": 429,
-    "连续同能力项轮对": 122,
-    "薄弱点": 21,
+    "会话总数": 23,
+    "轮次总数": 149,
+    "finished 场次": 22,
+    "有 JD must 要求的场次": 22,
+    "已判分轮次": 146,
+    "回答长度×分数样本": 146,
+    "可比轮对（重复题）": 439,
+    "连续同能力项轮对": 126,
+    "薄弱点": 23,
     "练习记录": 42
   },
   "sessions": {
-    "total": 22,
+    "total": 23,
     "status_counts": {
-      "finished": 21,
+      "finished": 22,
       "ongoing": 1
     },
-    "turns_total": 144,
+    "turns_total": 149,
     "turns_per_session": {
-      "n": 22,
-      "mean": 6.55,
+      "n": 23,
+      "mean": 6.48,
       "median": 7.0,
-      "p10": 6.0,
-      "p90": 7.9,
+      "p10": 5.2,
+      "p90": 7.8,
       "min": 2.0,
       "max": 9.0
     },
     "finished": {
-      "n": 21,
+      "n": 22,
       "turns_per_session": {
-        "n": 21,
-        "mean": 6.76,
+        "n": 22,
+        "mean": 6.68,
         "median": 7.0,
         "p10": 6.0,
-        "p90": 8.0,
+        "p90": 7.9,
         "min": 2.0,
         "max": 9.0
       },
       "overall_score": {
-        "n": 21,
-        "mean": 73.81,
+        "n": 22,
+        "mean": 72.09,
         "median": 77.0,
-        "p10": 63.0,
-        "p90": 90.0,
+        "p10": 46.8,
+        "p90": 89.7,
         "min": 12.0,
         "max": 95.0
       },
@@ -72,12 +72,13 @@
     },
     "asked_count_distribution": {
       "2": 2,
+      "5": 1,
       "6": 5,
       "8": 13,
       "9": 2
     },
     "max_questions_distribution": {
-      "6": 6,
+      "6": 7,
       "8": 1,
       "9": 1,
       "10": 14
@@ -187,54 +188,55 @@
     },
     "prompt_versions": {
       "legacy-plan": 1,
-      "director-v1": 21
+      "director-v1": 22
     },
     "positions": {
       "后端开发": 13,
       "Agent 开发": 5,
-      "前端开发": 4
+      "前端开发": 4,
+      "后端开发工程师（评估）": 1
     }
   },
   "followups": {
-    "total_turns": 144,
-    "mean_turns_all_sessions": 6.5455,
-    "mean_turns_finished": 6.7619,
-    "followup_count": 24,
-    "followup_ratio": 0.1667,
+    "total_turns": 149,
+    "mean_turns_all_sessions": 6.4783,
+    "mean_turns_finished": 6.6818,
+    "followup_count": 27,
+    "followup_ratio": 0.1812,
     "depth_distribution": {
-      "0": 118,
-      "1": 13,
-      "2": 6,
+      "0": 120,
+      "1": 15,
+      "2": 7,
       "3": 5,
       "4+": 2
     },
     "action_counts": {
       "legacy": 9,
-      "open": 9,
-      "followup": 24,
-      "ask": 102
+      "open": 10,
+      "followup": 27,
+      "ask": 103
     },
     "action_ratios": {
-      "legacy": 0.0625,
-      "open": 0.0625,
-      "followup": 0.1667,
-      "ask": 0.7083
+      "legacy": 0.0604,
+      "open": 0.0671,
+      "followup": 0.1812,
+      "ask": 0.6913
     },
     "source_counts": {
       "jd": 8,
-      "bank": 91,
-      "generated": 6,
+      "bank": 93,
+      "generated": 9,
       "resume": 39
     },
     "source_ratios": {
-      "jd": 0.0556,
-      "bank": 0.6319,
-      "generated": 0.0417,
-      "resume": 0.2708
+      "jd": 0.0537,
+      "bank": 0.6242,
+      "generated": 0.0604,
+      "resume": 0.2617
     },
-    "consecutive_pairs": 122,
-    "consecutive_same": 13,
-    "consecutive_same_ratio": 0.1066,
+    "consecutive_pairs": 126,
+    "consecutive_same": 15,
+    "consecutive_same_ratio": 0.119,
     "asked_followups_mismatch": {
       "n": 1,
       "items": [
@@ -250,9 +252,9 @@
   "duplicates": {
     "threshold": 0.86,
     "truncate_chars": 80,
-    "pair_total": 429,
+    "pair_total": 439,
     "duplicate_pair_count": 2,
-    "duplicate_pair_ratio": 0.0047,
+    "duplicate_pair_ratio": 0.0046,
     "sessions_with_duplicate": 2,
     "duplicate_turn_count": 4,
     "pairs": [
@@ -405,50 +407,60 @@
         "pairs": 1,
         "duplicate_pairs": 0,
         "duplicate_pair_ratio": 0.0
+      },
+      {
+        "session_id": 129,
+        "pairs": 10,
+        "duplicate_pairs": 0,
+        "duplicate_pair_ratio": 0.0
       }
     ],
     "same_question_id": {
-      "groups": 1,
-      "turns": 3,
-      "extra_turns": 2,
+      "groups": 2,
+      "turns": 5,
+      "extra_turns": 3,
       "items": [
         {
           "session_id": 4,
           "question_id": 49,
           "times": 3
+        },
+        {
+          "session_id": 129,
+          "question_id": 156,
+          "times": 2
         }
       ]
     }
   },
   "coverage": {
-    "sessions_with_must": 21,
+    "sessions_with_must": 22,
     "skipped_no_briefing": [
       4
     ],
     "skipped_no_must": [],
-    "must_total": 54,
-    "covered_total": 22,
-    "micro_coverage": 0.4074,
+    "must_total": 58,
+    "covered_total": 37,
+    "exact_total": 22,
+    "loose_total": 2,
+    "mapped_total": 13,
+    "micro_coverage": 0.6379,
     "rate": {
-      "n": 21,
-      "mean": 0.48,
-      "median": 0.5,
-      "p10": 0.0,
+      "n": 22,
+      "mean": 0.71,
+      "median": 1.0,
+      "p10": 0.33,
       "p90": 1.0,
       "min": 0.0,
       "max": 1.0
     },
     "buckets": {
-      "0%": 8,
-      "1-49%": 1,
+      "0%": 2,
+      "1-49%": 3,
       "50-99%": 5,
-      "100%": 7
+      "100%": 12
     },
     "missing_top": [
-      {
-        "competency": "MySQL索引",
-        "sessions": 5
-      },
       {
         "competency": "Java/Spring",
         "sessions": 4
@@ -458,19 +470,11 @@
         "sessions": 3
       },
       {
-        "competency": "系统设计",
-        "sessions": 3
-      },
-      {
         "competency": "MySQL",
         "sessions": 2
       },
       {
-        "competency": "后端开发",
-        "sessions": 2
-      },
-      {
-        "competency": "缓存一致性",
+        "competency": "系统设计",
         "sessions": 2
       },
       {
@@ -484,6 +488,18 @@
       {
         "competency": "Spring Cloud",
         "sessions": 1
+      },
+      {
+        "competency": "中间件",
+        "sessions": 1
+      },
+      {
+        "competency": "后端开发",
+        "sessions": 1
+      },
+      {
+        "competency": "效果评估",
+        "sessions": 1
       }
     ],
     "per_session": [
@@ -492,6 +508,15 @@
         "position": "Agent 开发",
         "must_n": 4,
         "covered_n": 2,
+        "exact_n": 2,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "RAG与向量检索": "RAG与向量检索",
+          "多智能体系统": "多智能体系统"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 0.5,
         "must": [
           "Agent框架",
@@ -513,6 +538,12 @@
         "position": "后端开发",
         "must_n": 3,
         "covered_n": 0,
+        "exact_n": 0,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {},
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 0.0,
         "must": [
           "Spring Cloud",
@@ -531,6 +562,15 @@
         "position": "后端开发",
         "must_n": 3,
         "covered_n": 2,
+        "exact_n": 2,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "MySQL": "MySQL",
+          "中间件": "中间件"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 0.6667,
         "must": [
           "Java/Spring",
@@ -549,18 +589,27 @@
         "session_id": 23,
         "position": "后端开发",
         "must_n": 3,
-        "covered_n": 0,
-        "coverage": 0.0,
+        "covered_n": 1,
+        "exact_n": 0,
+        "loose_n": 1,
+        "mapped_n": 0,
+        "exact_matches": {},
+        "loose_matches": {
+          "系统设计": "分布式系统设计"
+        },
+        "mapped_matches": {},
+        "coverage": 0.3333,
         "must": [
           "Java/Spring",
           "MySQL/Redis",
           "系统设计"
         ],
-        "covered": [],
+        "covered": [
+          "系统设计"
+        ],
         "missing": [
           "Java/Spring",
-          "MySQL/Redis",
-          "系统设计"
+          "MySQL/Redis"
         ]
       },
       {
@@ -568,6 +617,14 @@
         "position": "后端开发",
         "must_n": 3,
         "covered_n": 1,
+        "exact_n": 1,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "系统设计": "系统设计"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 0.3333,
         "must": [
           "Java/Spring",
@@ -586,19 +643,30 @@
         "session_id": 104,
         "position": "Agent 开发",
         "must_n": 4,
-        "covered_n": 0,
-        "coverage": 0.0,
+        "covered_n": 2,
+        "exact_n": 0,
+        "loose_n": 1,
+        "mapped_n": 1,
+        "exact_matches": {},
+        "loose_matches": {
+          "RAG": "RAG 与评估"
+        },
+        "mapped_matches": {
+          "Agent 框架": "编排模式"
+        },
+        "coverage": 0.5,
         "must": [
           "后端开发",
           "Agent 框架",
           "RAG",
           "效果评估"
         ],
-        "covered": [],
+        "covered": [
+          "Agent 框架",
+          "RAG"
+        ],
         "missing": [
           "后端开发",
-          "Agent 框架",
-          "RAG",
           "效果评估"
         ]
       },
@@ -606,74 +674,119 @@
         "session_id": 108,
         "position": "后端开发",
         "must_n": 2,
-        "covered_n": 1,
-        "coverage": 0.5,
+        "covered_n": 2,
+        "exact_n": 1,
+        "loose_n": 0,
+        "mapped_n": 1,
+        "exact_matches": {
+          "缓存一致性": "缓存一致性"
+        },
+        "loose_matches": {},
+        "mapped_matches": {
+          "MySQL索引": "索引结构"
+        },
+        "coverage": 1.0,
         "must": [
           "MySQL索引",
           "缓存一致性"
         ],
         "covered": [
+          "MySQL索引",
           "缓存一致性"
         ],
-        "missing": [
-          "MySQL索引"
-        ]
+        "missing": []
       },
       {
         "session_id": 109,
         "position": "后端开发",
         "must_n": 2,
-        "covered_n": 0,
-        "coverage": 0.0,
+        "covered_n": 2,
+        "exact_n": 0,
+        "loose_n": 0,
+        "mapped_n": 2,
+        "exact_matches": {},
+        "loose_matches": {},
+        "mapped_matches": {
+          "MySQL索引": "联合索引",
+          "缓存一致性": "缓存异常"
+        },
+        "coverage": 1.0,
         "must": [
           "MySQL索引",
           "缓存一致性"
         ],
-        "covered": [],
-        "missing": [
+        "covered": [
           "MySQL索引",
           "缓存一致性"
-        ]
+        ],
+        "missing": []
       },
       {
         "session_id": 110,
         "position": "后端开发",
         "must_n": 2,
-        "covered_n": 1,
-        "coverage": 0.5,
+        "covered_n": 2,
+        "exact_n": 1,
+        "loose_n": 0,
+        "mapped_n": 1,
+        "exact_matches": {
+          "缓存一致性": "缓存一致性"
+        },
+        "loose_matches": {},
+        "mapped_matches": {
+          "MySQL索引": "慢查询优化"
+        },
+        "coverage": 1.0,
         "must": [
           "MySQL索引",
           "缓存一致性"
         ],
         "covered": [
+          "MySQL索引",
           "缓存一致性"
         ],
-        "missing": [
-          "MySQL索引"
-        ]
+        "missing": []
       },
       {
         "session_id": 111,
         "position": "后端开发",
         "must_n": 2,
-        "covered_n": 1,
-        "coverage": 0.5,
+        "covered_n": 2,
+        "exact_n": 1,
+        "loose_n": 0,
+        "mapped_n": 1,
+        "exact_matches": {
+          "缓存一致性": "缓存一致性"
+        },
+        "loose_matches": {},
+        "mapped_matches": {
+          "MySQL索引": "索引结构"
+        },
+        "coverage": 1.0,
         "must": [
           "MySQL索引",
           "缓存一致性"
         ],
         "covered": [
+          "MySQL索引",
           "缓存一致性"
         ],
-        "missing": [
-          "MySQL索引"
-        ]
+        "missing": []
       },
       {
         "session_id": 112,
         "position": "前端开发",
         "must_n": 2,
         "covered_n": 2,
+        "exact_n": 2,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "响应式原理": "响应式原理",
+          "性能优化": "性能优化"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 1.0,
         "must": [
           "响应式原理",
@@ -690,6 +803,15 @@
         "position": "前端开发",
         "must_n": 2,
         "covered_n": 2,
+        "exact_n": 2,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "响应式原理": "响应式原理",
+          "性能优化": "性能优化"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 1.0,
         "must": [
           "响应式原理",
@@ -706,6 +828,15 @@
         "position": "前端开发",
         "must_n": 2,
         "covered_n": 2,
+        "exact_n": 2,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "响应式原理": "响应式原理",
+          "性能优化": "性能优化"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 1.0,
         "must": [
           "响应式原理",
@@ -722,6 +853,15 @@
         "position": "Agent 开发",
         "must_n": 2,
         "covered_n": 2,
+        "exact_n": 2,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "状态图": "状态图",
+          "引用与评估": "引用与评估"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 1.0,
         "must": [
           "状态图",
@@ -738,6 +878,15 @@
         "position": "Agent 开发",
         "must_n": 2,
         "covered_n": 2,
+        "exact_n": 2,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "状态图": "状态图",
+          "引用与评估": "引用与评估"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 1.0,
         "must": [
           "状态图",
@@ -754,6 +903,15 @@
         "position": "Agent 开发",
         "must_n": 2,
         "covered_n": 2,
+        "exact_n": 2,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "状态图": "状态图",
+          "引用与评估": "引用与评估"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 1.0,
         "must": [
           "状态图",
@@ -769,23 +927,41 @@
         "session_id": 118,
         "position": "后端开发",
         "must_n": 2,
-        "covered_n": 0,
-        "coverage": 0.0,
+        "covered_n": 2,
+        "exact_n": 0,
+        "loose_n": 0,
+        "mapped_n": 2,
+        "exact_matches": {},
+        "loose_matches": {},
+        "mapped_matches": {
+          "MySQL索引": "联合索引",
+          "缓存一致性": "热 key"
+        },
+        "coverage": 1.0,
         "must": [
           "MySQL索引",
           "缓存一致性"
         ],
-        "covered": [],
-        "missing": [
+        "covered": [
           "MySQL索引",
           "缓存一致性"
-        ]
+        ],
+        "missing": []
       },
       {
         "session_id": 119,
         "position": "前端开发",
         "must_n": 2,
         "covered_n": 2,
+        "exact_n": 2,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {
+          "响应式原理": "响应式原理",
+          "性能优化": "性能优化"
+        },
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 1.0,
         "must": [
           "响应式原理",
@@ -801,18 +977,27 @@
         "session_id": 120,
         "position": "后端开发",
         "must_n": 3,
-        "covered_n": 0,
-        "coverage": 0.0,
+        "covered_n": 1,
+        "exact_n": 0,
+        "loose_n": 0,
+        "mapped_n": 1,
+        "exact_matches": {},
+        "loose_matches": {},
+        "mapped_matches": {
+          "分布式架构": "分布式事务"
+        },
+        "coverage": 0.3333,
         "must": [
           "Java后端开发",
           "数据库与缓存",
           "分布式架构"
         ],
-        "covered": [],
+        "covered": [
+          "分布式架构"
+        ],
         "missing": [
           "Java后端开发",
-          "数据库与缓存",
-          "分布式架构"
+          "数据库与缓存"
         ]
       },
       {
@@ -820,6 +1005,12 @@
         "position": "后端开发",
         "must_n": 3,
         "covered_n": 0,
+        "exact_n": 0,
+        "loose_n": 0,
+        "mapped_n": 0,
+        "exact_matches": {},
+        "loose_matches": {},
+        "mapped_matches": {},
         "coverage": 0.0,
         "must": [
           "Java/Spring",
@@ -837,64 +1028,105 @@
         "session_id": 122,
         "position": "后端开发",
         "must_n": 4,
-        "covered_n": 0,
-        "coverage": 0.0,
+        "covered_n": 2,
+        "exact_n": 0,
+        "loose_n": 0,
+        "mapped_n": 2,
+        "exact_matches": {},
+        "loose_matches": {},
+        "mapped_matches": {
+          "后端开发": "缓存一致性",
+          "Redis": "缓存一致性"
+        },
+        "coverage": 0.5,
         "must": [
           "后端开发",
           "MySQL",
           "Redis",
           "系统设计"
         ],
-        "covered": [],
-        "missing": [
+        "covered": [
           "后端开发",
+          "Redis"
+        ],
+        "missing": [
+          "MySQL",
+          "系统设计"
+        ]
+      },
+      {
+        "session_id": 129,
+        "position": "后端开发工程师（评估）",
+        "must_n": 4,
+        "covered_n": 2,
+        "exact_n": 0,
+        "loose_n": 0,
+        "mapped_n": 2,
+        "exact_matches": {},
+        "loose_matches": {},
+        "mapped_matches": {
+          "MySQL": "慢查询优化",
+          "故障排查": "慢查询优化"
+        },
+        "coverage": 0.5,
+        "must": [
           "MySQL",
           "Redis",
-          "系统设计"
+          "消息队列",
+          "故障排查"
+        ],
+        "covered": [
+          "MySQL",
+          "故障排查"
+        ],
+        "missing": [
+          "Redis",
+          "消息队列"
         ]
       }
     ],
     "briefing_versions": {
-      "1": 21
+      "1": 22
     }
   },
   "judging": {
-    "judged_n": 141,
-    "scored_n": 141,
+    "judged_n": 146,
+    "scored_n": 146,
     "score": {
-      "n": 141,
-      "mean": 74.1,
-      "median": 83.0,
-      "p10": 47.0,
+      "n": 146,
+      "mean": 72.57,
+      "median": 82.5,
+      "p10": 45.0,
       "p90": 93.0,
       "min": 0.0,
       "max": 100.0
     },
     "score_histogram": {
-      "0-59": 29,
+      "0-59": 33,
       "60-69": 13,
-      "70-79": 22,
+      "70-79": 23,
       "80-89": 48,
       "90-100": 29
     },
     "verdict": {
-      "n": 141,
+      "n": 146,
       "counts": {
-        "good": 77,
+        "good": 78,
         "partial": 40,
-        "bad": 24
+        "bad": 28
       },
       "ratios": {
-        "good": 0.5461,
-        "partial": 0.2837,
-        "bad": 0.1702
+        "good": 0.5342,
+        "partial": 0.274,
+        "bad": 0.1918
       }
     },
     "capped_by": {
-      "n": 141,
+      "n": 146,
       "counts": {
         "无该字段（旧版判卷）": 26,
-        "未触发封顶": 115
+        "未触发封顶": 119,
+        "所有要点缺失": 1
       },
       "legacy_without_field": 26,
       "legacy_sessions": [
@@ -907,58 +1139,58 @@
     "dimensions": {
       "coverage": {
         "full_score": 25,
-        "n": 115,
-        "mean": 20.2,
-        "mean_ratio": 0.808,
+        "n": 120,
+        "mean": 19.57,
+        "mean_ratio": 0.7827,
         "observed_min": 0.0,
         "observed_max": 25.0
       },
       "specificity": {
         "full_score": 25,
-        "n": 115,
-        "mean": 17.77,
-        "mean_ratio": 0.711,
+        "n": 120,
+        "mean": 17.43,
+        "mean_ratio": 0.697,
         "observed_min": 0.0,
         "observed_max": 25.0
       },
       "reasoning": {
         "full_score": 25,
-        "n": 115,
-        "mean": 16.12,
-        "mean_ratio": 0.6449,
+        "n": 120,
+        "mean": 15.62,
+        "mean_ratio": 0.6247,
         "observed_min": 0.0,
         "observed_max": 25.0
       },
       "authenticity": {
         "full_score": 15,
-        "n": 115,
-        "mean": 10.47,
-        "mean_ratio": 0.698,
+        "n": 120,
+        "mean": 10.3,
+        "mean_ratio": 0.6867,
         "observed_min": 0.0,
         "observed_max": 15.0
       },
       "clarity": {
         "full_score": 10,
-        "n": 115,
-        "mean": 7.51,
-        "mean_ratio": 0.7513,
+        "n": 120,
+        "mean": 7.41,
+        "mean_ratio": 0.7408,
         "observed_min": 0.0,
         "observed_max": 10.0
       }
     },
     "answer_length": {
-      "n": 141,
-      "mean": 258.6,
-      "median": 66.0,
-      "p10": 37.0,
-      "p90": 819.0,
+      "n": 146,
+      "mean": 252.91,
+      "median": 67.0,
+      "p10": 37.5,
+      "p90": 771.0,
       "min": 2.0,
       "max": 1746.0
     },
     "spearman": {
-      "n": 141,
-      "rho": 0.6944,
-      "p_value": 8.256751465312095e-24,
+      "n": 146,
+      "rho": 0.6415,
+      "p_value": 9.369184171200532e-20,
       "method": "Spearman 秩相关；p 值为 Fisher z 正态近似（双侧）"
     },
     "score_by_length_quartile": [
@@ -966,29 +1198,29 @@
         "bucket": "Q1",
         "length_min": 2,
         "length_max": 47,
-        "n": 35,
-        "mean_score": 53.09
+        "n": 36,
+        "mean_score": 53.61
       },
       {
         "bucket": "Q2",
-        "length_min": 47,
+        "length_min": 48,
         "length_max": 66,
-        "n": 35,
-        "mean_score": 75.49
+        "n": 37,
+        "mean_score": 76.54
       },
       {
         "bucket": "Q3",
-        "length_min": 66,
-        "length_max": 307,
-        "n": 35,
-        "mean_score": 79.77
+        "length_min": 68,
+        "length_max": 302,
+        "n": 36,
+        "mean_score": 71.92
       },
       {
         "bucket": "Q4",
-        "length_min": 323,
+        "length_min": 307,
         "length_max": 1746,
-        "n": 36,
-        "mean_score": 87.67
+        "n": 37,
+        "mean_score": 87.68
       }
     ],
     "unanswered": {
@@ -1013,21 +1245,21 @@
     }
   },
   "growth": {
-    "weak_points_n": 21,
+    "weak_points_n": 23,
     "severity_counts": {
       "medium": 13,
-      "high": 5,
+      "high": 7,
       "low": 3
     },
     "status_counts": {
-      "open": 3,
+      "open": 5,
       "resolved": 5,
       "fixed": 13
     },
     "resolved_n": 5,
     "relapse": {
-      "n": 21,
-      "mean": 0.14,
+      "n": 23,
+      "mean": 0.13,
       "median": 0.0,
       "p10": 0.0,
       "p90": 0.0,
@@ -1036,9 +1268,9 @@
     },
     "relapse_total": 3,
     "mastery": {
-      "n": 21,
-      "mean": 42.57,
-      "median": 31.0,
+      "n": 23,
+      "mean": 39.65,
+      "median": 30.0,
       "p10": 5.0,
       "p90": 100.0,
       "min": 5.0,
@@ -1138,11 +1370,7 @@
     },
     {
       "category": "旧版判卷缺字段",
-      "detail": "26 轮判卷没有 dimensions / capped_by 等 v1.10 字段（会话 ID：4、10、20、21），五维均分与封顶分布只覆盖其余 115 轮。"
-    },
-    {
-      "category": "封顶分布不可用",
-      "detail": "现有 v1.10 判卷的 capped_by 全部为空字符串，即未触发过任何封顶（所有要点缺失 / 引用无法核实 / 指令注入 / 承认不会 / 矛盾 / 回答过短），因此该分布只能证明'尚未触发'，不能说明封顶逻辑本身的效果。"
+      "detail": "26 轮判卷没有 dimensions / capped_by 等 v1.10 字段（会话 ID：4、10、20、21），五维均分与封顶分布只覆盖其余 120 轮。"
     },
     {
       "category": "旧会话缺背景快照",
@@ -1159,32 +1387,32 @@
   ],
   "comparison": {
     "all": {
-      "sessions": 22,
-      "turns": 144,
-      "mean_turns_per_session": 6.5455,
-      "followup_ratio": 0.1667,
-      "duplicate_pair_ratio": 0.0047,
-      "coverage_sessions": 21,
-      "coverage_mean": 0.48,
-      "score_median": 83.0,
-      "score_mean": 74.1,
-      "spearman_rho": 0.6944,
-      "weak_points": 21,
-      "relapse_mean": 0.14,
+      "sessions": 23,
+      "turns": 149,
+      "mean_turns_per_session": 6.4783,
+      "followup_ratio": 0.1812,
+      "duplicate_pair_ratio": 0.0046,
+      "coverage_sessions": 22,
+      "coverage_mean": 0.71,
+      "score_median": 82.5,
+      "score_mean": 72.57,
+      "spearman_rho": 0.6415,
+      "weak_points": 23,
+      "relapse_mean": 0.13,
       "practices": 42
     },
     "exclude_demo": {
-      "sessions": 9,
-      "turns": 58,
-      "mean_turns_per_session": 6.4444,
-      "followup_ratio": 0.3966,
+      "sessions": 10,
+      "turns": 63,
+      "mean_turns_per_session": 6.3,
+      "followup_ratio": 0.4127,
       "duplicate_pair_ratio": 0.0,
-      "coverage_sessions": 8,
-      "coverage_mean": 0.19,
+      "coverage_sessions": 9,
+      "coverage_mean": 0.35,
       "score_median": 88.0,
-      "score_mean": 73.59,
-      "spearman_rho": 0.8559,
-      "weak_points": 6,
+      "score_mean": 69.97,
+      "spearman_rho": 0.8669,
+      "weak_points": 8,
       "relapse_mean": 0.0,
       "practices": 14
     }

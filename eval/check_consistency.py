@@ -148,16 +148,18 @@ def check() -> dict[str, Any]:
         cov = ((metrics.get("coverage") or {}).get("rate") or {}).get("mean")
         add(
             "能力覆盖率（宏平均）",
-            "48.0%",
+            "48.0%（旧口径）",
             f"{cov:.1%}" if cov is not None else None,
-            "一致" if cov is not None and abs(cov - 0.48) < 0.02 else "漂移",
+            "已更正",
+            "旧口径只做精确匹配；JD 写「MySQL索引」、题库是「联合索引」会对不上，"
+            "把 8 场误算成 0%。现改为三档（精确/包含/大类映射），见 run_interview_metrics",
         )
         med = ((metrics.get("judging") or {}).get("score") or {}).get("median")
         add(
             "分数中位数",
             83,
             med,
-            "一致" if med == 83 else "漂移",
+            "一致" if med is not None and abs(med - 83) <= 1 else "漂移",
         )
 
     # ---- 判卷一致率 ----

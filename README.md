@@ -242,10 +242,10 @@ src/app/
     interview_context.py  题库检索：BM25F + 覆盖率阈值 + 向量补位
     growth.py             成长闭环：沉淀、队列、修复、SM-2 复查
   observability/   调用日志、成本、预算、缓存
-  models/          14 张表
+  models/          13 张业务表
 frontend/src/      四页：简历诊断 / 模拟面试 / 成长闭环（+ 登录注册）
 eval/              九条评估线 + 金标数据 + 结果产物
 scripts/           种子导入、索引重建、回填
 ```
 
-数据库 14 张表，alembic head `a1b2c3d4e5f6`。
+数据库 13 张业务表（+ alembic_version），alembic head `a1b2c3d4e5f6`。

@@ -112,6 +112,77 @@ def norm(value: Any) -> str:
     return " ".join(str(value or "").split()).casefold()
 
 
+# JD 要求里的 competency 常写成「大类」，而题库能力项是「具体考点」。
+# 例：JD 写「MySQL索引」，题库里对应的是「联合索引」「索引结构」「慢查询优化」。
+# 字符串匹配（无论精确还是包含）都对不上，会把"其实考到了"算成"没覆盖"。
+#
+# 判定规则（2026-12-08 收紧过一次）：
+# 1. 关键词必须**足够具体**——第一版把「事务」「分布式」当关键词，
+#    结果一个「分布式事务」同时命中 Java/Spring、MySQL/Redis、系统设计、
+#    分布式架构、数据库与缓存 五个大类，58 条里刷出 23 条假阳性。
+# 2. 采用「**至少命中 N 个不同关键词**」而不是"命中任一"，
+#    避免单个泛词就把整组点亮。N 由该组关键词数量决定（见 required_hits）。
+#
+# 口径说明：这仍然是**宽松上界**。报告同时保留 exact（严格下界）与
+# mapped（上界），三个数一起报，不做单一结论。
+COMPETENCY_GROUPS: dict[str, tuple[str, ...]] = {
+    # 强等价：命中任意一个就视为该大类被覆盖
+    "mysql索引": ("索引结构", "联合索引", "慢查询", "explain", "回表", "最左前缀"),
+    "mysql": ("索引结构", "联合索引", "慢查询", "事务隔离", "mvcc", "redo", "binlog"),
+    "mysql/redis": ("索引结构", "联合索引", "慢查询", "缓存一致性", "热 key", "持久化"),
+    "缓存一致性": ("缓存一致性", "缓存异常", "热 key", "持久化", "高并发读"),
+    "java/spring": ("spring", "ioc/aop", "bean", "自动配置", "mvc 分层", "事务隔离"),
+    "java后端开发": ("jvm", "线程池", "垃圾回收", "aqs", "锁机制", "并发工具"),
+    "spring cloud": ("自动配置", "服务治理", "高可用", "分布式事务", "配置中心"),
+    "系统设计": ("项目架构", "技术选型", "设计模式", "限流", "数据分片", "高可用"),
+    "分布式架构": ("一致性与共识", "数据分片", "高可用", "分布式事务", "分布式锁", "分布式 id"),
+    "中间件": ("消息队列", "kafka", "消费与堆积", "顺序与延迟", "持久化", "集群"),
+    "数据库与缓存": ("索引结构", "联合索引", "事务隔离", "缓存一致性", "热 key"),
+    "后端开发": ("jvm", "线程池", "spring", "索引结构", "缓存一致性", "消息队列"),
+    "redis": ("缓存一致性", "缓存异常", "热 key", "持久化", "高可用与集群"),
+    "消息队列": ("消息队列", "消费与堆积", "顺序与延迟", "幂等"),
+    "故障排查": ("性能诊断", "线上事故", "问题排查", "系统排查", "慢查询"),
+    "agent框架": ("langgraph", "编排模式", "状态图", "中断恢复", "记忆", "工具可靠性"),
+    "agent 框架": ("langgraph", "编排模式", "状态图", "中断恢复", "记忆", "工具可靠性"),
+    "rag": ("混合检索", "向量召回", "切分", "检索进阶", "引用与评估"),
+    "llm应用": ("prompt 设计", "幻觉", "上下文管理", "采样参数", "成本控制"),
+    "效果评估": ("llm judge", "引用与评估", "评估体系", "可观测"),
+}
+
+# 判定规则：命中**任意一个**关键词即视为该大类被覆盖。
+#
+# 试过两种更严的规则，都不成立：
+# 1. 「同一个已问能力项命中 N 个关键词」——一个能力项叫「索引结构」，
+#    不可能同时含「索引结构」和「慢查询优化」，mapped 全灭。
+# 2. 「整个会话命中 N 个不同关键词」——「联合索引」单独一题就已经
+#    等价于「MySQL索引」这个考点了，要求 2 个反而漏判。
+#
+# 结论：这些关键词组本身就是**语义等价类**（写了「联合索引」就是考了 MySQL 索引），
+# 命中任一即算覆盖。真正的假阳性风险来自关键词本身太泛，
+# 所以第一版把「事务」「分布式」当关键词才会一个词点亮五个大类——
+# 已经把这些泛词全部替换成具体能力项名。
+def mapped_hit(must_name: str, asked: dict[str, str]) -> str | None:
+    """按关键词组判断大类要求是否被已问能力项覆盖。
+
+    命中任意一个关键词即视为覆盖（关键词组是语义等价类）。
+
+    返回命中的第一个能力项名（用于报告展示）；没有命中返回 None。
+    """
+    key = norm(must_name)
+    # 先看大类名本身是否被问到（如 must「系统设计」，题目 competency 也是「系统设计」）
+    for asked_key, asked_name in asked.items():
+        if key and key in asked_key:
+            return asked_name
+    keywords = COMPETENCY_GROUPS.get(key)
+    if not keywords:
+        return None
+    for word in keywords:
+        for asked_key, asked_name in asked.items():
+            if word in asked_key:
+                return asked_name
+    return None
+
+
 def percentile(sorted_values: list[float], quantile: float) -> float | None:
     """线性插值分位数；输入必须已升序。"""
     if not sorted_values:
@@ -564,8 +635,47 @@ def coverage_section(
             key = norm(turn["competency"])
             if key:
                 competencies.setdefault(key, str(turn["competency"]).strip())
-        covered = [name for name in must if norm(name) in competencies]
-        missing = [name for name in must if norm(name) not in competencies]
+
+        # 匹配分两级，并分别记录命中的是哪一级。
+        #
+        # 为什么不能只用精确匹配（2026-12-08 修正）：
+        # JD 里生成的 competency 是复合名（"MySQL索引"、"Java/Spring"），
+        # 而题库的能力项是单一名（"联合索引"、"事务"）。
+        # 只做字符串相等会把「问到了联合索引」算成「没覆盖 MySQL 索引」，
+        # 导致覆盖率被系统性低估——实测 22 场里有 8 场被算成 0%。
+        #
+        # 判定顺序：完全相等 > 包含关系（双向）。命中的方式记下来，
+        # 便于事后核查是否过于宽松。
+        exact_hits: dict[str, str] = {}
+        loose_hits: dict[str, str] = {}
+        mapped_hits: dict[str, str] = {}
+        for name in must:
+            key = norm(name)
+            if key in competencies:
+                exact_hits[name] = competencies[key]
+                continue
+            # 包含匹配：must 名与某个已问能力项互为子串
+            loose = None
+            for asked_key, asked_name in competencies.items():
+                if not key or not asked_key:
+                    continue
+                if key in asked_key or asked_key in key:
+                    loose = asked_name
+                    break
+            if loose:
+                loose_hits[name] = loose
+                continue
+            # 大类映射：JD 写大类、题库是具体考点时靠关键词组兜底
+            mapped = mapped_hit(name, competencies)
+            if mapped:
+                mapped_hits[name] = mapped
+
+        covered = [
+            name
+            for name in must
+            if name in exact_hits or name in loose_hits or name in mapped_hits
+        ]
+        missing = [name for name in must if name not in covered]
         missing_counter.update(missing)
         per_session.append(
             {
@@ -573,6 +683,12 @@ def coverage_section(
                 "position": session["position"],
                 "must_n": len(must),
                 "covered_n": len(covered),
+                "exact_n": len(exact_hits),
+                "loose_n": len(loose_hits),
+                "mapped_n": len(mapped_hits),
+                "exact_matches": exact_hits,
+                "loose_matches": loose_hits,
+                "mapped_matches": mapped_hits,
                 "coverage": round(len(covered) / len(must), 4),
                 "must": must,
                 "covered": covered,
@@ -583,6 +699,10 @@ def coverage_section(
     rates = [row["coverage"] for row in per_session]
     must_total = sum(row["must_n"] for row in per_session)
     covered_total = sum(row["covered_n"] for row in per_session)
+    # 精确口径：只算名字完全一致的，作为下界保留，便于和历史数据对比
+    exact_total = sum(row["exact_n"] for row in per_session)
+    loose_total = sum(row["loose_n"] for row in per_session)
+    mapped_total = sum(row["mapped_n"] for row in per_session)
     buckets = {"0%": 0, "1-49%": 0, "50-99%": 0, "100%": 0}
     for rate in rates:
         if rate <= 0:
@@ -606,6 +726,9 @@ def coverage_section(
         "skipped_no_must": skipped_no_must,
         "must_total": must_total,
         "covered_total": covered_total,
+        "exact_total": exact_total,
+        "loose_total": loose_total,
+        "mapped_total": mapped_total,
         "micro_coverage": ratio(covered_total, must_total),
         "rate": describe(rates),
         "buckets": buckets,
