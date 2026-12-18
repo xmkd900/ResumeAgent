@@ -203,6 +203,18 @@ def _status_of(raw: str) -> str:
     return value if value in {"covered", "partial", "missing"} else "missing"
 
 
+def _clean_points(expected_points: list[str] | None) -> list[str]:
+    """清洗期望要点；没有要点时判卷没有依据，必须显式失败。"""
+    points = [
+        str(item).strip()
+        for item in (expected_points or [])
+        if str(item).strip()
+    ]
+    if not points:
+        raise JudgeError("当前问题缺少评分要点，无法判卷", status_code=409)
+    return points
+
+
 def score_judgement(
     *,
     output: JudgeOutput,
@@ -213,8 +225,11 @@ def score_judgement(
 
     纯函数，不调用模型：同样的输入永远得到同样的分数。
     覆盖分 = (covered + 0.5 × partial) / 要点数，部分覆盖不再被当成"没答"。
+
+    Raises:
+        JudgeError: 期望要点为空时无法判卷，拒绝静默按"所有要点缺失"封顶。
     """
-    points = [str(item).strip() for item in expected_points if str(item).strip()]
+    points = _clean_points(expected_points)
     text = (answer or "").strip()
     verdicts = {
         item.id: item for item in output.points if 1 <= item.id <= max(1, len(points))
@@ -269,12 +284,11 @@ def score_judgement(
             }
         )
 
-    # 覆盖分：部分覆盖给一半，不再把"换了说法"判成零
-    if points:
-        ratio = (len(covered) + 0.5 * len(partial)) / len(points)
-        coverage = round(DIMENSION_MAX["coverage"] * (0.4 + 0.6 * ratio)) if ratio else 0
-    else:
-        coverage = 25 if covered else 15 if partial else 0
+    # 覆盖分：部分覆盖给一半，不再把"换了说法"判成零。
+    # 要点非空由 _clean_points 保证；不能再留"没有要点"的兜底分支——
+    # 那个分支里 covered/partial 必然为空，会恒得 0 并误触发「所有要点缺失」封顶。
+    ratio = (len(covered) + 0.5 * len(partial)) / len(points)
+    coverage = round(DIMENSION_MAX["coverage"] * (0.4 + 0.6 * ratio)) if ratio else 0
 
     specificity = _clamp(output.specificity, 25)
     reasoning = _clamp(output.reasoning, 25)
@@ -403,7 +417,7 @@ def judge_answer(
     if not (settings.LLM_API_KEY or "").strip():
         raise JudgeError("未配置 LLM_API_KEY，无法调用判卷模型", status_code=503)
 
-    points = [str(item).strip() for item in (expected_points or []) if str(item).strip()]
+    points = _clean_points(expected_points)
     messages = [
         {"role": "system", "content": JUDGE_SYSTEM_PROMPT},
         {

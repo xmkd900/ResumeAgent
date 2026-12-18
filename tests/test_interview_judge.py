@@ -6,8 +6,17 @@
 3. 口头语不能成为扣分理由。
 """
 
+import pytest
+
+from app.core.config import settings
 from app.schemas.interview import JudgeEvidence
-from app.services.interview_judge import JudgeOutput, PointVerdict, score_judgement
+from app.services.interview_judge import (
+    JudgeError,
+    JudgeOutput,
+    PointVerdict,
+    judge_answer,
+    score_judgement,
+)
 
 ANSWER = (
     "这块我用的是 Cache Aside：写请求先更新数据库再删除缓存，读请求未命中回源并回填。"
@@ -202,3 +211,46 @@ def test_point_results_are_traceable():
     assert result.point_results[0]["verified"] is True
     assert result.point_results[0]["quote"]
     assert result.evidence and isinstance(result.evidence[0], JudgeEvidence)
+
+
+def test_empty_expected_points_is_rejected_not_graded_as_bad():
+    """没有评分要点时不能静默算成"所有要点缺失"。
+
+    历史 bug：score_judgement 在 points 为空时跳过循环，covered/partial 恒为空，
+    coverage 的 else 分支取到 0，随后触发「所有要点缺失」封顶 35 → 必判 bad。
+    正确行为是入口显式报错，而不是给一个看似合理的坏分数。
+    """
+    output = JudgeOutput(
+        specificity=22,
+        reasoning=22,
+        authenticity=14,
+        clarity=9,
+    )
+
+    for empty_points in ([], ["", "   "], None):
+        with pytest.raises(JudgeError) as exc:
+            score_judgement(
+                output=output,
+                expected_points=empty_points,
+                answer=ANSWER,
+            )
+        assert exc.value.status_code == 409
+        assert "评分要点" in str(exc.value)
+
+
+def test_judge_answer_rejects_empty_points_before_calling_model(monkeypatch):
+    monkeypatch.setattr(settings, "LLM_API_KEY", "test-key")
+
+    def boom(*args, **kwargs):
+        raise AssertionError("要点为空时不应调用判卷模型")
+
+    monkeypatch.setattr("app.services.interview_judge.chat", boom)
+
+    with pytest.raises(JudgeError) as exc:
+        judge_answer(
+            question="Redis 缓存和数据库怎么保证一致？",
+            expected_points=[],
+            rubric={},
+            answer=ANSWER,
+        )
+    assert exc.value.status_code == 409
